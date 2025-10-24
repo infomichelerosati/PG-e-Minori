@@ -1,0 +1,1912 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vademecum P.G. Minori</title>
+    <!-- Caricamento di Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Icone (Ionicons, preferite per la varietà) -->
+    <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
+    <!-- Meta tag per PWA -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#1e3a8a">
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Icona per PWA (Esempio) -->
+    <link rel="apple-touch-icon" href="icon-192.png">
+
+    <!-- Caricamento Dati Modali e Verbali -->
+    <script src="data.js" defer></script>
+
+    <style>
+        /* Stile di base per la PWA */
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* Stile per le icone informative */
+        .info-icon {
+            cursor: pointer;
+            color: #3b82f6; /* blu-500 */
+            font-size: 1.5rem;
+            vertical-align: middle;
+            margin-left: 8px;
+        }
+        /* Stile per i modali informativi */
+        .modal {
+            display: none; /* Nascosto di default */
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.5);
+            padding-top: 60px;
+        }
+        .modal-content {
+            background-color: #fefefe;
+            margin: 5% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 90%;
+            max-width: 600px; /* Aumentato per i verbali */
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        .close-modal {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        /* Stile per i pulsanti dei fac-simile */
+        .template-button {
+            background-color: #4f46e5; /* indigo-600 */
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            /* margin-top: 8px; -> Rimosso, gestito dal container */
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .template-button:hover {
+            background-color: #4338ca; /* indigo-700 */
+        }
+        
+        /* --- NUOVI STILI PER PULSANTI UPLOAD --- */
+        .button-container {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        .upload-button {
+            background-color: #22c55e; /* green-500 */
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .upload-button:hover {
+            background-color: #16a34a; /* green-600 */
+        }
+        .upload-button.has-file {
+            background-color: #16a34a; /* green-600 */
+        }
+        .delete-button {
+            background-color: #ef4444; /* red-500 */
+            color: white;
+            padding: 8px 8px; /* Quadrato */
+            border-radius: 6px;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .delete-button:hover {
+             background-color: #dc2626; /* red-600 */
+        }
+        /* --- FINE NUOVI STILI --- */
+
+        /* Stile per il testo del fax-simile nel modale */
+        .modal-content pre {
+            background-color: #f3f4f6; /* gray-100 */
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid #d1d5db; /* gray-300 */
+            white-space: pre-wrap; /* Va a capo */
+            word-wrap: break-word;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9rem;
+            max-height: 400px; /* Scrollabile se lungo */
+            overflow-y: auto;
+        }
+        /* Stile per pulsante Codice Rosso */
+        .codice-rosso-button {
+            background-color: #dc2626; /* red-600 */
+            color: white;
+            border: 2px solid #b91c1c; /* red-700 */
+            animation: pulse-red 2s infinite;
+        }
+        @keyframes pulse-red {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: .8;
+            }
+        }
+        /* Stili per Accordion Report */
+        .accordion-header {
+            cursor: pointer;
+            padding: 1rem;
+            background-color: #e5e7eb; /* gray-200 */
+            border-bottom: 1px solid #d1d5db; /* gray-300 */
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .accordion-content {
+            padding: 1rem;
+            border-bottom: 1px solid #d1d5db; /* gray-300 */
+            display: none; /* Nascosto di default */
+        }
+         .accordion-content ul {
+            list-style-type: disc;
+            margin-left: 1.5rem;
+        }
+        .accordion-icon {
+            transition: transform 0.3s ease;
+        }
+        .accordion-header.active .accordion-icon {
+            transform: rotate(180deg);
+        }
+
+        /* Stili per Ricerca Rapida */
+        #search-results a {
+            display: block;
+            padding: 10px 12px;
+            border-bottom: 1px solid #e5e7eb; /* gray-200 */
+            background-color: white;
+            color: #1f2937; /* gray-800 */
+            text-decoration: none;
+        }
+        #search-results a:hover {
+            background-color: #f3f4f6; /* gray-100 */
+        }
+        #search-results a:last-child {
+            border-bottom: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <!-- Header Fisso -->
+    <header class="bg-blue-900 text-white p-4 shadow-md fixed top-0 left-0 right-0 z-10">
+        <h1 class="text-xl font-bold text-center">Vademecum P.G. Minori</h1>
+    </header>
+    
+    <!-- NUOVO: Input file nascosto per l'upload -->
+    <input type="file" id="file-uploader" accept=".doc,.docx,.pdf,.odt,.rtf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" style="display: none;">
+
+    <!-- Contenitore Principale del Wizard -->
+    <main id="wizard-container" class="pt-20 pb-16 p-4 max-w-2xl mx-auto">
+        
+        <!-- Step 0: Home -->
+        <div id="step-0" class="wizard-step bg-white p-6 rounded-lg shadow-lg">
+            <h2 class="text-2xl font-semibold text-gray-800 mb-4">Avvio Procedura</h2>
+            <p class="text-gray-600 mb-6">Questa procedura guidata assiste l'operatore di Polizia Giudiziaria nella corretta gestione degli interventi che coinvolgono soggetti minori, in conformità con il D.P.R. 448/88 e la normativa vigente.</p>
+            
+            <!-- Suggerimento 3: Funzione di Ricerca Rapida -->
+            <div class="mb-6 relative">
+                <input type="text" id="search-bar" placeholder="Ricerca rapida (es. 'arresto', 'msna', 'cnr')..." class="w-full p-3 pl-10 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <ion-icon name="search-outline" class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xl"></ion-icon>
+                <div id="search-results" class="absolute w-full bg-white border border-gray-300 rounded-lg mt-1 z-20 max-h-60 overflow-y-auto" style="display: none;"></div>
+            </div>
+            <!-- Fine Ricerca Rapida -->
+
+            <h3 class="text-lg font-semibold text-gray-700 mb-3">Scenari Prioritari</h3>
+            <div class="space-y-4 mb-6">
+                <button onclick="goToStep('step-codice-rosso')" data-search-terms="codice rosso L. 69/2019 maltrattamenti stalking violenza" class="w-full codice-rosso-button p-4 rounded-lg font-semibold shadow hover:bg-red-700 transition-colors text-lg flex items-center justify-center gap-2">
+                    <ion-icon name="warning" class="text-2xl"></ion-icon>
+                    Intervento CODICE ROSSO
+                </button>
+                <button onclick="goToStep('step-msna')" data-search-terms="msna minore straniero non accompagnato asilo tutela" class="w-full bg-yellow-500 text-white p-4 rounded-lg font-semibold shadow hover:bg-yellow-600 transition-colors">
+                    Minore Straniero Non Accompagnato (MSNA)
+                </button>
+                <button onclick="goToStep('step-gruppo-misto')" data-search-terms="gruppo misto maggiorenni adulti concorso separazione cnr" class="w-full bg-orange-500 text-white p-4 rounded-lg font-semibold shadow hover:bg-orange-600 transition-colors">
+                    Gruppo Misto (Minori e Maggiori)
+                </button>
+            </div>
+            
+            <button onclick="goToStep('step-1')" data-search-terms="inizio intervento ordinario procedura standard" class="w-full bg-blue-700 text-white p-4 rounded-lg font-semibold shadow hover:bg-blue-800 transition-colors text-lg">
+                <!-- Testo modificato -->
+                Intervento ordinario su Minore
+            </button>
+        </div>
+
+        <!-- Step 0.1: Codice Rosso -->
+        <div id="step-codice-rosso" class="wizard-step bg-white p-6 rounded-lg shadow-lg" style="display: none;">
+            <h2 class="text-2xl font-semibold text-red-700 mb-4 flex items-center gap-2"><ion-icon name="warning"></ion-icon> Procedura CODICE ROSSO</h2>
+            <p class="bg-red-50 p-4 rounded-md text-red-700 mb-6">
+                <strong>OBBLIGO DI COMUNICAZIONE IMMEDIATA.</strong>
+                Per i reati ex L. 69/2019 (es. maltrattamenti, stalking, violenza sessuale) la P.G. ha l'obbligo di comunicare <strong>immediatamente</strong>, anche in forma orale, la notizia di reato al PM di turno.
+                <ion-icon name="information-circle-outline" class="info-icon" onclick="showModal('info-codice-rosso')"></ion-icon>
+                <!-- Suggerimento 3: Dettaglio Competenza PM Codice Rosso -->
+                <ion-icon name="information-circle-outline" class="info-icon" onclick="showModal('info-codice-rosso-pm')"></ion-icon>
+            </p>
+            <h3 class="text-lg font-semibold text-gray-700 mb-3">Checklist Azioni Prioritarie</h3>
+            <div class="space-y-3 text-gray-800">
+                <label class="flex items-center p-3 bg-red-50 rounded-md">
+                    <input type="checkbox" id="cr-sicurezza" data-report-info='{"action": "Messa in sicurezza vittima", "refs": ["L. 69/2019"], "verbale": "Annotazione Urgente"}' class="h-5 w-5 text-red-600 rounded mr-3">
+                    Mettere in sicurezza la vittima (minore o adulta).
+                </label>
+                <label class="flex items-center p-3 bg-red-50 rounded-md">
+                    <input type="checkbox" id="cr-pm" data-report-info='{"action": "Contatto telefonico immediato PM", "refs": ["Art. 347 cpp mod L. 69/2019"], "verbale": "Annotazione Urgente"}' class="h-5 w-5 text-red-600 rounded mr-3">
+                    Contattare <strong>immediatamente via telefono</strong> il PM di turno.
+                </label>
+                <label class="flex items-center p-3 bg-red-50 rounded-md">
+                    <input type="checkbox" id="cr-direttive" data-report-info='{"action": "Attesa/Ricezione direttive PM", "refs": ["L. 69/2019"], "verbale": "Annotazione Urgente"}' class="h-5 w-5 text-red-600 rounded mr-3">
+                    Attendere direttive urgenti prima di proseguire.
+                </label>
+            </div>
+             <button onclick="goToStep('step-1')" class="w-full bg-blue-700 text-white p-4 rounded-lg font-semibold shadow hover:bg-blue-800 transition-colors text-lg mt-6">
+                Prosegui con procedura standard
+            </button>
+        </div>
+
+        <!-- Step 1: Primo Contatto / Status Minore -->
+        <div id="step-1" class="wizard-step bg-white p-6 rounded-lg shadow-lg" style="display: none;">
+            <h2 class="text-2xl font-semibold text-gray-800 mb-6">1. Qual è lo status del minore?</h2>
+            <div class="space-y-4">
+                <button onclick="goToStep('step-vittima')" data-search-terms="vittima testimone audizione protetta sit" class="w-full text-left bg-gray-200 text-gray-800 p-4 rounded-lg font-semibold shadow hover:bg-gray-300 transition-colors">
+                    Vittima o Testimone di Reato
+                </button>
+                <button onclick="goToStep('step-2-eta')" data-search-terms="autore reato presunto" class="w-full text-left bg-gray-200 text-gray-800 p-4 rounded-lg font-semibold shadow hover:bg-gray-300 transition-colors">
+                    Autore di Reato (o presunto tale)
+                </button>
+            </div>
+        </div>
+
+        <!-- Step 2: Età Autore Reato -->
+        <div id="step-2-eta" class="wizard-step bg-white p-6 rounded-lg shadow-lg" style="display: none;">
+            <h2 class="text-2xl font-semibold text-gray-800 mb-6">2. Verifica Età Autore Reato</h2>
+            <div class="space-y-4">
+                <button onclick="goToStep('step-infra-14')" data-search-terms="<14 infra 14 quattordici non imputabile segnalazione pregiudizio" class="w-full text-left bg-red-100 text-red-800 p-4 rounded-lg font-semibold shadow hover:bg-red-200 transition-colors">
+                    Minore di 14 anni (Non Imputabile)
+                </button>
+                <button onclick="goToStep('step-imputabile-start')" data-search-terms="14-17 imputabile garanzie difensive identificazione" class="w-full text-left bg-green-100 text-green-800 p-4 rounded-lg font-semibold shadow hover:bg-green-200 transition-colors">
+                    Minore tra 14 e 17 anni (Imputabile)
+                </button>
+                <button onclick="goToStep('step-eta-incerta')" data-search-terms="età incerta favor minoris accertamento auxologico" class="w-full text-left bg-yellow-100 text-yellow-800 p-4 rounded-lg font-semibold shadow hover:bg-yellow-200 transition-colors">
+                    Età Incerta (senza documenti)
+                </button>
+            </div>
+        </div>
+        
+        <!-- =============================================== -->
+        <!-- FLUSSO A: MINORE < 14 ANNI (NON IMPUTABILE) -->
+        <!-- =============================================== -->
+        <div id="step-infra-14" class="wizard-step bg-white p-6 rounded-lg shadow-lg" style="display: none;">
+            <h2 class="text-2xl font-semibold text-red-700 mb-4">Procedura Minore < 14 anni (Non Imputabile)</h2>
+            <p class="bg-red-50 p-4 rounded-md text-red-700 mb-6">
+                <strong>Attenzione:</strong> Il minore non è imputabile. Non si avvia un procedimento penale. L'obiettivo è la documentazione del fatto come indicatore di pregiudizio e l'attivazione della tutela civile/amministrativa.
+                <ion-icon name="information-circle-outline" class="info-icon" onclick="showModal('info-non-imputabile')"></ion-icon>
+            </p>
+
+            <h3 class="text-lg font-semibold text-gray-700 mb-3">Checklist Azioni</h3>
+            <div class="space-y-3 text-gray-800">
+                <label class="flex items-center p-3 bg-gray-50 rounded-md">
+                    <input type="checkbox" id="infra14-ident" data-report-info='{"action": "Identificazione minore <14 e genitori", "refs": ["Art. 349 cpp (con cautele)"], "verbale": "Verbale Identificazione (ai fini civili)"}' class="h-5 w-5 text-blue-600 rounded mr-3">
+                    Completa identificazione del minore e degli esercenti resp. genitoriale.
+                </label>
+                <div class="p-3 bg-gray-50 rounded-md">
+                     <label class="flex items-center">
+                        <input type="checkbox" id="infra14-foto" data-report-info='{"action": "Fotosegnalamento minore <14", "refs": ["Art. 349 cpp", "Circ. Min. Interno"], "verbale": "Verbale Fotosegnalamento (<14)"}' class="h-5 w-5 text-blue-600 rounded mr-3">
+                        Procedere a Fotosegnalamento (solo se indispensabile per identificazione).
+                        <ion-icon name="information-circle-outline" class="info-icon" onclick="showModal('info-foto-infra14')"></ion-icon>
+                    </label>
+                    <!-- I pulsanti verranno iniettati qui da JS -->
+                    <button class="template-button" onclick="showModal('template-fotosegnalamento-infra14')">
+                        <ion-icon name="document-text-outline"></ion-icon>
+                        Fax-Simile Verbale Fotosegnalamento
+                    </button>
+                </div>
+                <label class="flex items-center p-3 bg-gray-50 rounded-md">
+                    <input type="checkbox" id="infra14-fatto" data-report-info='{"action": "Ricostruzione fatto", "refs": ["-"], "verbale": "Annotazione di Servizio"}' class="h-5 w-5 text-blue-600 rounded mr-3">
+                    Ricostruire il fatto (Annotazione di servizio dettagliata).
+                </label>
+                <label class="flex items-center p-3 bg-gray-50 rounded-md">
+                    <input type="checkbox" id="infra14-affido" data-report-info='{"action": "Affidamento/Messa in sicurezza <14", "refs": ["Art. 403 c.c."], "verbale": "Verbale Affidamento / Annotazione Collocamento"}' class="h-5 w-5 text-blue-600 rounded mr-3">
+                    Affidamento e Messa in Sicurezza.
+                    <ion-icon name="information-circle-outline" class="info-icon" onclick="showModal('info-affidamento-infra14')"></ion-icon>
+                </label>
+            </div>
+
+            <h3 class="text-lg font-semibold text-gray-700 mt-6 mb-3">Atti Finali da Redigere</h3>
+            <div class="space-y-3 text-gray-800">
+                <div class="p-3 bg-blue-50 rounded-md">
+                    <label class="flex items-center">
+                        <input type="checkbox" id="infra14-segnalazione" data-report-info='{"action": "Redazione Segnalazione Pregiudizio", "refs": ["Art. 25 RDL 1404/34"], "verbale": "Segnalazione Pregiudizio PM Minorile"}' class="h-5 w-5 text-blue-600 rounded mr-3">
+                        Redigere <strong>Segnalazione di situazione di pregiudizio</strong> (NON una CNR).
+                        <ion-icon name="information-circle-outline" class="info-icon" onclick="showModal('info-segnalazione-pregiudizio')"></ion-icon>
+                    </label>
+                    <!-- I pulsanti verranno iniettati qui da JS -->
+                    <button class="template-button" onclick="showModal('template-segnalazione-pregiudizio')">
+                        <ion-icon name="document-text-outline"></ion-icon>
+                        Fax-Simile Segnalazione
+                    </button>
+                </div>
+                <label class="flex items-center p-3 bg-blue-50 rounded-md">
+                    <input type="checkbox" id="infra14-trasmissione" data-report-info='{"action": "Trasmissione Segnalazione PM Minorile [COMPETENTE]", "refs": ["-"], "verbale": "-"}' class="h-5 w-5 text-blue-600 rounded mr-3">
+                    <!-- Suggerimento 1: Rimozione Competenza Hardcoded -->
+                    Trasmettere Segnalazione alla <strong>Procura della Repubblica c/o Tribunale per i Minorenni [COMPETENTE PER TERRITORIO]</strong>.
+                </label>
+            </div>
+            
+            <button onclick="generateReport()" class="w-full bg-green-600 text-white p-4 rounded-lg font-semibold shadow hover:bg-green-700 transition-colors text-lg mt-6">
+                Genera Report Riepilogativo
+            </button>
+        </div>
+
+        <!-- =============================================== -->
+        <!-- FLUSSO B: MINORE 14-17 ANNI (IMPUTABILE)    -->
+        <!-- =============================================== -->
+        <div id="step-imputabile-start" class="wizard-step bg-white p-6 rounded-lg shadow-lg" style="display: none;">
+            <h2 class="text-2xl font-semibold text-green-700 mb-4">Procedura Minore 14-17 anni (Imputabile)</h2>
+            <p class="bg-green-50 p-4 rounded-md text-green-700 mb-6">
+                Si avvia il procedimento penale minorile. È obbligatorio attivare immediatamente le garanzie difensive e protettive.
+            </p>
+
+            <h3 class="text-lg font-semibold text-gray-700 mb-3">Checklist Azioni Preliminari (Obbligatorie)</h3>
+            <div class="space-y-3 text-gray-800">
+                <label class="flex items-center p-3 bg-gray-50 rounded-md">
+                    <input type="checkbox" id="imp-ident" data-report-info='{"action": "Identificazione minore 14-17", "refs": ["Art. 349 cpp", "Art. 20 DLgs 272/89"], "verbale": "Verbale Identificazione, Elezione Domicilio, Nomina Difensore"}' class="h-5 w-5 text-blue-600 rounded mr-3">
+                    Identificazione (art. 349 c.p.p. con cautele).
+                    <ion-icon name="information-circle-outline" class="info-icon" onclick="showModal('info-identificazione-cautele')"></ion-icon>
+                </label>
+                 <div class="p-3 bg-gray-50 rounded-md border-l-4 border-yellow-500">
+                    <label class="flex items-center font-semibold">
+                        *Se rifiuta generalità o è senza documenti*
+                        <ion-icon name="information-circle-outline" class="info-icon" onclick="showModal('info-accompagnamento-ident')"></ion-icon>
+                    </label>
+                    <label class="flex items-center mt-2">
+                         <input type="checkbox" id="imp-accomp-ident" data-report-info='{"action": "Accompagnamento per Identificazione", "refs": ["Art. 349 cpp", "Art. 11 DLgs 121/2018"], "verbale": "Verbale Accompagnamento Identificazione"}' class="h-5 w-5 text-yellow-600 rounded mr-3">
+                        Procedere ad accompagnamento coattivo in ufficio.
+                    </label>
+                    <!-- I pulsanti verranno iniettati qui da JS -->
+                    <button class="template-button" onclick="showModal('template-accompagnamento-ident')">
+                        <ion-icon name="document-text-outline"></ion-icon>
+                        Fax-Simile Accomp. Identificazione
+                    </button>
+                </div>
+                <div class="p-3 bg-gray-50 rounded-md">
+                     <label class="flex items-center">
+                        <input type="checkbox" id="imp-foto" data-report-info='{"action": "Fotosegnalamento minore 14-17", "refs": ["Art. 349 cpp", "Art. 7bis DL 144/05"], "verbale": "Verbale Fotosegnalamento (14-17)"}' class="h-5 w-5 text-blue-600 rounded mr-3">
+                        Procedere a Fotosegnalamento (AFIS) e rilievi dattiloscopici.
+                        <ion-icon name="information-circle-outline" class="info-icon" onclick="showModal('info-fotosegnalamento')"></ion-icon>
+                    </label>
+                    <!-- I pulsanti verranno iniettati qui da JS -->
+                    <button class="template-button" onclick="showModal('template-fotosegnalamento')">
+                        <ion-icon name="document-text-outline"></ion-icon>
+                        Fax-Simile Verbale Fotosegnalamento
+                    </button>
+                </div>
+                <label class="flex items-center p-3 bg-gray-50 rounded-md">
+                    <input type="checkbox" id="imp-avviso-gen" data-report-info='{"action": "Avviso immediato esercenti resp. genitoriale", "refs": ["Art. 12 DPR 448/88"], "verbale": "Annotazione / Contenuto nel Verbale Identificazione"}' class="h-5 w-5 text-blue-600 rounded mr-3">
+                    <strong>Avvisare immediatamente</strong> esercenti resp. genitoriale.
+                    <ion-icon name="information-circle-outline" class="info-icon" onclick="showModal('info-assistenza-affettiva')"></ion-icon>
+                </label>
+                <label class="flex items-center p-3 bg-gray-50 rounded-md">
+                    <input type="checkbox" id="imp-nomina-dif" data-report-info='{"action": "Nomina difensore (elenchi speciali)", "refs": ["Art. 11 DPR 448/88"], "verbale": "Verbale Identificazione, Elezione Domicilio, Nomina Difensore"}' class="h-5 w-5 text-blue-600 rounded mr-3">
+                    <strong>Nominare Difensore</strong> (dagli elenchi specializzati minorili).
+                    <ion-icon name="information-circle-outline" class="info-icon" onclick="showModal('info-difensore-specializzato')"></ion-icon>
+                </label>
+            </div>
+
+            <h3 class="text-lg font-semibold text-gray-700 mt-6 mb-3">Atti da Redigere Subito</h3>
+            <div class="space-y-3 text-gray-800">
+                <div class="p-3 bg-blue-50 rounded-md">
+                    <label class="flex items-center">
+                        <input type="checkbox" id="imp-verb-ident" data-report-info='{"action": "Redazione Verbale Identificazione", "refs": ["Art. 349 cpp", "Art. 161 cpp", "Art. 96 cpp"], "verbale": "Verbale Identificazione, Elezione Domicilio, Nomina Difensore"}' class="h-5 w-5 text-blue-600 rounded mr-3">
+                        Verbale di Identificazione, Elezione Domicilio e Nomina Difensore.
+                    </label>
+                    <!-- I pulsanti verranno iniettati qui da JS -->
+                    <button class="template-button" onclick="showModal('template-verbale-identificazione')">
+                        <ion-icon name="document-text-outline"></ion-icon>
+                        Fax-Simile Verbale Identificazione
+                    </button>
+                </div>
+            </div>
+
+            <h3 class="text-lg font-semibold text-gray-700 mt-6 mb-3">Atti di Indagine d'Iniziativa (Opzionali)</h3>
+            <div class="space-y-4">
+                 <button onclick="goToStep('step-perquisizione')" class="w-full text-left bg-gray-200 text-gray-800 p-4 rounded-lg font-semibold shadow hover:bg-gray-300 transition-colors">
+                    Perquisizione e Sequestro
+                </button>
+                <button onclick="goToStep('step-sit-indagato')" class="w-full text-left bg-gray-200 text-gray-800 p-4 rounded-lg font-semibold shadow hover:bg-gray-300 transition-colors">
+                    Assunzione Sommarie Informazioni (SIT)
+                </button>
+                <button onclick="goToStep('step-spontanee')" class="w-full text-left bg-gray-200 text-gray-800 p-4 rounded-lg font-semibold shadow hover:bg-gray-300 transition-colors">
+                    Ricezione Spontanee Dichiarazioni
+                </button>
+            </div>
+            
+            <button onclick="goToStep('step-flagranza')" class="w-full bg-blue-700 text-white p-4 rounded-lg font-semibold shadow hover:bg-blue-800 transition-colors text-lg mt-8">
+                Avanti (Valutazione Misure Precautelari)
+            </button>
+        </div>
+        
+        <!-- =============================================== -->
+        <!-- NUOVI FLUSSI INDAGINE (PERQUISIZIONE, SIT, ECC) -->
+        <!-- =============================================== -->
+        
+        <!-- Step B.1: Perquisizione e Sequestro -->
+        <div id="step-perquisizione" class="wizard-step bg-white p-6 rounded-lg shadow-lg" style="display: none;">
+            <h2 class="text-2xl font-semibold text-gray-800 mb-4">Atti: Perquisizione e Sequestro</h2>
+            <p class="bg-yellow-50 p-4 rounded-md text-yellow-700 mb-6">
+                <strong>Attenzione Garanzie:</strong> La perquisizione d'iniziativa (es. flagranza) richiede avvisi specifici.
+                <ion-icon name="information-circle-outline" class="info-icon" onclick="showModal('info-perquisizione')"></ion-icon>
+            </p>
+            <h3 class="text-lg font-semibold text-gray-700 mb-3">Checklist Azioni</h3>
+            <div class="space-y-3 text-gray-800">
+                <label class="flex items-center p-3 bg-gray-50 rounded-md">
+                    <input type="checkbox" id="perq-avviso-gen" data-report-info='{"action": "Avviso facoltà assistenza genitore per perquisizione", "refs": ["Art. 12 DPR 448/88"], "verbale": "Verbale Perquisizione"}' class="h-5 w-5 text-blue-600 rounded mr-3">
+                    Avvisare l'esercente resp. genitoriale (Art. 12) della facoltà di assistere.
+                </label>
+                <label class="flex items-center p-3 bg-gray-50 rounded-md">
+                    <input type="checkbox" id="perq-avviso-dif" data-report-info='{"action": "Avviso facoltà assistenza difensore per perquisizione", "refs": ["Art. 114 Disp Att cpp"], "verbale": "Verbale Perquisizione"}' class="h-5 w-5 text-blue-600 rounded mr-3">
+                    Avvisare il Difensore (già nominato) della facoltà di assistere (se reperibile e senza pregiudizio per l'urgenza).
+                </label>
+                 <div class="p-3 bg-blue-50 rounded-md">
+                    <label class="flex items-center">
+                        <input type="checkbox" id="perq-verbale" data-report-info='{"action": "Redazione Verbale Perquisizione", "refs": ["Art. 352 cpp", "Art. 41 TULPS"], "verbale": "Verbale Perquisizione"}' class="h-5 w-5 text-blue-600 rounded mr-3">
+                        Redigere <strong>Verbale di Perquisizione</strong> (Personale/Locale).
+                    </label>
+                    <!-- I pulsanti verranno iniettati qui da JS -->
+                    <button class="template-button" onclick="showModal('template-perquisizione')">
+                        <ion-icon name="document-text-outline"></ion-icon>
+                        Fax-Simile Verbale Perquisizione
+                    </button>
+                </div>
+                 <div class="p-3 bg-blue-50 rounded-md">
+                    <label class="flex items-center">
+                        <input type="checkbox" id="perq-sequestro" data-report-info='{"action": "Redazione Verbale Sequestro", "refs": ["Art. 354 cpp"], "verbale": "Verbale Sequestro"}' class="h-5 w-5 text-blue-600 rounded mr-3">
+                        *Se rinvenuto corpo reato*: Redigere <strong>Verbale di Sequestro</strong>.
+                        <ion-icon name="information-circle-outline" class="info-icon" onclick="showModal('info-sequestro')"></ion-icon>
+                    </label>
+                    <!-- I pulsanti verranno iniettati qui da JS -->
+                    <button class="template-button" onclick="showModal('template-sequestro')">
+                        <ion-icon name="document-text-outline"></ion-icon>
+                        Fax-Simile Verbale Sequestro
+                    </button>
+                </div>
+            </div>
+             <button onclick="goToStep('step-imputabile-start')" class="w-full bg-gray-500 text-white p-4 rounded-lg font-semibold shadow hover:bg-gray-600 transition-colors text-lg mt-6">
+                Torna a Flusso Principale
+            </button>
+        </div>
+
+        <!-- Step B.2: Assunzione Sommarie Informazioni (SIT) Indagato -->
+        <div id="step-sit-indagato" class="wizard-step bg-white p-6 rounded-lg shadow-lg" style="display: none;">
+            <h2 class="text-2xl font-semibold text-gray-800 mb-4">Atti: Assunzione Sommarie Informazioni (SIT)</h2>
+            <p class="bg-red-50 p-4 rounded-md text-red-700 mb-6">
+                <strong>GARANZIE OBBLIGATORIE.</strong> Non si può procedere senza la presenza del difensore e del genitore.
+                <ion-icon name="information-circle-outline" class="info-icon" onclick="showModal('info-sit-indagato')"></ion-icon>
+            </p>
+            <h3 class="text-lg font-semibold text-gray-700 mb-3">Checklist Azioni</h3>
+            <div class="space-y-3 text-gray-800">
+                <label class="flex items-center p-3 bg-red-50 rounded-md">
+                    <input type="checkbox" id="sit-presenza-dif" data-report-info='{"action": "Presenza obbligatoria Difensore per SIT", "refs": ["Art. 350 cpp"], "verbale": "Verbale SIT"}' class="h-5 w-5 text-red-600 rounded mr-3">
+                    Presenza obbligatoria del <strong>Difensore</strong> (di fiducia o d'ufficio).
+                </label>
+                <label class="flex items-center p-3 bg-red-50 rounded-md">
+                    <input type="checkbox" id="sit-presenza-gen" data-report-info='{"action": "Presenza obbligatoria Genitore per SIT", "refs": ["Art. 12 DPR 448/88"], "verbale": "Verbale SIT"}' class="h-5 w-5 text-red-600 rounded mr-3">
+                    Presenza obbligatoria dell'<strong>Esercente Resp. Genitoriale</strong> (Art. 12).
+                </label>
+                <label class="flex items-center p-3 bg-gray-50 rounded-md">
+                    <input type="checkbox" id="sit-avvisi" data-report-info='{"action": "Avvisi ex Art. 64 cpp", "refs": ["Art. 64 cpp"], "verbale": "Verbale SIT"}' class="h-5 w-5 text-blue-600 rounded mr-3">
+                    Dare avvisi ex Art. 64 c.p.p. (facoltà di non rispondere, ecc.).
+                </label>
+                 <div class="p-3 bg-blue-50 rounded-md">
+                    <label class="flex items-center">
+                        <input type="checkbox" id="sit-verbale" data-report-info='{"action": "Redazione Verbale SIT", "refs": ["Art. 350 cpp", "Art. 357 cpp"], "verbale": "Verbale SIT"}' class="h-5 w-5 text-blue-600 rounded mr-3">
+                        Redigere <strong>Verbale di Sommarie Informazioni</strong>.
+                    </label>
+                    <!-- I pulsanti verranno iniettati qui da JS -->
+                    <button class="template-button" onclick="showModal('template-sit-indagato')">
+                        <ion-icon name="document-text-outline"></ion-icon>
+                        Fax-Simile Verbale SIT
+                    </button>
+                </div>
+            </div>
+             <button onclick="goToStep('step-imputabile-start')" class="w-full bg-gray-500 text-white p-4 rounded-lg font-semibold shadow hover:bg-gray-600 transition-colors text-lg mt-6">
+                Torna a Flusso Principale
+            </button>
+        </div>
+        
+        <!-- Step B.3: Spontanee Dichiarazioni -->
+        <div id="step-spontanee" class="wizard-step bg-white p-6 rounded-lg shadow-lg" style="display: none;">
+            <h2 class="text-2xl font-semibold text-gray-800 mb-4">Atti: Spontanee Dichiarazioni</h2>
+            <p class="bg-yellow-50 p-4 rounded-md text-yellow-700 mb-6">
+                Se il minore, <strong>non richiesto</strong>, rende dichiarazioni auto-indizianti, la P.G. non deve interromperlo ma verbalizzare.
+                <ion-icon name="information-circle-outline" class="info-icon" onclick="showModal('info-spontanee')"></ion-icon>
+            </p>
+            <h3 class="text-lg font-semibold text-gray-700 mb-3">Checklist Azioni</h3>
+            <div class="space-y-3 text-gray-800">
+                <label class="flex items-center p-3 bg-gray-50 rounded-md">
+                    <input type="checkbox" id="spont-presenze" data-report-info='{"action": "Assicurare presenza Genitore/Difensore (se possibile)", "refs": ["Art. 350 c.7 cpp"], "verbale": "Verbale Spontanee Dichiarazioni"}' class="h-5 w-5 text-blue-600 rounded mr-3">
+                    Assicurare presenza Genitore e Difensore (se possibile e senza ritardo).
+                </label>
+                 <div class="p-3 bg-blue-50 rounded-md">
+                    <label class="flex items-center">
+                        <input type="checkbox" id="spont-verbale" data-report-info='{"action": "Redazione Verbale Spontanee Dichiarazioni", "refs": ["Art. 350 c.7 cpp", "Art. 357 cpp"], "verbale": "Verbale Spontanee Dichiarazioni"}' class="h-5 w-5 text-blue-600 rounded mr-3">
+                        Redigere <strong>Verbale di Spontanee Dichiarazioni</strong>.
+                    </label>
+                    <!-- I pulsanti verranno iniettati qui da JS -->
+                    <button class="template-button" onclick="showModal('template-spontanee')">
+                        <ion-icon name="document-text-outline"></ion-icon>
+                        Fax-Simile Verbale Spontanee
+                    </button>
+                </div>
+            </div>
+             <button onclick="goToStep('step-imputabile-start')" class="w-full bg-gray-500 text-white p-4 rounded-lg font-semibold shadow hover:bg-gray-600 transition-colors text-lg mt-6">
+                Torna a Flusso Principale
+            </button>
+        </div>
+
+        <!-- =============================================== -->
+        <!-- FLUSSO MISURE PRECAUTELARI (Flagranza e Fermo) -->
+        <!-- =============================================== -->
+        
+        <!-- Step 3: Flagranza? -->
+        <div id="step-flagranza" class="wizard-step bg-white p-6 rounded-lg shadow-lg" style="display: none;">
+            <h2 class="text-2xl font-semibold text-gray-800 mb-6">3. Il minore è in flagranza o sussistono i presupposti per il Fermo?</h2>
+            <div class="space-y-4">
+                <button onclick="goToStep('step-flagranza-si')" data-search-terms="flagranza pericolo fuga arresto fermo accompagnamento" class="w-full text-left bg-red-100 text-red-800 p-4 rounded-lg font-semibold shadow hover:bg-red-200 transition-colors">
+                    Sì, Flagranza o Pericolo di Fuga
+                </button>
+                <button onclick="goToStep('step-stato-liberta')" data-search-terms="stato libertà nessuna misura" class="w-full text-left bg-green-100 text-green-800 p-4 rounded-lg font-semibold shadow hover:bg-green-200 transition-colors">
+                    No, si procede in stato di libertà
+                </button>
+            </div>
+        </div>
+
+        <!-- Step 4.1: Flagranza - Valutazione Misure (MODIFICATO) -->
+        <div id="step-flagranza-si" class="wizard-step bg-white p-6 rounded-lg shadow-lg" style="display: none;">
+            <h2 class="text-2xl font-semibold text-red-700 mb-4">4. Valutazione Misure Precautelari</h2>
+            <p class="bg-red-50 p-4 rounded-md text-red-700 mb-6">
+                <strong>Attenzione:</strong> Le misure precautelari sono <strong>SEMPRE FACOLTATIVE</strong>. La scelta richiede una valutazione discrezionale (Gravità Fatto, Età, Personalità).
+                <ion-icon name="information-circle-outline" class="info-icon" onclick="showModal('info-discrezionalita-misure')"></ion-icon>
+            </p>
+
+            <h3 class="text-lg font-semibold text-gray-700 mb-3">Scegli la fattispecie:</h3>
+            <div class="space-y-4">
+                <button onclick="goToStep('step-arresto')" data-search-terms="arresto art. 16 caivano flagranza" class="w-full text-left bg-gray-200 text-gray-800 p-4 rounded-lg shadow hover:bg-gray-300 transition-colors">
+                    <strong>Arresto (Art. 16) - Flagranza</strong>
+                    <span class="block text-sm font-normal">Delitto non colposo con pena max >= 6 anni (o reati 'Caivano', es. spaccio lieve, violenza/resistenza P.U.).
+                        <!-- AGGIUNTO LINK A INFO DECRETO CAIVANO -->
+                        <ion-icon name="information-circle-outline" class="info-icon !text-sm !ml-1" onclick="event.stopPropagation(); showModal('info-decreto-caivano')"></ion-icon>
+                    </span>
+                </button>
+                <button onclick="goToStep('step-fermo')" data-search-terms="fermo art. 17 gravi indizi pericolo fuga" class="w-full text-left bg-gray-200 text-gray-800 p-4 rounded-lg shadow hover:bg-gray-300 transition-colors">
+                    <strong>Fermo (Art. 17) - Gravi Indizi + Pericolo Fuga</strong>
+                    <span class="block text-sm font-normal">Delitto con pena max >= 6 anni E pena min >= 2 anni.
+                    <ion-icon name="information-circle-outline" class="info-icon !text-sm !ml-1" onclick="event.stopPropagation(); showModal('info-fermo')"></ion-icon>
+                    </span>
+                </button>
+                <button onclick="goToStep('step-accompagnamento')" data-search-terms="accompagnamento art. 18-bis flagranza" class="w-full text-left bg-gray-200 text-gray-800 p-4 rounded-lg shadow hover:bg-gray-300 transition-colors">
+                    <strong>Accompagnamento (Art. 18-bis) - Flagranza</strong>
+                    <span class="block text-sm font-normal">Delitto non colposo con pena max >= 3 anni (o reati 'Caivano', es. furto semplice, lesioni).
+                        <!-- AGGIUNTO LINK A INFO DECRETO CAIVANO -->
+                        <ion-icon name="information-circle-outline" class="info-icon !text-sm !ml-1" onclick="event.stopPropagation(); showModal('info-decreto-caivano')"></ion-icon>
+                    </span>
+                </button>
+                <button onclick="goToStep('step-stato-liberta')" class="w-full text-left bg-gray-200 text-gray-800 p-4 rounded-lg shadow hover:bg-gray-300 transition-colors">
+                    <strong>Nessuna Misura</strong>
+                    <span class="block text-sm font-normal">Si procede in stato di libertà (valutazione discrezionale negativa).</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Step 4.1a: Procedura ARRESTO -->
+        <div id="step-arresto" class="wizard-step bg-white p-6 rounded-lg shadow-lg" style="display: none;">
+            <h2 class="text-2xl font-semibold text-red-700 mb-4">Procedura: Arresto in Flagranza (Art. 16)</h2>
+            <h3 class="text-lg font-semibold text-gray-700 mb-3">Checklist Azioni Immediate</h3>
+            <div class="space-y-3 text-gray-800">
+                <label class="flex items-center p-3 bg-gray-50 rounded-md">
+                    <input type="checkbox" id="arresto-avviso-pm" data-report-info='{"action": "Avviso immediato PM per Arresto", "refs": ["Art. 18 DPR 448/88"], "verbale": "Verbale Arresto"}' class="h-5 w-5 text-blue-600 rounded mr-3">
+                    <!-- Suggerimento 1: Rimozione Competenza Hardcoded -->
+                    <strong>Avvisare immediatamente PM Minorile [COMPETENTE PER TERRITORIO]</strong>.
+                </label>
+                <label class="flex items-center p-3 bg-gray-50 rounded-md">
+                    <input type="checkbox" id="arresto-avviso-famdif" data-report-info='{"action": "Avviso immediato Genitori/Difensore per Arresto", "refs": ["Art. 18 DPR 448/88"], "verbale": "Verbale Arresto"}' class="h-5 w-5 text-blue-600 rounded mr-3">
+                    <strong>Avvisare immediatamente Genitori</strong> e <strong>Difensore</strong>.
+                </label>
+                <label class="flex items-center p-3 bg-gray-50 rounded-md">
+                    <input type="checkbox" id="arresto-avviso-ussm" data-report-info='{"action": "Avviso USSM per Arresto", "refs": ["Art. 18 DPR 448/88"], "verbale": "Annotazione"}' class="h-5 w-5 text-blue-600 rounded mr-3">
+                    <strong>Avvisare Servizi Minorili (USSM)</strong>.
+                </label>
+                <label class="flex items-center p-3 bg-gray-50 rounded-md">
+                    <input type="checkbox" id="arresto-locali" data-report-info='{"action": "Trattenimento in locali separati", "refs": ["Art. 20 DLgs 272/89"], "verbale": "-"}' class="h-5 w-5 text-blue-600 rounded mr-3">
+                    Trattenere in locali separati dai maggiorenni.
+                </label>
+                <label class="flex items-center p-3 bg-gray-50 rounded-md">
+                    <input type="checkbox" id="arresto-disp-pm" data-report-info='{"action": "Attesa/Esecuzione disposizioni PM per collocazione", "refs": ["Art. 18 DPR 448/88"], "verbale": "Biglietto Accompagnamento CPA/Comunità"}' class="h-5 w-5 text-blue-600 rounded mr-3">
+                    Attendere disposizioni PM per collocazione (CPA, Comunità, Abitazione).
+                </label>
+            </div>
+            
+            <h3 class="text-lg font-semibold text-gray-700 mt-6 mb-3">Atti da Redigere</h3>
+            <div class="space-y-3 text-gray-800">
+                <div class="p-3 bg-blue-50 rounded-md">
+                    <label class="flex items-center">
+                        <input type="checkbox" id="arresto-verbale" data-report-info='{"action": "Redazione Verbale Arresto", "refs": ["Art. 16 DPR 448/88", "Art. 386 cpp"], "verbale": "Verbale Arresto"}' class="h-5 w-5 text-blue-600 rounded mr-3">
+                        <strong>Verbale di Arresto</strong> (motivando la scelta discrezionale).
+                        <ion-icon name="information-circle-outline" class="info-icon" onclick="showModal('info-discrezionalita-misure')"></ion-icon>
+                    </label>
+                    <!-- I pulsanti verranno iniettati qui da JS -->
+                    <button class="template-button" onclick="showModal('template-verbale-arresto')">
+                        <ion-icon name="document-text-outline"></ion-icon>
+                        Fax-Simile Verbale Arresto
+                    </button>
+                </div>
+                <label class="flex items-center p-3 bg-blue-50 rounded-md">
+                    <input type="checkbox" id="arresto-trasm-verb" data-report-info='{"action": "Trasmissione Verbale Arresto al PM (entro 24h)", "refs": ["Art. 386 cpp"], "verbale": "-"}' class="h-5 w-5 text-blue-600 rounded mr-3">
+                    Trasmettere Verbale di Arresto al PM (entro 24h).
+                </label>
+            </div>
+
+            <button onclick="goToStep('step-cnr')" class="w-full bg-blue-700 text-white p-4 rounded-lg font-semibold shadow hover:bg-blue-800 transition-colors text-lg mt-6 mr-2 inline-block w-auto">
+                Vai a CNR
+            </button>
+            <button onclick="generateReport()" class="w-full bg-green-600 text-white p-4 rounded-lg font-semibold shadow hover:bg-green-700 transition-colors text-lg mt-6 inline-block w-auto">
+                Genera Report Riepilogativo
+            </button>
+        </div>
+        
+        <!-- Step 4.1c: Procedura FERMO (NUOVO) -->
+        <div id="step-fermo" class="wizard-step bg-white p-6 rounded-lg shadow-lg" style="display: none;">
+            <h2 class="text-2xl font-semibold text-red-700 mb-4">Procedura: Fermo di Indiziato (Art. 17)</h2>
+            <h3 class="text-lg font-semibold text-gray-700 mb-3">Checklist Azioni Immediate</h3>
+            <div class="space-y-3 text-gray-800">
+                <label class="flex items-center p-3 bg-gray-50 rounded-md">
+                    <input type="checkbox" id="fermo-avviso-pm" data-report-info='{"action": "Avviso immediato PM per Fermo", "refs": ["Art. 18 DPR 448/88"], "verbale": "Verbale Fermo"}' class="h-5 w-5 text-blue-600 rounded mr-3">
+                    <!-- Suggerimento 1: Rimozione Competenza Hardcoded -->
+                    <strong>Avvisare immediatamente PM Minorile [COMPETENTE PER TERRITORIO]</strong>.
+                </label>
+                <label class="flex items-center p-3 bg-gray-50 rounded-md">
+                    <input type="checkbox" id="fermo-avviso-famdif" data-report-info='{"action": "Avviso immediato Genitori/Difensore per Fermo", "refs": ["Art. 18 DPR 448/88"], "verbale": "Verbale Fermo"}' class="h-5 w-5 text-blue-600 rounded mr-3">
+                    <strong>Avvisare immediatamente Genitori</strong> e <strong>Difensore</strong>.
+                </label>
+                <label class="flex items-center p-3 bg-gray-50 rounded-md">
+                    <input type="checkbox" id="fermo-avviso-ussm" data-report-info='{"action": "Avviso USSM per Fermo", "refs": ["Art. 18 DPR 448/88"], "verbale": "Annotazione"}' class="h-5 w-5 text-blue-600 rounded mr-3">
+                    <strong>Avvisare Servizi Minorili (USSM)</strong>.
+                </label>
+                <label class="flex items-center p-3 bg-gray-50 rounded-md">
+                    <input type="checkbox" id="fermo-locali" data-report-info='{"action": "Trattenimento in locali separati", "refs": ["Art. 20 DLgs 272/89"], "verbale": "-"}' class="h-5 w-5 text-blue-600 rounded mr-3">
+                    Trattenere in locali separati dai maggiorenni.
+                </label>
+                <label class="flex items-center p-3 bg-gray-50 rounded-md">
+                    <input type="checkbox" id="fermo-disp-pm" data-report-info='{"action": "Attesa/Esecuzione disposizioni PM per collocazione", "refs": ["Art. 18 DPR 448/88"], "verbale": "Biglietto Accompagnamento CPA/Comunità"}' class="h-5 w-5 text-blue-600 rounded mr-3">
+                    Attendere disposizioni PM per collocazione (CPA, Comunità, Abitazione).
+                </label>
+            </div>
+            
+            <h3 class="text-lg font-semibold text-gray-700 mt-6 mb-3">Atti da Redigere</h3>
+            <div class="space-y-3 text-gray-800">
+                <div class="p-3 bg-blue-50 rounded-md">
+                    <label class="flex items-center">
+                        <input type="checkbox" id="fermo-verbale" data-report-info='{"action": "Redazione Verbale Fermo", "refs": ["Art. 17 DPR 448/88", "Art. 386 cpp"], "verbale": "Verbale Fermo"}' class="h-5 w-5 text-blue-600 rounded mr-3">
+                        <strong>Verbale di Fermo</strong> (motivando Gravi Indizi e Pericolo Fuga).
+                    </label>
+                    <!-- I pulsanti verranno iniettati qui da JS -->
+                    <button class="template-button" onclick="showModal('template-fermo')">
+                        <ion-icon name="document-text-outline"></ion-icon>
+                        Fax-Simile Verbale Fermo
+                    </button>
+                </div>
+                <label class="flex items-center p-3 bg-blue-50 rounded-md">
+                    <input type="checkbox" id="fermo-trasm-verb" data-report-info='{"action": "Trasmissione Verbale Fermo al PM (entro 24h)", "refs": ["Art. 386 cpp"], "verbale": "-"}' class="h-5 w-5 text-blue-600 rounded mr-3">
+                    Trasmettere Verbale di Fermo al PM (entro 24h).
+                </label>
+            </div>
+
+            <button onclick="goToStep('step-cnr')" class="w-full bg-blue-700 text-white p-4 rounded-lg font-semibold shadow hover:bg-blue-800 transition-colors text-lg mt-6 mr-2 inline-block w-auto">
+                Vai a CNR
+            </button>
+             <button onclick="generateReport()" class="w-full bg-green-600 text-white p-4 rounded-lg font-semibold shadow hover:bg-green-700 transition-colors text-lg mt-6 inline-block w-auto">
+                Genera Report Riepilogativo
+            </button>
+        </div>
+        
+        <!-- Step 4.1b: Procedura ACCOMPAGNAMENTO -->
+        <div id="step-accompagnamento" class="wizard-step bg-white p-6 rounded-lg shadow-lg" style="display: none;">
+            <h2 class="text-2xl font-semibold text-orange-700 mb-4">Procedura: Accompagnamento (Art. 18-bis)</h2>
+            <h3 class="text-lg font-semibold text-gray-700 mb-3">Checklist Azioni</h3>
+            <div class="space-y-3 text-gray-800">
+                <label class="flex items-center p-3 bg-gray-50 rounded-md">
+                    <input type="checkbox" id="accomp-conduzione" data-report-info='{"action": "Conduzione minore in ufficio PG", "refs": ["Art. 18bis DPR 448/88"], "verbale": "Verbale Accompagnamento"}' class="h-5 w-5 text-blue-600 rounded mr-3">
+                    Condurre minore presso Uffici PG (Trattenimento max 12 ore).
+                </label>
+                <label class="flex items-center p-3 bg-gray-50 rounded-md">
+                    <input type="checkbox" id="accomp-avviso-pm" data-report-info='{"action": "Avviso immediato PM per Accompagnamento", "refs": ["Art. 18bis DPR 448/88"], "verbale": "Verbale Accompagnamento"}' class="h-5 w-5 text-blue-600 rounded mr-3">
+                    <!-- Suggerimento 1: Rimozione Competenza Hardcoded -->
+                    <strong>Avvisare immediatamente PM Minorile [COMPETENTE PER TERRITORIO]</strong>.
+                </label>
+                <label class="flex items-center p-3 bg-gray-50 rounded-md">
+                    <input type="checkbox" id="accomp-invito-gen" data-report-info='{"action": "Invito genitori/affidatari per consegna", "refs": ["Art. 18bis DPR 448/88"], "verbale": "Verbale Accompagnamento"}' class="h-5 w-5 text-blue-600 rounded mr-3">
+                    Invitare genitori/affidatari a prenderlo in consegna.
+                </label>
+                <label class="flex items-center p-3 bg-gray-50 rounded-md">
+                    <input type="checkbox" id="accomp-consegna" data-report-info='{"action": "Consegna minore a genitori/affidatari", "refs": ["Art. 18bis c.2 DPR 448/88"], "verbale": "Verbale Consegna"}' class="h-5 w-5 text-blue-600 rounded mr-3">
+                    Consegnare ai genitori/affidatari.
+                    <ion-icon name="information-circle-outline" class="info-icon" onclick="showModal('info-consegna-accompagnamento')"></ion-icon>
+                </label>
+                 <label class="flex items-center p-3 bg-yellow-50 rounded-md">
+                    <input type="checkbox" id="accomp-inidonei" data-report-info='{"action": "Avviso PM per inidoneità/irreperibilità genitori", "refs": ["Art. 18bis DPR 448/88"], "verbale": "Annotazione / Biglietto Accompagnamento CPA/Comunità"}' class="h-5 w-5 text-yellow-600 rounded mr-3">
+                    *Se genitori non reperibili/idonei*: Avvisare PM per collocazione (CPA/Comunità).
+                </label>
+            </div>
+            
+            <h3 class="text-lg font-semibold text-gray-700 mt-6 mb-3">Atti da Redigere</h3>
+            <div class="space-y-3 text-gray-800">
+                <div class="p-3 bg-blue-50 rounded-md">
+                    <label class="flex items-center">
+                        <input type="checkbox" id="accomp-verbale" data-report-info='{"action": "Redazione Verbale Accompagnamento", "refs": ["Art. 18bis DPR 448/88"], "verbale": "Verbale Accompagnamento"}' class="h-5 w-5 text-blue-600 rounded mr-3">
+                        Verbale di Accompagnamento a seguito di flagranza.
+                    </label>
+                    <!-- I pulsanti verranno iniettati qui da JS -->
+                    <button class="template-button" onclick="showModal('template-verbale-accompagnamento')">
+                        <ion-icon name="document-text-outline"></ion-icon>
+                        Fax-Simile Verbale Accompagnamento
+                    </button>
+                </div>
+                <div class="p-3 bg-blue-50 rounded-md">
+                    <label class="flex items-center">
+                        <input type="checkbox" id="accomp-verb-consegna" data-report-info='{"action": "Redazione Verbale Consegna", "refs": ["Art. 18bis c.2 DPR 448/88"], "verbale": "Verbale Consegna"}' class="h-5 w-5 text-blue-600 rounded mr-3">
+                        Verbale di Consegna (se affidato ai genitori).
+                    </label>
+                    <!-- I pulsanti verranno iniettati qui da JS -->
+                    <button class="template-button" onclick="showModal('template-verbale-consegna')">
+                        <ion-icon name="document-text-outline"></ion-icon>
+                        Fax-Simile Verbale Consegna
+                    </button>
+                </div>
+            </div>
+
+            <button onclick="goToStep('step-cnr')" class="w-full bg-blue-700 text-white p-4 rounded-lg font-semibold shadow hover:bg-blue-800 transition-colors text-lg mt-6 mr-2 inline-block w-auto">
+                 Vai a CNR
+            </button>
+             <button onclick="generateReport()" class="w-full bg-green-600 text-white p-4 rounded-lg font-semibold shadow hover:bg-green-700 transition-colors text-lg mt-6 inline-block w-auto">
+                Genera Report Riepilogativo
+            </button>
+        </div>
+
+        <!-- Step 4.2: Stato di Libertà -->
+        <div id="step-stato-liberta" class="wizard-step bg-white p-6 rounded-lg shadow-lg" style="display: none;">
+            <h2 class="text-2xl font-semibold text-green-700 mb-4">Procedura: Stato di Libertà</h2>
+            <p class="bg-green-50 p-4 rounded-md text-green-700 mb-6">
+                Si procede senza misure precautelari. Completare le garanzie e assicurare l'affidamento.
+            </p>
+            <h3 class="text-lg font-semibold text-gray-700 mb-3">Checklist Azioni</h3>
+            <div class="space-y-3 text-gray-800">
+                <label class="flex items-center p-3 bg-gray-50 rounded-md">
+                    <input type="checkbox" id="liberta-garanzie" data-report-info='{"action": "Completamento Identificazione e Garanzie", "refs": ["Art. 349 cpp", "Art. 11-12 DPR 448/88"], "verbale": "Verbale Identificazione..."}' class="h-5 w-5 text-blue-600 rounded mr-3">
+                    Completare identificazione e garanzie (se non già fatto).
+                </label>
+                <label class="flex items-center p-3 bg-gray-50 rounded-md">
+                    <input type="checkbox" id="liberta-affido" data-report-info='{"action": "Affidamento minore a genitori", "refs": ["-"], "verbale": "Verbale Affidamento"}' class="h-5 w-5 text-blue-600 rounded mr-3">
+                    Affidare il minore ai genitori/esercenti potestà.
+                </label>
+                <label class="flex items-center p-3 bg-yellow-50 rounded-md">
+                    <input type="checkbox" id="liberta-inidonei" data-report-info='{"action": "Collocamento in struttura per inidoneità affidatari", "refs": ["Art. 403 c.c."], "verbale": "Annotazione / Segnalazione PM"}' class="h-5 w-5 text-yellow-600 rounded mr-3">
+                    *Se affidatari non idonei*: Collocare in struttura (info Servizi Sociali e PM).
+                </label>
+            </div>
+            
+            <button onclick="goToStep('step-cnr')" class="w-full bg-blue-700 text-white p-4 rounded-lg font-semibold shadow hover:bg-blue-800 transition-colors text-lg mt-6 mr-2 inline-block w-auto">
+                 Vai a CNR
+            </button>
+             <button onclick="generateReport()" class="w-full bg-green-600 text-white p-4 rounded-lg font-semibold shadow hover:bg-green-700 transition-colors text-lg mt-6 inline-block w-auto">
+                Genera Report Riepilogativo
+            </button>
+        </div>
+
+        <!-- Step 5: Chiusura (CNR) -->
+        <div id="step-cnr" class="wizard-step bg-white p-6 rounded-lg shadow-lg" style="display: none;">
+            <h2 class="text-2xl font-semibold text-gray-800 mb-4">5. Chiusura: Comunicazione Notizia di Reato</h2>
+            <h3 class="text-lg font-semibold text-gray-700 mb-3">Atti Finali</h3>
+            <div class="space-y-3 text-gray-800">
+                <div class="p-3 bg-blue-50 rounded-md">
+                    <label class="flex items-center">
+                        <input type="checkbox" id="cnr-redazione" data-report-info='{"action": "Redazione CNR", "refs": ["Art. 347 cpp", "Art. 9 DPR 448/88"], "verbale": "Comunicazione Notizia di Reato"}' class="h-5 w-5 text-blue-600 rounded mr-3">
+                        Redigere <strong>Comunicazione di Notizia di Reato (CNR)</strong>.
+                    </label>
+                    <!-- I pulsanti verranno iniettati qui da JS -->
+                    <button class="template-button" onclick="showModal('template-cnr')">
+                        <ion-icon name="document-text-outline"></ion-icon>
+                        Fax-Simile CNR
+                    </button>
+                </div>
+                <label class="flex items-center p-3 bg-blue-50 rounded-md">
+                    <input type="checkbox" id="cnr-trasmissione" data-report-info='{"action": "Trasmissione CNR e allegati a PM Minorile [COMPETENTE]", "refs": ["Art. 347 cpp"], "verbale": "-"}' class="h-5 w-5 text-blue-600 rounded mr-3">
+                    <!-- Suggerimento 1: Rimozione Competenza Hardcoded -->
+                    Inviare CNR e tutti i verbali allegati alla <strong>Procura della Repubblica c/o Tribunale per i Minorenni [COMPETENTE PER TERRITORIO]</strong>.
+                    <ion-icon name="information-circle-outline" class="info-icon" onclick="showModal('info-tempistiche-cnr')"></ion-icon>
+                </label>
+            </div>
+             <button onclick="generateReport()" class="w-full bg-green-600 text-white p-4 rounded-lg font-semibold shadow hover:bg-green-700 transition-colors text-lg mt-6">
+                Genera Report Riepilogativo
+            </button>
+        </div>
+        
+        <!-- =============================================== -->
+        <!-- FLUSSO C: ETÀ INCERTA                         -->
+        <!-- =============================================== -->
+        <div id="step-eta-incerta" class="wizard-step bg-white p-6 rounded-lg shadow-lg" style="display: none;">
+            <h2 class="text-2xl font-semibold text-yellow-700 mb-4">Procedura Età Incerta</h2>
+            <p class="bg-yellow-50 p-4 rounded-md text-yellow-700 mb-6">
+                <strong>Principio del *Favor Minoris* (Art. 8 D.P.R. 448/88):</strong> Il soggetto è presunto minorenne fino a prova contraria.
+            </p>
+
+            <h3 class="text-lg font-semibold text-gray-700 mb-3">Checklist Azioni</h3>
+            <div class="space-y-3 text-gray-800">
+                <label class="flex items-center p-3 bg-gray-50 rounded-md">
+                    <input type="checkbox" id="eta-inc-presunzione" data-report-info='{"action": "Applicazione presunzione minore età", "refs": ["Art. 8 DPR 448/88"], "verbale": "-"}' class="h-5 w-5 text-blue-600 rounded mr-3">
+                    Procedere come se fosse minorenne (fascia 14-17 anni).
+                </label>
+                <div class="p-3 bg-gray-50 rounded-md">
+                     <label class="flex items-center">
+                        <input type="checkbox" id="eta-inc-foto" data-report-info='{"action": "Fotosegnalamento per età incerta", "refs": ["Art. 349 cpp"], "verbale": "Verbale Fotosegnalamento (14-17)"}' class="h-5 w-5 text-blue-600 rounded mr-3">
+                        Procedere a Fotosegnalamento (AFIS) e rilievi dattiloscopici.
+                        <ion-icon name="information-circle-outline" class="info-icon" onclick="showModal('info-fotosegnalamento')"></ion-icon>
+                    </label>
+                    <!-- I pulsanti verranno iniettati qui da JS -->
+                    <button class="template-button" onclick="showModal('template-fotosegnalamento')">
+                        <ion-icon name="document-text-outline"></ion-icon>
+                        Fax-Simile Verbale Fotosegnalamento
+                    </button>
+                </div>
+                <label class="flex items-center p-3 bg-gray-50 rounded-md">
+                    <input type="checkbox" id="eta-inc-garanzie" data-report-info='{"action": "Attivazione garanzie procedurali (Difensore, Mediatore)", "refs": ["Art. 11-12 DPR 448/88"], "verbale": "Verbale Identificazione..."}' class="h-5 w-5 text-blue-600 rounded mr-3">
+                    Attivare <strong>tutte le garanzie</strong> (Difensore specializzato, Mediatore culturale se MSNA).
+                </label>
+                <label class="flex items-center p-3 bg-gray-50 rounded-md">
+                    <input type="checkbox" id="eta-inc-segnalaz-pm" data-report-info='{"action": "Segnalazione incertezza età al PM Minorile", "refs": ["Art. 8 DPR 448/88", "L. 47/2017 (MSNA)"], "verbale": "CNR"}' class="h-5 w-5 text-blue-600 rounded mr-3">
+                    <!-- Suggerimento 1: Rimozione Competenza Hardcoded -->
+                    Segnalare l'incertezza sull'età al PM Minorile ([COMPETENTE PER TERRITORIO]) nella CNR.
+                     <ion-icon name="information-circle-outline" class="info-icon" onclick="showModal('info-eta-incerta-msna')"></ion-icon>
+                </label>
+            </div>
+
+            <button onclick="goToStep('step-imputabile-start')" class="w-full bg-blue-700 text-white p-4 rounded-lg font-semibold shadow hover:bg-blue-800 transition-colors text-lg mt-6">
+                Avvia Procedura 14-17 anni
+            </button>
+        </div>
+        
+        <!-- =============================================== -->
+        <!-- FLUSSO D: MINORE VITTIMA / TESTIMONE          -->
+        <!-- =============================================== -->
+        <div id="step-vittima" class="wizard-step bg-white p-6 rounded-lg shadow-lg" style="display: none;">
+            <h2 class="text-2xl font-semibold text-purple-700 mb-4">Procedura Minore Vittima o Testimone</h2>
+            <p class="bg-purple-50 p-4 rounded-md text-purple-700 mb-6">
+                <strong>Attenzione: NON PROCEDERE AD AUDIZIONE (SIT) DI INIZIATIVA.</strong>
+                L'obiettivo primario è evitare la vittimizzazione secondaria.
+            </p>
+
+            <h3 class="text-lg font-semibold text-gray-700 mb-3">Checklist Azioni Immediate</h3>
+            <div class="space-y-3 text-gray-800">
+                <label class="flex items-center p-3 bg-gray-50 rounded-md">
+                    <input type="checkbox" id="vittima-sicurezza" data-report-info='{"action": "Accoglienza e messa in sicurezza minore vittima/testimone", "refs": ["Direttive UE Vittime"], "verbale": "Annotazione"}' class="h-5 w-5 text-blue-600 rounded mr-3">
+                    Accoglienza e Messa in Sicurezza (ambiente protetto, separato da indagati).
+                </label>
+                <label class="flex items-center p-3 bg-gray-50 rounded-md">
+                    <input type="checkbox" id="vittima-info-minime" data-report-info='{"action": "Raccolta informazioni minime", "refs": ["-"], "verbale": "Annotazione"}' class="h-5 w-5 text-blue-600 rounded mr-3">
+                    Raccogliere solo informazioni minime (chi, cosa, dove, quando).
+                </label>
+                <label class="flex items-center p-3 bg-red-50 rounded-md">
+                    <input type="checkbox" id="vittima-contatto-pm" data-report-info='{"action": "Contatto immediato PM per minore vittima/testimone", "refs": ["Art. 362 cpp"], "verbale": "Annotazione Telefonata"}' class="h-5 w-5 text-red-600 rounded mr-3">
+                    <strong>Contattare immediatamente il PM di turno</strong> (Minorile o Ordinario a seconda dell'autore).
+                </label>
+                <label class="flex items-center p-3 bg-red-50 rounded-md">
+                    <input type="checkbox" id="vittima-attesa-direttive" data-report-info='{"action": "Attesa direttive PM", "refs": ["Art. 362 cpp"], "verbale": "Annotazione"}' class="h-5 w-5 text-red-600 rounded mr-3">
+                    <strong>Attendere direttive del PM</strong> prima di ogni altro atto.
+                    <ion-icon name="information-circle-outline" class="info-icon" onclick="showModal('info-vittima-direttive-pm')"></ion-icon>
+                </label>
+            </div>
+             <button onclick="generateReport()" class="w-full bg-green-600 text-white p-4 rounded-lg font-semibold shadow hover:bg-green-700 transition-colors text-lg mt-6">
+                Genera Report Riepilogativo
+            </button>
+        </div>
+        
+        <!-- =============================================== -->
+        <!-- FLUSSO SPECIALE: MSNA                         -->
+        <!-- =============================================== -->
+        <div id="step-msna" class="wizard-step bg-white p-6 rounded-lg shadow-lg" style="display: none;">
+            <h2 class="text-2xl font-semibold text-yellow-700 mb-4">Scenario: Minore Straniero Non Accompagnato (MSNA)</h2>
+            <p class="bg-yellow-50 p-4 rounded-md text-yellow-700 mb-6">
+                Questa procedura si aggiunge a quella penale (se >14 anni) o di tutela (se <14 anni). Il minore è in stato di doppia vulnerabilità.
+            </p>
+
+            <h3 class="text-lg font-semibold text-gray-700 mb-3">Checklist Azioni Aggiuntive Obbligatorie</h3>
+            <div class="space-y-3 text-gray-800">
+                <label class="flex items-center p-3 bg-gray-50 rounded-md">
+                    <input type="checkbox" id="msna-no-espuls" data-report-info='{"action": "Rispetto divieto espulsione/respingimento MSNA", "refs": ["Art. 19 TUI", "L. 47/2017"], "verbale": "-"}' class="h-5 w-5 text-blue-600 rounded mr-3">
+                    Divieto assoluto di espulsione/respingimento.
+                </label>
+                <label class="flex items-center p-3 bg-gray-50 rounded-md">
+                    <input type="checkbox" id="msna-mediatore" data-report-info='{"action": "Garanzia Mediatore Linguistico-Culturale", "refs": ["L. 47/2017"], "verbale": "Annotazione / Verbali specifici"}' class="h-5 w-5 text-blue-600 rounded mr-3">
+                    Garantire <strong>Mediatore Linguistico-Culturale</strong> in ogni fase.
+                </label>
+                <label class="flex items-center p-3 bg-gray-50 rounded-md">
+                    <input type="checkbox" id="msna-info-asilo" data-report-info='{"action": "Informazione su facoltà richiesta Asilo", "refs": ["D.Lgs 25/2008"], "verbale": "Verbale Informazioni Asilo (se manifesta intenzione)"}' class="h-5 w-5 text-blue-600 rounded mr-3">
+                    Informare su facoltà di richiedere Asilo.
+                </label>
+                <div class="p-3 bg-blue-50 rounded-md">
+                    <label class="flex items-center">
+                        <input type="checkbox" id="msna-segnalaz-tutela" data-report-info='{"action": "Segnalazione PM Minorile per apertura Tutela", "refs": ["L. 47/2017"], "verbale": "Segnalazione Apertura Tutela MSNA"}' class="h-5 w-5 text-blue-600 rounded mr-3">
+                        <!-- Suggerimento 1: Rimozione Competenza Hardcoded -->
+                        Attivare <strong>Doppia Segnalazione</strong> alla Procura Minorile ([COMPETENTE PER TERRITORIO]):
+                        <ion-icon name="information-circle-outline" class="info-icon" onclick="showModal('info-msna-doppia-segnalazione')"></ion-icon>
+                    </label>
+                    <!-- I pulsanti verranno iniettati qui da JS -->
+                    <button class="template-button" onclick="showModal('template-msna-tutela')">
+                        <ion-icon name="document-text-outline"></ion-icon>
+                        Fax-Simile Segnalazione Tutela
+                    </button>
+                </div>
+            </div>
+             <button onclick="goToStep('step-1')" class="w-full bg-blue-700 text-white p-4 rounded-lg font-semibold shadow hover:bg-blue-800 transition-colors text-lg mt-6">
+                Prosegui con procedura standard
+            </button>
+        </div>
+
+        <!-- =============================================== -->
+        <!-- FLUSSO SPECIALE: GRUPPO MISTO                 -->
+        <!-- =============================================== -->
+        <div id="step-gruppo-misto" class="wizard-step bg-white p-6 rounded-lg shadow-lg" style="display: none;">
+            <h2 class="text-2xl font-semibold text-orange-700 mb-4">Scenario: Gruppo Misto (Minori e Maggiori)</h2>
+            <p class="bg-orange-50 p-4 rounded-md text-orange-700 mb-6">
+                <strong>Divieto Assoluto di Connessione (Art. 14 c.p.p.).</strong> I procedimenti devono essere separati fin dal primo atto.
+            </p>
+
+            <h3 class="text-lg font-semibold text-gray-700 mb-3">Checklist Azioni</h3>
+            <div class="space-y-3 text-gray-800">
+                <label class="flex items-center p-3 bg-gray-50 rounded-md">
+                    <input type="checkbox" id="gm-separazione" data-report-info='{"action": "Gestione separata fascicoli minori/maggiorenni", "refs": ["Art. 14 cpp"], "verbale": "-"}' class="h-5 w-5 text-blue-600 rounded mr-3">
+                    Gestire due fascicoli/procedure parallele.
+                </label>
+                <label class="flex items-center p-3 bg-gray-50 rounded-md">
+                    <input type="checkbox" id="gm-procedure-distinte" data-report-info='{"action": "Applicazione procedure specifiche (minorili/ordinarie)", "refs": ["DPR 448/88", "cpp"], "verbale": "-"}' class="h-5 w-5 text-blue-600 rounded mr-3">
+                    Applicare procedure corrette per ciascun indagato (es. garanzie minorili vs. adulti).
+                </label>
+                <label class="flex items-center p-3 bg-red-50 rounded-md">
+                    <input type="checkbox" id="gm-doppia-cnr" data-report-info='{"action": "Redazione doppia CNR (Minorile/Ordinaria)", "refs": ["Art. 14 cpp", "Art. 347 cpp"], "verbale": "CNR Procura Minorile / CNR Procura Ordinaria"}' class="h-5 w-5 text-red-600 rounded mr-3">
+                    Redigere <strong>Due distinte Comunicazioni di Notizia di Reato</strong>.
+                </label>
+                <div class="p-3 bg-red-50 rounded-md">
+                    <label class="flex items-center">
+                        <input type="checkbox" id="gm-invio-cnr-min" data-report-info='{"action": "Invio CNR a PM Minorile [COMPETENTE]", "refs": ["Art. 3 DPR 448/88"], "verbale": "-"}' class="h-5 w-5 text-red-600 rounded mr-3">
+                        <!-- Suggerimento 1: Rimozione Competenza Hardcoded -->
+                        Inviare CNR 1 -> <strong>Procura Minorile ([COMPETENTE PER TERRITORIO])</strong>.
+                    </label>
+                    <!-- I pulsanti verranno iniettati qui da JS -->
+                    <button class="template-button" onclick="showModal('template-cnr-misto-minori')">
+                        <ion-icon name="document-text-outline"></ion-icon>
+                        Fax-Simile CNR Minori
+                    </button>
+                </div>
+                 <div class="p-3 bg-red-50 rounded-md">
+                    <label class="flex items-center">
+                        <input type="checkbox" id="gm-invio-cnr-ord" data-report-info='{"action": "Invio CNR a PM Ordinaria [COMPETENTE]", "refs": ["Art. 8 ss cpp"], "verbale": "-"}' class="h-5 w-5 text-red-600 rounded mr-3">
+                        <!-- Suggerimento 1: Rimozione Competenza Hardcoded -->
+                        Inviare CNR 2 -> <strong>Procura Ordinaria ([COMPETENTE PER TERRITORIO])</strong>.
+                    </label>
+                    <!-- I pulsanti verranno iniettati qui da JS -->
+                    <button class="template-button" onclick="showModal('template-cnr-misto-adulti')">
+                        <ion-icon name="document-text-outline"></ion-icon>
+                        Fax-Simile CNR Adulti
+                    </button>
+                </div>
+            </div>
+             <button onclick="goToStep('step-1')" class="w-full bg-blue-700 text-white p-4 rounded-lg font-semibold shadow hover:bg-blue-800 transition-colors text-lg mt-6">
+                Avvia procedura standard per i minori
+            </button>
+        </div>
+        
+        <!-- =============================================== -->
+        <!-- NUOVA SCHERMATA REPORT                        -->
+        <!-- =============================================== -->
+        <div id="step-report" class="wizard-step bg-white p-6 rounded-lg shadow-lg" style="display: none;">
+            <h2 class="text-2xl font-semibold text-gray-800 mb-6">Report Riepilogativo Intervento</h2>
+
+            <div class="border border-gray-300 rounded-lg overflow-hidden">
+                <!-- Sezione Azioni Compiute -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span><ion-icon name="checkmark-circle-outline" class="mr-2 text-green-600"></ion-icon>Azioni Compiute</span>
+                        <ion-icon name="chevron-down-outline" class="accordion-icon"></ion-icon>
+                    </div>
+                    <div class="accordion-content bg-gray-50">
+                        <ul id="report-azioni" class="space-y-1 text-gray-700">
+                            <!-- Contenuto generato da JS -->
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Sezione Riferimenti Normativi -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span><ion-icon name="book-outline" class="mr-2 text-blue-600"></ion-icon>Riferimenti Normativi Principali Applicati</span>
+                         <ion-icon name="chevron-down-outline" class="accordion-icon"></ion-icon>
+                    </div>
+                    <div class="accordion-content bg-gray-50">
+                        <ul id="report-norme" class="space-y-1 text-gray-700">
+                             <!-- Contenuto generato da JS -->
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Sezione Verbali da Redigere -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span><ion-icon name="document-text-outline" class="mr-2 text-indigo-600"></ion-icon>Verbali da Redigere / Atti da Trasmettere</span>
+                         <ion-icon name="chevron-down-outline" class="accordion-icon"></ion-icon>
+                    </div>
+                    <div class="accordion-content bg-gray-50">
+                        <ul id="report-verbali" class="space-y-1 text-gray-700">
+                            <!-- Contenuto generato da JS -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <!-- Pulsante "Copia Report" verrà inserito qui da JS -->
+             <button onclick="goToStep('step-0')" class="w-full bg-gray-500 text-white p-4 rounded-lg font-semibold shadow hover:bg-gray-600 transition-colors text-lg mt-6">
+                Nuovo Intervento
+            </button>
+        </div>
+
+        <!-- =============================================== -->
+        <!-- NUOVA SCHERMATA RUBRICA CONTATTI              -->
+        <!-- =============================================== -->
+        <div id="step-rubrica" class="wizard-step bg-white p-6 rounded-lg shadow-lg" style="display: none;">
+            <h2 class="text-2xl font-semibold text-gray-800 mb-4">Rubrica Contatti Locali</h2>
+            <p class="text-gray-600 mb-6">Salva qui i numeri di telefono utili per la tua giurisdizione. I dati sono salvati solo sul tuo dispositivo.</p>
+            
+            <div class="space-y-4">
+                <div>
+                    <label for="contact-pm" class="block text-sm font-medium text-gray-700">Turno Procura Minori</label>
+                    <input type="tel" id="contact-pm" class="mt-1 block w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                </div>
+                <div>
+                    <label for="contact-ussm" class="block text-sm font-medium text-gray-700">USSM Locale (Pronta Reperibilità)</label>
+                    <input type="tel" id="contact-ussm" class="mt-1 block w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                </div>
+                <div>
+                    <label for="contact-difensori" class="block text-sm font-medium text-gray-700">Centrale Difensori d'Ufficio (Minori)</label>
+                    <input type="tel" id="contact-difensori" class="mt-1 block w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                </div>
+                <div>
+                    <label for="contact-cpa" class="block text-sm font-medium text-gray-700">CPA (Centro Prima Accoglienza) Locale</label>
+                    <input type="tel" id="contact-cpa" class="mt-1 block w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                </div>
+            </div>
+            
+            <button onclick="saveContacts()" class="w-full bg-blue-700 text-white p-4 rounded-lg font-semibold shadow hover:bg-blue-800 transition-colors text-lg mt-6">
+                <ion-icon name="save-outline" class="mr-2"></ion-icon>
+                Salva Contatti
+            </button>
+
+            <!-- Feedback di salvataggio -->
+            <div id="save-feedback" class="text-center text-green-600 font-semibold mt-4" style="display: none;">
+                Contatti salvati!
+            </div>
+        </div>
+
+
+    </main>
+
+    <!-- Barra di Navigazione Inferiore -->
+    <nav class="bg-white border-t border-gray-200 p-2 fixed bottom-0 left-0 right-0 z-10 flex justify-around">
+        <button onclick="goToStep('step-0')" class="text-gray-600 hover:text-blue-700 p-2 rounded-lg flex flex-col items-center w-1/3">
+            <ion-icon name="home-outline" class="text-2xl"></ion-icon>
+            <span class="text-xs">Home</span>
+        </button>
+        <!-- NUOVO PULSANTE RUBRICA -->
+        <button onclick="goToStep('step-rubrica')" class="text-gray-600 hover:text-blue-700 p-2 rounded-lg flex flex-col items-center w-1/3">
+            <ion-icon name="book-outline" class="text-2xl"></ion-icon>
+            <span class="text-xs">Rubrica</span>
+        </button>
+        <button onclick="goBack()" class="text-gray-600 hover:text-blue-700 p-2 rounded-lg flex flex-col items-center w-1/3">
+            <ion-icon name="arrow-back-outline" class="text-2xl"></ion-icon>
+            <span class="text-xs">Indietro</span>
+        </button>
+    </nav>
+
+    <!-- Modale per le Info -->
+    <div id="info-modal" class="modal" onclick="closeModal()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <div id="modal-text" class="text-gray-700"></div>
+        </div>
+    </div>
+
+    <!-- Script del Wizard e PWA -->
+    <script>
+        let historyStack = ['step-0'];
+        let currentStep = 'step-0';
+        // L'oggetto modalInfos ora è caricato globalmente da data.js
+
+        // --- Suggerimento 3: Persistenza Stato ---
+        const STATE_KEY = 'pgMinoriWizardState';
+
+        function saveState() {
+            try {
+                const checkedCheckboxes = [];
+                document.querySelectorAll('input[type="checkbox"][id]').forEach(cb => {
+                    if (cb.checked) {
+                        checkedCheckboxes.push(cb.id);
+                    }
+                });
+                
+                const state = {
+                    currentStep: currentStep,
+                    checked: checkedCheckboxes
+                };
+                
+                localStorage.setItem(STATE_KEY, JSON.stringify(state));
+            } catch (e) {
+                console.warn("Impossibile salvare lo stato:", e);
+            }
+        }
+
+        function loadState() {
+            try {
+                const savedState = localStorage.getItem(STATE_KEY);
+                if (savedState) {
+                    const state = JSON.parse(savedState);
+                    
+                    // Ripristina le checkbox
+                    if (state.checked && Array.isArray(state.checked)) {
+                        document.querySelectorAll('input[type="checkbox"][id]').forEach(cb => {
+                            cb.checked = state.checked.includes(cb.id);
+                        });
+                    }
+
+                    // Ripristina lo step (solo se non è la home, per evitare loop)
+                    if (state.currentStep && state.currentStep !== 'step-0' && document.getElementById(state.currentStep)) {
+                        // Ricostruisci la cronologia per il tasto "indietro"
+                        // Questa è una logica semplificata. Per una cronologia perfetta servirebbe salvare l'intero stack.
+                        historyStack = ['step-0', state.currentStep];
+                        goToStep(state.currentStep, true); // Passa un flag per evitare il salvataggio
+                    }
+                }
+            } catch (e) {
+                console.warn("Impossibile caricare lo stato:", e);
+                localStorage.removeItem(STATE_KEY);
+            }
+        }
+        // --- Fine Persistenza Stato ---
+
+
+        // Contenuti per i modali informativi (AMPLIATI) e TEMPLATES
+        // --- OGGETTO RIMOSSO ---
+        // const modalInfos = { ... }; 
+        // --- È STATO SPOSTATO IN data.js ---
+
+
+        // Funzione per navigare tra gli step
+        function goToStep(stepId, isLoadingState = false) {
+            document.querySelectorAll('.wizard-step').forEach(step => {
+                step.style.display = 'none';
+            });
+            document.getElementById(stepId).style.display = 'block';
+            
+            // Gestione cronologia (non aggiunge step-report alla cronologia navigabile indietro)
+            if (stepId !== currentStep && stepId !== 'step-report') {
+                 if (stepId === 'step-0') {
+                    // Reset se si torna alla home
+                    historyStack = ['step-0'];
+                    // Suggerimento 3: Pulisci lo stato salvato quando torni alla Home
+                    localStorage.removeItem(STATE_KEY);
+                    document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+                } else {
+                    // Evita duplicati se si naviga avanti e indietro tra gli atti opzionali
+                    if (historyStack[historyStack.length - 1] !== stepId) {
+                         historyStack.push(stepId);
+                    }
+                }
+                currentStep = stepId;
+            }
+             window.scrollTo(0, 0); // Scrolla in cima
+
+             // Suggerimento 3: Persistenza Stato (non salvare se stiamo solo caricando)
+             if (!isLoadingState && stepId !== 'step-0' && stepId !== 'step-rubrica') {
+                saveState();
+             }
+        }
+
+        // Funzione per tornare indietro
+        function goBack() {
+             // Non permette di tornare indietro dallo step-report o rubrica
+            if (currentStep === 'step-report' || currentStep === 'step-rubrica') return; 
+
+            if (historyStack.length > 1) {
+                historyStack.pop(); // Rimuove lo step corrente
+                let previousStepId = historyStack[historyStack.length - 1];
+                
+                document.querySelectorAll('.wizard-step').forEach(step => {
+                    step.style.display = 'none';
+                });
+                document.getElementById(previousStepId).style.display = 'block';
+                currentStep = previousStepId;
+                window.scrollTo(0, 0);
+            }
+        }
+
+        // Funzioni per il Modale
+        const modal = document.getElementById('info-modal');
+        const modalText = document.getElementById('modal-text');
+
+        function showModal(infoKey) {
+            // Blocca lo scroll del body quando il modale è aperto
+            document.body.style.overflow = 'hidden';
+            
+            // --- LOGICA MODIFICATA per caricare da data.js e aggiungere "Copia" ---
+            let content = (typeof modalInfos !== 'undefined' && modalInfos[infoKey]) 
+                ? modalInfos[infoKey] 
+                : "<p>Informazione non trovata o in caricamento...</p>";
+            
+            // Se è un template (ha <pre>), aggiungi il pulsante
+            if (infoKey.startsWith('template-')) {
+                const preMatch = content.match(/<pre>([\s\S]*?)<\/pre>/);
+                if (preMatch && preMatch[1]) {
+                    // Pulisce il testo per la funzione di copia
+                    const tempDiv = document.createElement('div');
+                    tempDiv.innerHTML = preMatch[1];
+                    const rawText = (tempDiv.textContent || tempDiv.innerText || "").trim();
+                    
+                    // Aggiungi il pulsante Copia
+                    // Usiamo btoa per passare stringhe multiriga e con caratteri speciali all'onclick
+                    // e assicuriamo che la stringa sia valida
+                    let encodedText = '';
+                    try {
+                        encodedText = btoa(unescape(encodeURIComponent(rawText))); // Gestione UTF-8
+                    } catch (e) {
+                        console.error('Errore encoding base64:', e);
+                        try {
+                           encodedText = btoa(rawText); // Fallback
+                        } catch (e2) {
+                            console.error('Errore encoding base64 (fallback):', e2);
+                        }
+                    }
+                    
+                    content += `<button onclick="copyTextToClipboard(decodeURIComponent(escape(atob('${encodedText}'))))" class="template-button !bg-green-600 hover:!bg-green-700 mt-4 w-full justify-center">
+                                    <ion-icon name="clipboard-outline"></ion-icon>
+                                    Copia Testo Verbale
+                                </button>`;
+                }
+            }
+            // --- FINE LOGICA MODIFICATA ---
+
+            modalText.innerHTML = content;
+            modal.style.display = 'block';
+        }
+
+        function closeModal() {
+            // Ripristina lo scroll del body
+            document.body.style.overflow = 'auto';
+            modal.style.display = 'none';
+        }
+        
+        // Chiudi il modale cliccando fuori dal contenuto
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+
+        // Funzione per generare il report finale
+        function generateReport() {
+            const azioniList = document.getElementById('report-azioni');
+            const normeList = document.getElementById('report-norme');
+            const verbaliList = document.getElementById('report-verbali');
+
+            // Pulisce liste precedenti
+            azioniList.innerHTML = '';
+            normeList.innerHTML = '';
+            verbaliList.innerHTML = '';
+
+            const completedActions = new Set();
+            const relevantRefs = new Set();
+            const requiredVerbali = new Set();
+
+            // Raccoglie dati dalle checkbox checkate
+            document.querySelectorAll('input[type="checkbox"][data-report-info]:checked').forEach(checkbox => {
+                try {
+                    const info = JSON.parse(checkbox.dataset.reportInfo);
+                    if (info.action) completedActions.add(info.action);
+                    if (info.refs && info.refs.length > 0) {
+                        info.refs.forEach(ref => relevantRefs.add(ref));
+                    }
+                    if (info.verbale && info.verbale !== '-') requiredVerbali.add(info.verbale);
+                } catch (e) {
+                    console.error("Errore parsing data-report-info:", checkbox.id, e);
+                }
+            });
+
+            // Popola le liste del report
+            completedActions.forEach(action => {
+                const li = document.createElement('li');
+                li.textContent = action;
+                azioniList.appendChild(li);
+            });
+            if (completedActions.size === 0) azioniList.innerHTML = '<li>Nessuna azione selezionata.</li>';
+
+            relevantRefs.forEach(ref => {
+                const li = document.createElement('li');
+                li.textContent = ref;
+                normeList.appendChild(li);
+            });
+             if (relevantRefs.size === 0) normeList.innerHTML = '<li>Nessun riferimento normativo specifico per le azioni selezionate.</li>';
+
+
+            requiredVerbali.forEach(verbale => {
+                const li = document.createElement('li');
+                li.textContent = verbale;
+                verbaliList.appendChild(li);
+            });
+            if (requiredVerbali.size === 0) verbaliList.innerHTML = '<li>Nessun verbale specifico richiesto per le azioni selezionate (oltre annotazioni).</li>';
+
+
+            // --- LOGICA AGGIUNTA per Pulsante "Copia Report" ---
+            const azioniText = Array.from(azioniList.children).map(li => li.textContent).join('\n');
+            const normeText = Array.from(normeList.children).map(li => li.textContent).join('\n');
+            const verbaliText = Array.from(verbaliList.children).map(li => li.textContent).join('\n');
+
+            const fullReportText = `--- AZIONI COMPIUTE ---\n${azioniText}\n\n--- RIFERIMENTI NORMATIVI ---\n${normeText}\n\n--- VERBALI DA REDIGERE ---\n${verbaliText}`;
+
+            // Aggiungi un pulsante "Copia Report" dinamico
+            const reportContainer = document.getElementById('step-report');
+            let copyBtn = reportContainer.querySelector('#copy-report-btn');
+            if (!copyBtn) {
+                copyBtn = document.createElement('button');
+                copyBtn.id = 'copy-report-btn';
+                copyBtn.className = 'w-full bg-green-600 text-white p-4 rounded-lg font-semibold shadow hover:bg-green-700 transition-colors text-lg mt-6';
+                copyBtn.innerHTML = '<ion-icon name="clipboard-outline" class="mr-2"></ion-icon> Copia Report negli Appunti';
+                // Inseriscilo prima del pulsante "Nuovo Intervento"
+                reportContainer.insertBefore(copyBtn, reportContainer.querySelector('button[onclick="goToStep(\'step-0\')"]'));
+            }
+            
+            // Usiamo btoa anche qui per sicurezza e gestione UTF-8
+            let encodedReportText = '';
+            try {
+                encodedReportText = btoa(unescape(encodeURIComponent(fullReportText))); // Gestione UTF-8
+            } catch (e) {
+                encodedReportText = btoa(fullReportText); // Fallback
+            }
+            copyBtn.setAttribute('onclick', `copyTextToClipboard(decodeURIComponent(escape(atob('${encodedReportText}'))))`);
+            // --- FINE LOGICA AGGIUNTA ---
+
+
+            // Apri la prima sezione dell'accordion di default
+             const firstAccordionHeader = document.querySelector('#step-report .accordion-header');
+            if (firstAccordionHeader) {
+                openAccordionSection(firstAccordionHeader);
+            }
+
+
+            goToStep('step-report');
+        }
+
+        // Funzione per gestire l'accordion
+        function toggleAccordion(headerElement) {
+            const content = headerElement.nextElementSibling;
+            const icon = headerElement.querySelector('.accordion-icon');
+            const isActive = headerElement.classList.contains('active');
+
+            if (isActive) {
+                content.style.display = 'none';
+                headerElement.classList.remove('active');
+            } else {
+                // Chiudi eventuali altre sezioni aperte (opzionale, per avere solo una sezione aperta)
+                // document.querySelectorAll('#step-report .accordion-header.active').forEach(activeHeader => {
+                //     activeHeader.classList.remove('active');
+                //     activeHeader.nextElementSibling.style.display = 'none';
+                // });
+                content.style.display = 'block';
+                headerElement.classList.add('active');
+            }
+        }
+        
+        // Funzione helper per aprire una specifica sezione (usata in generateReport)
+        function openAccordionSection(headerElement) {
+             const content = headerElement.nextElementSibling;
+             if (!headerElement.classList.contains('active')) {
+                 content.style.display = 'block';
+                 headerElement.classList.add('active');
+             }
+        }
+
+
+        // --- NUOVA FUNZIONE: Copia negli Appunti ---
+        function copyTextToClipboard(text) {
+            const textArea = document.createElement('textarea');
+            textArea.value = text;
+            
+            // Evita di far scrollare la pagina
+            textArea.style.position = 'fixed'; 
+            textArea.style.top = '-9999px'; // Sposta fuori schermo
+            textArea.style.left = '-9999px';
+
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+
+            try {
+                const successful = document.execCommand('copy');
+                console.log(successful ? 'Testo copiato' : 'Copia fallita');
+                // Aggiungere un feedback visivo (es. toast) qui
+            } catch (err) {
+                console.error('Errore durante la copia', err);
+            }
+
+            document.body.removeChild(textArea);
+        }
+
+        // --- NUOVE FUNZIONI: Rubrica Contatti Locali ---
+        const CONTACTS_KEY = 'pgMinoriContacts';
+
+        function saveContacts() {
+            try {
+                const contacts = {
+                    pm: document.getElementById('contact-pm').value,
+                    ussm: document.getElementById('contact-ussm').value,
+                    difensori: document.getElementById('contact-difensori').value,
+                    cpa: document.getElementById('contact-cpa').value,
+                };
+                localStorage.setItem(CONTACTS_KEY, JSON.stringify(contacts));
+                
+                // Mostra feedback
+                const feedback = document.getElementById('save-feedback');
+                feedback.style.display = 'block';
+                setTimeout(() => {
+                    feedback.style.display = 'none';
+                }, 2000);
+
+            } catch (e) {
+                console.warn("Impossibile salvare i contatti:", e);
+            }
+        }
+
+        function loadContacts() {
+            try {
+                const contacts = JSON.parse(localStorage.getItem(CONTACTS_KEY) || '{}');
+                // Assicurati che gli elementi esistano prima di impostare il valore
+                if (document.getElementById('contact-pm')) { 
+                    document.getElementById('contact-pm').value = contacts.pm || '';
+                    document.getElementById('contact-ussm').value = contacts.ussm || '';
+                    document.getElementById('contact-difensori').value = contacts.difensori || '';
+                    document.getElementById('contact-cpa').value = contacts.cpa || '';
+                }
+            } catch (e) {
+                 console.warn("Impossibile caricare i contatti:", e);
+                 localStorage.removeItem(CONTACTS_KEY);
+            }
+        }
+        // --- Fine Funzioni Rubrica ---
+
+
+        // --- Suggerimento 3: Funzioni di Ricerca ---
+        let searchableItems = [];
+
+        function setupSearch() {
+            // Assicurati che modalInfos sia caricato
+            if (typeof modalInfos === 'undefined' || Object.keys(modalInfos).length === 0) {
+                 console.log("Dati modali non ancora caricati, attendo...");
+                 setTimeout(setupSearch, 300); // Riprova a breve
+                 return;
+            }
+            console.log("Setup ricerca avviato...");
+
+            const searchBar = document.getElementById('search-bar');
+            const searchResults = document.getElementById('search-results');
+
+            // Popola gli elementi ricercabili
+            // 1. Bottoni di navigazione
+            document.querySelectorAll('button[data-search-terms]').forEach(button => {
+                searchableItems.push({
+                    title: button.innerText.split('\n')[0], // Prende solo il titolo principale
+                    terms: button.dataset.searchTerms.toLowerCase(),
+                    type: 'step',
+                    action: () => goToStep(button.getAttribute('onclick').split("'")[1])
+                });
+            });
+
+            // 2. Modali informativi
+            // MODIFICATO: Itera sull'oggetto modalInfos (ora globale)
+            for (const [key, value] of Object.entries(modalInfos)) {
+                let title = key;
+                // Prova a estrarre un titolo dall'HTML del modale
+                const titleMatch = value.match(/<h4.*?>(.*?)<\/h4>/);
+                if (titleMatch) {
+                    // Pulisce il titolo da eventuali tag interni
+                    const tempDiv = document.createElement('div');
+                    tempDiv.innerHTML = titleMatch[1];
+                    title = tempDiv.textContent || tempDiv.innerText || key;
+                }
+                
+                searchableItems.push({
+                    title: title.replace('Fax-Simile: ', ''), // Pulisce il titolo
+                    terms: (key + ' ' + value.replace(/<[^>]*>/g, ' ')).toLowerCase(), // Ricerca anche nel contenuto
+                    type: 'modal',
+                    action: () => showModal(key)
+                });
+            }
+
+            searchBar.addEventListener('input', (e) => {
+                performSearch(e.target.value, searchResults);
+            });
+
+            searchBar.addEventListener('focus', (e) => {
+                if(e.target.value) {
+                    performSearch(e.target.value, searchResults);
+                }
+            });
+
+            // Nascondi i risultati quando si clicca fuori
+            document.addEventListener('click', (e) => {
+                if (!searchBar.contains(e.target) && !searchResults.contains(e.target)) {
+                    searchResults.style.display = 'none';
+                }
+            });
+        }
+
+        function performSearch(query, resultsContainer) {
+            resultsContainer.innerHTML = '';
+            if (query.length < 3) {
+                resultsContainer.style.display = 'none';
+                return;
+            }
+
+            const terms = query.toLowerCase().split(' ').filter(t => t.length > 0);
+            const results = searchableItems.filter(item => {
+                return terms.every(term => item.terms.includes(term));
+            }).slice(0, 10); // Limita a 10 risultati
+
+            if (results.length > 0) {
+                results.forEach(result => {
+                    const a = document.createElement('a');
+                    a.href = '#';
+                    a.innerHTML = `<span class="font-semibold">${result.title}</span> <span class="text-xs ${result.type === 'step' ? 'text-blue-600' : 'text-indigo-600'}">[${result.type === 'step' ? 'Sezione' : 'Info/Fax-Simile'}]</span>`;
+                    a.onclick = (e) => {
+                        e.preventDefault();
+                        result.action();
+                        resultsContainer.style.display = 'none';
+                        document.getElementById('search-bar').value = '';
+                    };
+                    resultsContainer.appendChild(a);
+                });
+                resultsContainer.style.display = 'block';
+            } else {
+                resultsContainer.style.display = 'none';
+            }
+        }
+        // --- Fine Funzioni di Ricerca ---
+
+
+        // --- NUOVA FUNZIONE: Banner di Aggiornamento ---
+        function showUpdateBanner() {
+            let banner = document.getElementById('update-banner');
+            if (!banner) {
+                banner = document.createElement('div');
+                banner.id = 'update-banner';
+                // Posizionato sopra la nav bar (pb-16)
+                banner.className = 'fixed bottom-16 left-1/2 -translate-x-1/2 z-50 bg-blue-700 text-white p-4 rounded-lg shadow-lg flex items-center gap-4';
+                banner.innerHTML = `
+                    <span>Nuova versione disponibile.</span>
+                    <button onclick="window.location.reload()" class="bg-white text-blue-700 font-semibold py-1 px-3 rounded-md">
+                        Aggiorna
+                    </button>
+                `;
+                document.body.appendChild(banner);
+            }
+        }
+
+        // --- NUOVA IMPLEMENTAZIONE: ARCHIVIO WORD (INDEXEDDB) ---
+        let db;
+        const DB_NAME = 'userVerbaliDB';
+        const STORE_NAME = 'verbaliStore';
+        const fileUploader = document.getElementById('file-uploader');
+
+        /**
+         * Inizializza il database IndexedDB.
+         */
+        function initDB() {
+            return new Promise((resolve, reject) => {
+                const request = indexedDB.open(DB_NAME, 1);
+
+                // Questo evento viene eseguito solo se il DB non esiste o la versione è vecchia
+                request.onupgradeneeded = (event) => {
+                    const db = event.target.result;
+                    if (!db.objectStoreNames.contains(STORE_NAME)) {
+                        db.createObjectStore(STORE_NAME); // Chiave-valore semplice (la chiave sarà il templateKey)
+                    }
+                };
+
+                request.onsuccess = (event) => {
+                    db = event.target.result;
+                    console.log('Database IndexedDB inizializzato.');
+                    resolve(db);
+                };
+
+                request.onerror = (event) => {
+                    console.error('Errore IndexedDB:', event.target.error);
+                    reject(event.target.error);
+                };
+            });
+        }
+
+        /**
+         * Salva un file (Blob) in IndexedDB usando una chiave.
+         * @param {string} key - La chiave identificativa (es. 'template-cnr')
+         * @param {File} file - L'oggetto File da salvare
+         */
+        function saveFile(key, file) {
+            return new Promise((resolve, reject) => {
+                if (!db) return reject('DB non inizializzato.');
+                const transaction = db.transaction([STORE_NAME], 'readwrite');
+                const store = transaction.objectStore(STORE_NAME);
+                const request = store.put(file, key);
+
+                request.onsuccess = () => {
+                    console.log('File salvato:', key);
+                    updateUploadButtonUI(key, true, file); // Aggiorna UI
+                    resolve();
+                };
+                request.onerror = (event) => {
+                    console.error('Errore salvataggio file:', event.target.error);
+                    reject(event.target.error);
+                };
+            });
+        }
+
+        /**
+         * Recupera un file da IndexedDB usando la chiave.
+         * @param {string} key - La chiave del file da recuperare
+         * @returns {Promise<File|undefined>} Il file o undefined
+         */
+        function getFile(key) {
+            return new Promise((resolve, reject) => {
+                if (!db) return reject('DB non inizializzato.');
+                const transaction = db.transaction([STORE_NAME], 'readonly');
+                const store = transaction.objectStore(STORE_NAME);
+                const request = store.get(key);
+
+                request.onsuccess = (event) => {
+                    resolve(event.target.result); // (File o undefined)
+                };
+                request.onerror = (event) => {
+                    console.error('Errore recupero file:', event.target.error);
+                    reject(event.target.error);
+                };
+            });
+        }
+
+        /**
+         * Elimina un file da IndexedDB usando la chiave.
+         * @param {string} key - La chiave del file da eliminare
+         */
+        function deleteFile(key) {
+            return new Promise((resolve, reject) => {
+                if (!db) return reject('DB non inizializzato.');
+                const transaction = db.transaction([STORE_NAME], 'readwrite');
+                const store = transaction.objectStore(STORE_NAME);
+                const request = store.delete(key);
+
+                request.onsuccess = () => {
+                    console.log('File eliminato:', key);
+                    updateUploadButtonUI(key, false, null); // Aggiorna UI
+                    resolve();
+                };
+                request.onerror = (event) => {
+                    console.error('Errore eliminazione file:', event.target.error);
+                    reject(event.target.error);
+                };
+            });
+        }
+
+        /**
+         * Gestore per il click sul *nuovo* pulsante "Carica/Vedi Word".
+         * Controlla se il file esiste: se sì, lo scarica; se no, apre il file picker.
+         * @param {string} templateKey 
+         */
+        async function handleUploadClick(templateKey) {
+            try {
+                const file = await getFile(templateKey);
+                if (file) {
+                    // File esiste: scaricalo
+                    const url = URL.createObjectURL(file);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = file.name || `${templateKey}.docx`; // Usa il nome file originale
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+                } else {
+                    // File non esiste: apri il file picker
+                    fileUploader.dataset.templateKey = templateKey; // Salva la chiave per l'handler
+                    fileUploader.click();
+                }
+            } catch (error) {
+                console.error('Errore in handleUploadClick:', error);
+            }
+        }
+
+        // Gestore per quando un file è stato selezionato dall'input nascosto
+        fileUploader.addEventListener('change', async (event) => {
+            const file = event.target.files[0];
+            const templateKey = event.target.dataset.templateKey;
+            
+            if (file && templateKey) {
+                try {
+                    await saveFile(templateKey, file);
+                    // Pulisci l'input per permettere di ricaricare lo stesso file
+                    event.target.value = null; 
+                } catch (error) {
+                    console.error('Errore nel salvataggio del file:', error);
+                }
+            }
+        });
+
+        /**
+         * Scansiona l'HTML alla ricerca dei pulsanti fax-simile
+         * e inietta i nuovi pulsanti di upload/vedi/elimina.
+         */
+        async function injectUploadButtons() {
+            // Trova tutti i pulsanti fax-simile
+            const templateButtons = document.querySelectorAll('.template-button[onclick^="showModal(\'template-"]');
+            
+            for (const btn of templateButtons) {
+                const onclickAttr = btn.getAttribute('onclick');
+                const match = onclickAttr.match(/showModal\('([^']+)'\)/);
+                if (!match || !match[1]) continue;
+                
+                const templateKey = match[1];
+
+                // Crea il contenitore flessibile
+                const container = document.createElement('div');
+                container.className = 'button-container';
+                container.id = `container-${templateKey}`;
+
+                // Sposta il pulsante fax-simile esistente dentro il container
+                // btn.parentNode è il div .p-3, btn.nextSibling è null o text
+                // Lo inseriamo dopo il pulsante esistente
+                btn.parentNode.insertBefore(container, btn.nextSibling);
+                container.appendChild(btn); // Sposta il bottone esistente nel container
+
+                // Crea il pulsante di Upload/Vedi
+                const uploadBtn = document.createElement('button');
+                uploadBtn.className = 'upload-button';
+                uploadBtn.setAttribute('onclick', `handleUploadClick('${templateKey}')`);
+                
+                // Crea il pulsante Elimina (nascosto inizialmente)
+                const deleteBtn = document.createElement('button');
+                deleteBtn.className = 'delete-button';
+                deleteBtn.innerHTML = '<ion-icon name="trash-outline" class="text-lg"></ion-icon>'; // Icona
+                deleteBtn.setAttribute('onclick', `deleteFile('${templateKey}')`);
+                deleteBtn.style.display = 'none';
+
+                // Aggiungili al container
+                container.appendChild(uploadBtn);
+                container.appendChild(deleteBtn);
+
+                // Controlla se il file esiste già e aggiorna l'UI
+                try {
+                    const file = await getFile(templateKey);
+                    updateUploadButtonUI(templateKey, !!file, file);
+                } catch (error) {
+                    console.error('Errore controllo file iniziale:', error);
+                    updateUploadButtonUI(templateKey, false, null);
+                }
+            }
+        }
+
+        /**
+         * Aggiorna l'UI di un pulsante (testo, icona, bottone elimina)
+         * in base alla presenza di un file.
+         * @param {string} templateKey
+         * @param {boolean} hasFile
+         * @param {File | null} file
+         */
+        function updateUploadButtonUI(templateKey, hasFile, file) {
+            const container = document.getElementById(`container-${templateKey}`);
+            if (!container) return;
+
+            const uploadBtn = container.querySelector('.upload-button');
+            const deleteBtn = container.querySelector('.delete-button');
+            if (!uploadBtn || !deleteBtn) return;
+
+            if (hasFile) {
+                // Limita la lunghezza del nome file per l'UI
+                const fileName = file.name.length > 20 ? file.name.substring(0, 17) + '...' : file.name;
+                uploadBtn.innerHTML = `<ion-icon name="document-attach-outline"></ion-icon> Vedi "${fileName}"`;
+                uploadBtn.classList.add('has-file');
+                deleteBtn.style.display = 'inline-flex';
+            } else {
+                uploadBtn.innerHTML = `<ion-icon name="cloud-upload-outline"></ion-icon> Carica Word`;
+                uploadBtn.classList.remove('has-file');
+                deleteBtn.style.display = 'none';
+            }
+        }
+        // --- FINE IMPLEMENTAZIONE INDEXEDDB ---
+
+
+        // Registrazione Service Worker per PWA
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', async () => { // Aggiunto async
+                navigator.serviceWorker.register('sw.js')
+                    .then(registration => {
+                        console.log('Service Worker registrato con successo:', registration.scope);
+                        
+                        // --- AGGIUNTO: Listener per messaggi SW ---
+                        navigator.serviceWorker.addEventListener('message', event => {
+                            if (event.data && event.data.type === 'SW_UPDATED') {
+                                // Mostra un popup/banner di aggiornamento
+                                showUpdateBanner();
+                            }
+                        });
+                        // --- FINE AGGIUNTA ---
+
+                    })
+                    .catch(error => {
+                        console.log('Registrazione Service Worker fallita:', error);
+                    });
+                
+                // --- MODIFICATO: Caricamento asincrono ---
+                try {
+                    await initDB(); // Inizializza il DB
+                    injectUploadButtons(); // Iniettato i pulsanti
+                } catch (error) {
+                    console.error("Inizializzazione DB fallita:", error);
+                }
+                
+                loadState();
+                loadContacts(); // Carica i contatti salvati
+                setupSearch(); // Avvia la ricerca (riproverà se data.js non è pronto)
+
+                // Aggiungi listener per salvare lo stato al cambio checkbox
+                document.querySelectorAll('input[type="checkbox"][id]').forEach(cb => {
+                    cb.addEventListener('change', saveState);
+                });
+                // --- Fine Setup ---
+            });
+        }
+    </script>
+    
+</body>
+</html>
