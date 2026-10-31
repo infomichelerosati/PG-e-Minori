@@ -7,6 +7,25 @@
 //    b) In index.html, aggiungi il pulsante per richiamarlo: <button onclick="showModal('template-mio-verbale')">...</button>
 //
 const modalInfos = {
+    // --- QUADRO AGGIORNATO OTTOBRE 2026 ---
+    'info-novita-2026': `
+        <h4 class='font-semibold text-lg mb-2 text-indigo-800'>Novità Legislative 2026: D.L. 190/2026 e D.L. 100/2026</h4>
+        <div class='bg-indigo-50 p-3 rounded-md border-l-4 border-indigo-600 mb-3 text-sm'>
+            <p class='font-semibold text-indigo-900'>1. Decreto-Legge 22 ottobre 2026, n. 190 (In vigore dal 23/10/2026):</p>
+            <p class='mt-1 text-gray-700'>Introduce la storica <strong>presunzione di imputabilità per i minori tra 14 e 18 anni</strong> e nuove misure di rigore contro la violenza giovanile.</p>
+        </div>
+        <ul class='list-disc list-inside space-y-2 text-sm text-gray-800'>
+            <li><strong>Presunzione di Imputabilità (Art. 98 c.p.):</strong> È stato introdotto il principio secondo cui per i 14-17enni <em>«la capacità di intendere e di volere del minore si presume fino a prova contraria»</em>. Non è più l'accusa a dover dimostrare caso per caso la capacità, ma compete alla difesa fornire la prova contraria sull'immaturità. Rimane ferma la consueta diminuzione di pena.</li>
+            <li><strong>Rimodulazione Art. 9 D.P.R. 448/88:</strong> L'acquisizione di elementi conoscitivi sulla personalità da parte del PM/Giudice diventa facoltativa (<em>«possono acquisire»</em>) e non più una condizione preliminare necessaria all'imputabilità.</li>
+            <li><strong>Estensione Arresto in Flagranza Differita (entro 48h):</strong> Oltre ai reati di Codice Rosso (L. 168/2023), la flagranza differita su base video/fotografica/telematica è ora applicabile ai minori per i reati di violenza organizzata in manifestazioni pubbliche (art. 420-bis c.p.), devastazione, saccheggio e danneggiamento aggravato di gruppo.</li>
+            <li><strong>Avviso Orale del Questore con divieto di radunarsi:</strong> Il Questore può irrogare l'avviso orale con divieto di radunarsi in luoghi pubblici (fino a 1 anno) ai minori dai 14 anni in su per condotte antisociali e violente.</li>
+            <li><strong>Sanzioni ai Genitori:</strong> Sanzione amministrativa pecuniaria da 500 a 1.000 euro (da 1.000 a 2.000 in caso di recidiva) a carico di chi esercita la responsabilità genitoriale se il minore (anche non imputabile) partecipa a violenze o danneggiamenti di gruppo.</li>
+        </ul>
+        <div class='bg-gray-100 p-3 rounded-md border-l-4 border-gray-600 mt-3 text-sm'>
+            <p class='font-semibold text-gray-900'>2. Competenze Autorità Giudiziaria (D.L. 12 giugno 2026, n. 100):</p>
+            <p class='mt-1 text-gray-700'>L'entrata in funzione del nuovo <em>Tribunale per le persone, per i minorenni e per le famiglie</em> è stata <strong>prorogata al 17 ottobre 2027</strong>. Restano pertanto pienamente operative ed esclusive le competenze della <strong>Procura della Repubblica presso il Tribunale per i Minorenni</strong> e del <strong>Tribunale per i Minorenni</strong>.</p>
+        </div>
+    `,
     // --- INFORMAZIONI AMPLIATE E AGGIORNATE ---
 
     'info-codice-rosso': `
@@ -47,7 +66,8 @@ const modalInfos = {
         <ul class='list-disc list-inside mt-1 space-y-1 text-sm'>
             <li>Maltrattamenti contro familiari e conviventi (Art. 572 c.p.);</li>
             <li>Atti persecutori / Stalking (Art. 612-bis c.p.);</li>
-            <li>Violazione dei provvedimenti di allontanamento dalla casa familiare o del divieto di avvicinamento (Art. 387-bis c.p.).</li>
+            <li>Violazione dei provvedimenti di allontanamento dalla casa familiare o del divieto di avvicinamento (Art. 387-bis c.p.);</li>
+            <li><strong>Estensione D.L. 190/2026:</strong> Violenza organizzata in manifestazioni pubbliche (Art. 420-bis c.p.), devastazione, saccheggio e danneggiamento aggravato di gruppo commessi da minori.</li>
         </ul>
         <p class='mt-2'><strong>Presupposti Tassativi:</strong></p>
         <ul class='list-disc list-inside mt-1 space-y-1'>
@@ -109,8 +129,12 @@ const modalInfos = {
         </div>
 
         <div class='bg-gray-50 p-3 rounded-md border-l-4 border-gray-600 mt-3'>
-            <p class='font-semibold text-gray-900'>C. Avviso Orale, Divieti Dispositivi e DASPO Urbano Willy (Art. 4 D.L. 123/2023):</p>
-            <p class='text-sm mt-1'>Estesi ai minori dai 14 anni in su: il Questore può disporre l'avviso orale e, con autorizzazione del Tribunale, vietare il possesso e l'utilizzo di telefoni cellulari, dispositivi informatici e piattaforme social. Ammesso anche il divieto di accesso a locali di intrattenimento, bar, scuole e stazioni ferroviarie (DASPO Willy/Urbano).</p>
+            <p class='font-semibold text-gray-900'>C. Avviso Orale, Divieti Dispositivi e DASPO Willy (Art. 4 D.L. 123/2023 e D.L. 190/2026):</p>
+            <p class='text-sm mt-1'>Estesi ai minori dai 14 anni in su: il Questore può disporre l'avviso orale con <strong>divieto di radunarsi o frequentare determinate persone in luoghi pubblici per un anno (D.L. 190/2026)</strong> e, con autorizzazione del Tribunale, vietare il possesso e l'utilizzo di telefoni cellulari, dispositivi informatici e social. Ammesso anche il divieto di accesso a locali pubblici, scuole e stazioni (DASPO Willy/Urbano).</p>
+        </div>
+        <div class='bg-yellow-50 p-3 rounded-md border-l-4 border-yellow-600 mt-3'>
+            <p class='font-semibold text-yellow-900'>D. Sanzioni Amministrative ai Genitori per Danneggiamenti/Violenze (D.L. 190/2026):</p>
+            <p class='text-sm mt-1'>Sanzione pecuniaria da <strong>500 a 1.000 euro</strong> (da 1.000 a 2.000 per recidiva) a carico di chi esercita la responsabilità genitoriale se il minore partecipa a reati di violenza o danneggiamento di gruppo, salvo prova di non aver potuto impedire il fatto.</p>
         </div>
     `,
 
