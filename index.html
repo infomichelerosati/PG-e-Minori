@@ -229,14 +229,18 @@
 
             <h3 class="text-lg font-semibold text-gray-700 mb-3">Scenari Prioritari</h3>
             <div class="space-y-4 mb-6">
-                <button onclick="goToStep('step-codice-rosso')" data-search-terms="codice rosso L. 69/2019 maltrattamenti stalking violenza" class="w-full codice-rosso-button p-4 rounded-lg font-semibold shadow hover:bg-red-700 transition-colors text-lg flex items-center justify-center gap-2">
+                <button onclick="goToStep('step-codice-rosso')" data-search-terms="codice rosso L. 69/2019 L. 168/2023 maltrattamenti stalking violenza flagranza differita 382-bis" class="w-full codice-rosso-button p-4 rounded-lg font-semibold shadow hover:bg-red-700 transition-colors text-lg flex items-center justify-center gap-2">
                     <ion-icon name="warning" class="text-2xl"></ion-icon>
-                    Intervento CODICE ROSSO
+                    Intervento CODICE ROSSO (L. 168/2023)
                 </button>
-                <button onclick="goToStep('step-msna')" data-search-terms="msna minore straniero non accompagnato asilo tutela" class="w-full bg-yellow-500 text-white p-4 rounded-lg font-semibold shadow hover:bg-yellow-600 transition-colors">
+                <button onclick="goToStep('step-misure-prevenzione')" data-search-terms="misure prevenzione ammonimento questore bullismo caivano 12-14 daspo willy avviso orale" class="w-full bg-purple-700 text-white p-4 rounded-lg font-semibold shadow hover:bg-purple-800 transition-colors flex items-center justify-center gap-2">
+                    <ion-icon name="shield-checkmark-outline" class="text-2xl"></ion-icon>
+                    Misure di Prevenzione Minori (Questore)
+                </button>
+                <button onclick="goToStep('step-msna')" data-search-terms="msna minore straniero non accompagnato asilo tutela accertamento eta dl 133/2023" class="w-full bg-yellow-500 text-white p-4 rounded-lg font-semibold shadow hover:bg-yellow-600 transition-colors">
                     Minore Straniero Non Accompagnato (MSNA)
                 </button>
-                <button onclick="goToStep('step-gruppo-misto')" data-search-terms="gruppo misto maggiorenni adulti concorso separazione cnr" class="w-full bg-orange-500 text-white p-4 rounded-lg font-semibold shadow hover:bg-orange-600 transition-colors">
+                <button onclick="goToStep('step-gruppo-misto')" data-search-terms="gruppo misto maggiorenni adulti concorso separazione cnr art. 14 cpp" class="w-full bg-orange-500 text-white p-4 rounded-lg font-semibold shadow hover:bg-orange-600 transition-colors">
                     Gruppo Misto (Minori e Maggiori)
                 </button>
             </div>
@@ -249,23 +253,36 @@
 
         <!-- Step 0.1: Codice Rosso -->
         <div id="step-codice-rosso" class="wizard-step bg-white p-6 rounded-lg shadow-lg" style="display: none;">
-            <h2 class="text-2xl font-semibold text-red-700 mb-4 flex items-center gap-2"><ion-icon name="warning"></ion-icon> Procedura CODICE ROSSO</h2>
+            <h2 class="text-2xl font-semibold text-red-700 mb-4 flex items-center gap-2"><ion-icon name="warning"></ion-icon> Procedura CODICE ROSSO (L. 69/2019 e L. 168/2023)</h2>
             <p class="bg-red-50 p-4 rounded-md text-red-700 mb-6">
                 <strong>OBBLIGO DI COMUNICAZIONE IMMEDIATA.</strong>
-                Per i reati ex L. 69/2019 (es. maltrattamenti, stalking, violenza sessuale) la P.G. ha l'obbligo di comunicare <strong>immediatamente</strong>, anche in forma orale, la notizia di reato al PM di turno.
+                Per i reati di violenza domestica e di genere (maltrattamenti, stalking, violenza sessuale, lesioni aggravate) la P.G. deve comunicare <strong>immediatamente</strong>, anche in forma orale, la notizia di reato al PM di turno.
                 <ion-icon name="information-circle-outline" class="info-icon" onclick="showModal('info-codice-rosso')"></ion-icon>
-                <!-- Suggerimento 3: Dettaglio Competenza PM Codice Rosso -->
                 <ion-icon name="information-circle-outline" class="info-icon" onclick="showModal('info-codice-rosso-pm')"></ion-icon>
+                <ion-icon name="information-circle-outline" class="info-icon !text-red-700" title="Flagranza differita ex 382-bis cpp" onclick="showModal('info-flagranza-differita')"></ion-icon>
             </p>
             <h3 class="text-lg font-semibold text-gray-700 mb-3">Checklist Azioni Prioritarie</h3>
             <div class="space-y-3 text-gray-800">
                 <label class="flex items-center p-3 bg-red-50 rounded-md">
-                    <input type="checkbox" id="cr-sicurezza" data-report-info='{"action": "Messa in sicurezza vittima", "refs": ["L. 69/2019"], "verbale": "Annotazione Urgente"}' class="h-5 w-5 text-red-600 rounded mr-3">
+                    <input type="checkbox" id="cr-sicurezza" data-report-info='{"action": "Messa in sicurezza vittima", "refs": ["L. 69/2019", "L. 168/2023"], "verbale": "Annotazione Urgente"}' class="h-5 w-5 text-red-600 rounded mr-3">
                     Mettere in sicurezza la vittima (minore o adulta).
                 </label>
                 <label class="flex items-center p-3 bg-red-50 rounded-md">
-                    <input type="checkbox" id="cr-pm" data-report-info='{"action": "Contatto telefonico immediato PM", "refs": ["Art. 347 cpp mod L. 69/2019"], "verbale": "Annotazione Urgente"}' class="h-5 w-5 text-red-600 rounded mr-3">
-                    Contattare <strong>immediatamente via telefono</strong> il PM di turno.
+                    <input type="checkbox" id="cr-violenza-assistita" data-report-info='{"action": "Accertamento Violenza Assistita (minori presenti/conviventi)", "refs": ["Art. 572 c.2 cp", "Art. 61 n. 11-quinquies cp", "L. 168/2023"], "verbale": "Annotazione / Segnalazione PM Minorile"}' class="h-5 w-5 text-red-600 rounded mr-3">
+                    Accertare l'eventuale presenza di minori (<strong>Violenza Assistita</strong>: persone offese e circostanza aggravante specifica).
+                </label>
+                <label class="flex items-center p-3 bg-red-50 rounded-md">
+                    <input type="checkbox" id="cr-flagranza-diff" data-report-info='{"action": "Verifica presupposti Flagranza Differita (entro 48h con video/chat/GPS)", "refs": ["Art. 382-bis cpp", "L. 168/2023"], "verbale": "Verbale Arresto Flagranza Differita"}' class="h-5 w-5 text-red-600 rounded mr-3">
+                    Verificare presupposti <strong>Arresto in Flagranza Differita</strong> (entro 48h dal fatto su base video/chat/GPS ex art. 382-bis c.p.p.).
+                    <ion-icon name="information-circle-outline" class="info-icon !text-sm" onclick="showModal('info-flagranza-differita')"></ion-icon>
+                </label>
+                <label class="flex items-center p-3 bg-red-50 rounded-md">
+                    <input type="checkbox" id="cr-pm" data-report-info='{"action": "Contatto telefonico immediato PM", "refs": ["Art. 347 cpp mod L. 69/2019 e L. 168/2023"], "verbale": "Annotazione Urgente"}' class="h-5 w-5 text-red-600 rounded mr-3">
+                    Contattare <strong>immediatamente via telefono</strong> il PM di turno (Minorile se autore minore, Ordinario se autore adulto).
+                </label>
+                <label class="flex items-center p-3 bg-red-50 rounded-md">
+                    <input type="checkbox" id="cr-allontanamento" data-report-info='{"action": "Allontanamento urgente casa familiare / divieto avvicinamento", "refs": ["Art. 384-bis cpp", "L. 168/2023"], "verbale": "Verbale Allontanamento Urgente"}' class="h-5 w-5 text-red-600 rounded mr-3">
+                    Se autore maggiorenne e pericolo imminente: richiedere al PM autorizzazione per <strong>Allontanamento d'urgenza</strong> (art. 384-bis c.p.p.).
                 </label>
                 <label class="flex items-center p-3 bg-red-50 rounded-md">
                     <input type="checkbox" id="cr-direttive" data-report-info='{"action": "Attesa/Ricezione direttive PM", "refs": ["L. 69/2019"], "verbale": "Annotazione Urgente"}' class="h-5 w-5 text-red-600 rounded mr-3">
@@ -312,7 +329,7 @@
         <div id="step-infra-14" class="wizard-step bg-white p-6 rounded-lg shadow-lg" style="display: none;">
             <h2 class="text-2xl font-semibold text-red-700 mb-4">Procedura Minore < 14 anni (Non Imputabile)</h2>
             <p class="bg-red-50 p-4 rounded-md text-red-700 mb-6">
-                <strong>Attenzione:</strong> Il minore non è imputabile. Non si avvia un procedimento penale. L'obiettivo è la documentazione del fatto come indicatore di pregiudizio e l'attivazione della tutela civile/amministrativa.
+                <strong>Attenzione:</strong> Il minore non è imputabile penalmente (art. 97 c.p.). Non si avvia un procedimento penale ordinario. L'obiettivo primario è la documentazione del fatto come indicatore di pregiudizio e l'attivazione della tutela civile/amministrativa, unitamente alla valutazione della misura preventiva dell'Ammonimento del Questore se di età compresa tra 12 e 14 anni.
                 <ion-icon name="information-circle-outline" class="info-icon" onclick="showModal('info-non-imputabile')"></ion-icon>
             </p>
 
@@ -325,13 +342,12 @@
                 <div class="p-3 bg-gray-50 rounded-md">
                      <label class="flex items-center">
                         <input type="checkbox" id="infra14-foto" data-report-info='{"action": "Fotosegnalamento minore <14", "refs": ["Art. 349 cpp", "Circ. Min. Interno"], "verbale": "Verbale Fotosegnalamento (<14)"}' class="h-5 w-5 text-blue-600 rounded mr-3">
-                        Procedere a Fotosegnalamento (solo se indispensabile per identificazione).
+                        Procedere a Rilievi Dattiloscopici (solo se indispensabile per identificazione certa, previa autorizzazione PM).
                         <ion-icon name="information-circle-outline" class="info-icon" onclick="showModal('info-foto-infra14')"></ion-icon>
                     </label>
-                    <!-- I pulsanti verranno iniettati qui da JS -->
                     <button class="template-button" onclick="showModal('template-fotosegnalamento-infra14')">
                         <ion-icon name="document-text-outline"></ion-icon>
-                        Fax-Simile Verbale Fotosegnalamento
+                        Fax-Simile Verbale Rilievi
                     </button>
                 </div>
                 <label class="flex items-center p-3 bg-gray-50 rounded-md">
@@ -339,30 +355,45 @@
                     Ricostruire il fatto (Annotazione di servizio dettagliata).
                 </label>
                 <label class="flex items-center p-3 bg-gray-50 rounded-md">
-                    <input type="checkbox" id="infra14-affido" data-report-info='{"action": "Affidamento/Messa in sicurezza <14", "refs": ["Art. 403 c.c."], "verbale": "Verbale Affidamento / Annotazione Collocamento"}' class="h-5 w-5 text-blue-600 rounded mr-3">
-                    Affidamento e Messa in Sicurezza.
+                    <input type="checkbox" id="infra14-affido" data-report-info='{"action": "Affidamento/Messa in sicurezza <14", "refs": ["Art. 403 c.c. novellato"], "verbale": "Verbale Affidamento / Annotazione Collocamento"}' class="h-5 w-5 text-blue-600 rounded mr-3">
+                    Affidamento ai genitori o Collocamento in luogo sicuro ex <strong>Art. 403 c.c.</strong> (Se collocamento d'urgenza: trasmissione al PM tassativa <strong>entro 24 ore</strong> a pena di decadenza).
                     <ion-icon name="information-circle-outline" class="info-icon" onclick="showModal('info-affidamento-infra14')"></ion-icon>
                 </label>
+                
+                <!-- SEZIONE SPECIALE 12-14 ANNI AMMONIMENTO QUESTORE -->
+                <div class="p-3 bg-purple-50 rounded-md border-l-4 border-purple-600">
+                    <label class="flex items-center font-semibold text-purple-900">
+                        *Se il minore ha tra 12 e 14 anni non compiuti e il delitto ha pena max >= 5 anni*
+                        <ion-icon name="information-circle-outline" class="info-icon" onclick="showModal('info-ammonimento-questore')"></ion-icon>
+                    </label>
+                    <p class="text-xs text-gray-600 mt-1">Es. rapina, estorsione, furto aggravato, lesioni aggravate, spaccio, porto abusivo armi. La P.G. segnala al Questore per l'ammonimento (con diffida e sanzione da 200 a 1.000 euro ai genitori).</p>
+                    <label class="flex items-center mt-2">
+                        <input type="checkbox" id="infra14-ammonimento" data-report-info='{"action": "Segnalazione Questore Ammonimento 12-14 anni", "refs": ["Art. 5 DL 123/2023 conv. L. 159/2023"], "verbale": "Segnalazione Ammonimento Questore"}' class="h-5 w-5 text-purple-600 rounded mr-3">
+                        Segnalazione al Questore per <strong>Ammonimento ex art. 5 D.L. 123/2023</strong>.
+                    </label>
+                    <button class="template-button !bg-purple-700 hover:!bg-purple-800 mt-2" onclick="showModal('template-segnalazione-ammonimento-12-14')">
+                        <ion-icon name="document-text-outline"></ion-icon>
+                        Fax-Simile Segnalazione Ammonimento 12-14
+                    </button>
+                </div>
             </div>
 
             <h3 class="text-lg font-semibold text-gray-700 mt-6 mb-3">Atti Finali da Redigere</h3>
             <div class="space-y-3 text-gray-800">
                 <div class="p-3 bg-blue-50 rounded-md">
                     <label class="flex items-center">
-                        <input type="checkbox" id="infra14-segnalazione" data-report-info='{"action": "Redazione Segnalazione Pregiudizio", "refs": ["Art. 25 RDL 1404/34"], "verbale": "Segnalazione Pregiudizio PM Minorile"}' class="h-5 w-5 text-blue-600 rounded mr-3">
-                        Redigere <strong>Segnalazione di situazione di pregiudizio</strong> (NON una CNR).
+                        <input type="checkbox" id="infra14-segnalazione" data-report-info='{"action": "Redazione Segnalazione Pregiudizio", "refs": ["Art. 25 RDL 1404/34", "Art. 403 c.c."], "verbale": "Segnalazione Pregiudizio PM Minorile"}' class="h-5 w-5 text-blue-600 rounded mr-3">
+                        Redigere <strong>Segnalazione di situazione di pregiudizio</strong> (NON una CNR penale).
                         <ion-icon name="information-circle-outline" class="info-icon" onclick="showModal('info-segnalazione-pregiudizio')"></ion-icon>
                     </label>
-                    <!-- I pulsanti verranno iniettati qui da JS -->
                     <button class="template-button" onclick="showModal('template-segnalazione-pregiudizio')">
                         <ion-icon name="document-text-outline"></ion-icon>
                         Fax-Simile Segnalazione
                     </button>
                 </div>
                 <label class="flex items-center p-3 bg-blue-50 rounded-md">
-                    <input type="checkbox" id="infra14-trasmissione" data-report-info='{"action": "Trasmissione Segnalazione PM Minorile [COMPETENTE]", "refs": ["-"], "verbale": "-"}' class="h-5 w-5 text-blue-600 rounded mr-3">
-                    <!-- Suggerimento 1: Rimozione Competenza Hardcoded -->
-                    Trasmettere Segnalazione alla <strong>Procura della Repubblica c/o Tribunale per i Minorenni [COMPETENTE PER TERRITORIO]</strong>.
+                    <input type="checkbox" id="infra14-trasmissione" data-report-info='{"action": "Trasmissione Segnalazione PM Minorile [COMPETENTE]", "refs": ["Art. 403 c.c."], "verbale": "-"}' class="h-5 w-5 text-blue-600 rounded mr-3">
+                    Trasmettere Segnalazione alla <strong>Procura della Repubblica c/o Tribunale per i Minorenni [COMPETENTE PER TERRITORIO]</strong> (se collocamento ex art. 403 c.c., tassativamente entro 24 ore).
                 </label>
             </div>
             
@@ -384,7 +415,7 @@
             <div class="space-y-3 text-gray-800">
                 <label class="flex items-center p-3 bg-gray-50 rounded-md">
                     <input type="checkbox" id="imp-ident" data-report-info='{"action": "Identificazione minore 14-17", "refs": ["Art. 349 cpp", "Art. 20 DLgs 272/89"], "verbale": "Verbale Identificazione, Elezione Domicilio, Nomina Difensore"}' class="h-5 w-5 text-blue-600 rounded mr-3">
-                    Identificazione (art. 349 c.p.p. con cautele).
+                    Identificazione (art. 349 c.p.p. con cautele) ed elezione domicilio con avviso notifiche difensore (art. 161 c.p.p. mod. D.Lgs. 31/2024).
                     <ion-icon name="information-circle-outline" class="info-icon" onclick="showModal('info-identificazione-cautele')"></ion-icon>
                 </label>
                  <div class="p-3 bg-gray-50 rounded-md border-l-4 border-yellow-500">
@@ -423,6 +454,10 @@
                     <input type="checkbox" id="imp-nomina-dif" data-report-info='{"action": "Nomina difensore (elenchi speciali)", "refs": ["Art. 11 DPR 448/88"], "verbale": "Verbale Identificazione, Elezione Domicilio, Nomina Difensore"}' class="h-5 w-5 text-blue-600 rounded mr-3">
                     <strong>Nominare Difensore</strong> (dagli elenchi specializzati minorili).
                     <ion-icon name="information-circle-outline" class="info-icon" onclick="showModal('info-difensore-specializzato')"></ion-icon>
+                </label>
+                <label class="flex items-center p-3 bg-green-50 rounded-md">
+                    <input type="checkbox" id="imp-giustizia-rip" data-report-info='{"action": "Informativa facolta accesso Giustizia Riparativa", "refs": ["Art. 90-bis cpp", "Art. 90-ter cpp", "DLgs 150/2022"], "verbale": "Inserito nel Verbale Identificazione"}' class="h-5 w-5 text-green-600 rounded mr-3">
+                    <strong>Informativa Giustizia Riparativa</strong> (artt. 90-bis e 90-ter c.p.p., D.Lgs. 150/2022).
                 </label>
             </div>
 
@@ -604,29 +639,27 @@
 
             <h3 class="text-lg font-semibold text-gray-700 mb-3">Scegli la fattispecie:</h3>
             <div class="space-y-4">
-                <button onclick="goToStep('step-arresto')" data-search-terms="arresto art. 16 caivano flagranza" class="w-full text-left bg-gray-200 text-gray-800 p-4 rounded-lg shadow hover:bg-gray-300 transition-colors">
-                    <strong>Arresto (Art. 16) - Flagranza</strong>
-                    <span class="block text-sm font-normal">Delitto non colposo con pena max >= 6 anni (o reati 'Caivano', es. spaccio lieve, violenza/resistenza P.U.).
-                        <!-- AGGIUNTO LINK A INFO DECRETO CAIVANO -->
+                <button onclick="goToStep('step-arresto')" data-search-terms="arresto art. 16 caivano flagranza flagranza differita 382-bis" class="w-full text-left bg-gray-200 text-gray-800 p-4 rounded-lg shadow hover:bg-gray-300 transition-colors">
+                    <strong>Arresto (Art. 16) - Flagranza o Flagranza Differita</strong>
+                    <span class="block text-sm font-normal">Delitto non colposo con pena max >= 6 anni, ovvero reati 'Caivano' (spaccio lieve art. 73 c. 5, resistenza a PU art. 337 c.p., violenza aggravata art. 336 c. 2), o <strong>Flagranza Differita</strong> (entro 48h con video/chat ex art. 382-bis c.p.p. per maltrattamenti/stalking).
                         <ion-icon name="information-circle-outline" class="info-icon !text-sm !ml-1" onclick="event.stopPropagation(); showModal('info-decreto-caivano')"></ion-icon>
                     </span>
                 </button>
                 <button onclick="goToStep('step-fermo')" data-search-terms="fermo art. 17 gravi indizi pericolo fuga" class="w-full text-left bg-gray-200 text-gray-800 p-4 rounded-lg shadow hover:bg-gray-300 transition-colors">
                     <strong>Fermo (Art. 17) - Gravi Indizi + Pericolo Fuga</strong>
-                    <span class="block text-sm font-normal">Delitto con pena max >= 6 anni E pena min >= 2 anni.
+                    <span class="block text-sm font-normal">Delitto con pena max >= 6 anni E pena min >= 2 anni (artt. 17 e 23 DPR 448/88 mod. D.L. 123/2023).
                     <ion-icon name="information-circle-outline" class="info-icon !text-sm !ml-1" onclick="event.stopPropagation(); showModal('info-fermo')"></ion-icon>
                     </span>
                 </button>
-                <button onclick="goToStep('step-accompagnamento')" data-search-terms="accompagnamento art. 18-bis flagranza" class="w-full text-left bg-gray-200 text-gray-800 p-4 rounded-lg shadow hover:bg-gray-300 transition-colors">
+                <button onclick="goToStep('step-accompagnamento')" data-search-terms="accompagnamento art. 18-bis flagranza consegna" class="w-full text-left bg-gray-200 text-gray-800 p-4 rounded-lg shadow hover:bg-gray-300 transition-colors">
                     <strong>Accompagnamento (Art. 18-bis) - Flagranza</strong>
-                    <span class="block text-sm font-normal">Delitto non colposo con pena max >= 3 anni (o reati 'Caivano', es. furto semplice, lesioni).
-                        <!-- AGGIUNTO LINK A INFO DECRETO CAIVANO -->
+                    <span class="block text-sm font-normal">Delitto non colposo con pena max >= 3 anni, ovvero reati 'Caivano' specifici (porto d'armi/oggetti atti ad offendere art. 4 L. 110/75, spaccio lieve, furto artt. 624-625, lesioni art. 582, violenza/minaccia PU art. 336 c. 1). Trattenimento max 12 ore per consegna.
                         <ion-icon name="information-circle-outline" class="info-icon !text-sm !ml-1" onclick="event.stopPropagation(); showModal('info-decreto-caivano')"></ion-icon>
                     </span>
                 </button>
                 <button onclick="goToStep('step-stato-liberta')" class="w-full text-left bg-gray-200 text-gray-800 p-4 rounded-lg shadow hover:bg-gray-300 transition-colors">
                     <strong>Nessuna Misura</strong>
-                    <span class="block text-sm font-normal">Si procede in stato di libertà (valutazione discrezionale negativa).</span>
+                    <span class="block text-sm font-normal">Si procede in stato di libertà (valutazione discrezionale negativa ex art. 16 c. 3).</span>
                 </button>
             </div>
         </div>
@@ -663,7 +696,7 @@
             <div class="space-y-3 text-gray-800">
                 <div class="p-3 bg-blue-50 rounded-md">
                     <label class="flex items-center">
-                        <input type="checkbox" id="arresto-verbale" data-report-info='{"action": "Redazione Verbale Arresto", "refs": ["Art. 16 DPR 448/88", "Art. 386 cpp"], "verbale": "Verbale Arresto"}' class="h-5 w-5 text-blue-600 rounded mr-3">
+                        <input type="checkbox" id="arresto-verbale" data-report-info='{"action": "Redazione Verbale Arresto", "refs": ["Art. 16 DPR 448/88 mod DL 123/23", "Art. 386 cpp", "Art. 382-bis cpp"], "verbale": "Verbale Arresto"}' class="h-5 w-5 text-blue-600 rounded mr-3">
                         <strong>Verbale di Arresto</strong> (motivando la scelta discrezionale).
                         <ion-icon name="information-circle-outline" class="info-icon" onclick="showModal('info-discrezionalita-misure')"></ion-icon>
                     </label>
@@ -895,10 +928,13 @@
                     Attivare <strong>tutte le garanzie</strong> (Difensore specializzato, Mediatore culturale se MSNA).
                 </label>
                 <label class="flex items-center p-3 bg-gray-50 rounded-md">
-                    <input type="checkbox" id="eta-inc-segnalaz-pm" data-report-info='{"action": "Segnalazione incertezza età al PM Minorile", "refs": ["Art. 8 DPR 448/88", "L. 47/2017 (MSNA)"], "verbale": "CNR"}' class="h-5 w-5 text-blue-600 rounded mr-3">
-                    <!-- Suggerimento 1: Rimozione Competenza Hardcoded -->
-                    Segnalare l'incertezza sull'età al PM Minorile ([COMPETENTE PER TERRITORIO]) nella CNR.
+                    <input type="checkbox" id="eta-inc-segnalaz-pm" data-report-info='{"action": "Segnalazione incertezza età al PM Minorile", "refs": ["Art. 8 DPR 448/88", "L. 47/2017", "Art. 19-bis DLgs 142/2015 mod DL 133/2023"], "verbale": "CNR"}' class="h-5 w-5 text-blue-600 rounded mr-3">
+                    Segnalare l'incertezza sull'età al PM Minorile ([COMPETENTE PER TERRITORIO]) per autorizzazione ad <strong>accertamento socio-sanitario multidisciplinare</strong> (visita auxologica/radiologica).
                      <ion-icon name="information-circle-outline" class="info-icon" onclick="showModal('info-eta-incerta-msna')"></ion-icon>
+                </label>
+                <label class="flex items-center p-3 bg-yellow-50 rounded-md">
+                    <input type="checkbox" id="eta-inc-false-attestaz" data-report-info='{"action": "Verifica reato false dichiarazioni identita", "refs": ["Art. 495 cp", "DL 133/2023 conv. L. 176/2023"], "verbale": "CNR per Art. 495 c.p."}' class="h-5 w-5 text-yellow-700 rounded mr-3">
+                    Verificare sussistenza reato di <strong>False attestazioni sulla minore età</strong> (Art. 495 c.p. mod. D.L. 133/2023, con facoltà di espulsione come sanzione sostitutiva per i maggiorenni accertati).
                 </label>
             </div>
 
@@ -1038,6 +1074,73 @@
         </div>
         
         <!-- =============================================== -->
+        <!-- NUOVO FLUSSO: MISURE DI PREVENZIONE DEL QUESTORE -->
+        <!-- =============================================== -->
+        <div id="step-misure-prevenzione" class="wizard-step bg-white p-6 rounded-lg shadow-lg" style="display: none;">
+            <h2 class="text-2xl font-semibold text-purple-800 mb-4 flex items-center gap-2">
+                <ion-icon name="shield-checkmark"></ion-icon> Misure di Prevenzione Minorili (Questore)
+            </h2>
+            <p class="bg-purple-50 p-4 rounded-md text-purple-800 mb-6 text-sm">
+                <strong>Strumenti Amministrativo-Dissuasivi (D.L. 123/2023 conv. L. 159/2023):</strong>
+                Consentono alla Polizia di attivare misure preventive del Questore nei confronti di minori responsabili di condotte criminose o di bullismo, con coinvolgimento diretto dei genitori.
+                <ion-icon name="information-circle-outline" class="info-icon" onclick="showModal('info-ammonimento-questore')"></ion-icon>
+            </p>
+
+            <h3 class="text-lg font-semibold text-gray-700 mb-3">1. Minori di età compresa tra 12 e 14 anni (Art. 5 D.L. 123/2023)</h3>
+            <div class="space-y-3 text-gray-800 mb-6">
+                <p class="text-sm text-gray-600">Applicabile se il minore non imputabile (12-14 anni non compiuti) ha commesso un <strong>delitto punito con la reclusione non inferiore nel massimo a 5 anni</strong> (rapina, estorsione, furto aggravato, spaccio, lesioni aggravate, porto armi).</p>
+                <label class="flex items-center p-3 bg-purple-50 rounded-md">
+                    <input type="checkbox" id="prev-1214-segnalazione" data-report-info='{"action": "Segnalazione Questore Ammonimento 12-14 anni", "refs": ["Art. 5 DL 123/2023 conv. L. 159/2023"], "verbale": "Segnalazione Ammonimento Questore"}' class="h-5 w-5 text-purple-600 rounded mr-3">
+                    Redigere e trasmettere formale <strong>Segnalazione al Questore</strong> (Divisione Polizia Anticrimine).
+                </label>
+                <div class="p-3 bg-purple-50 rounded-md">
+                    <button class="template-button !bg-purple-700 hover:!bg-purple-800" onclick="showModal('template-segnalazione-ammonimento-12-14')">
+                        <ion-icon name="document-text-outline"></ion-icon>
+                        Fax-Simile Segnalazione Ammonimento 12-14
+                    </button>
+                </div>
+                <label class="flex items-center p-3 bg-purple-50 rounded-md">
+                    <input type="checkbox" id="prev-1214-genitori" data-report-info='{"action": "Avviso ai genitori su sanzione amministrativa pecuniaria", "refs": ["Art. 5 c.2 DL 123/2023"], "verbale": "Annotazione"}' class="h-5 w-5 text-purple-600 rounded mr-3">
+                    Informare gli esercenti potestà sulla <strong>sanzione pecuniaria da 200 a 1.000 euro</strong> irrogata dal Prefetto/Questore per mancata vigilanza.
+                </label>
+            </div>
+
+            <h3 class="text-lg font-semibold text-gray-700 mb-3">2. Minori 14-17 anni per Bullismo / Reati tra Pari (Art. 3 e 5 D.L. 123/2023)</h3>
+            <div class="space-y-3 text-gray-800 mb-6">
+                <p class="text-sm text-gray-600">Applicabile per delitti di percosse (581), lesioni (582), minaccia (612), violenza privata (610), danneggiamento (635 c.p.) commessi verso altro minore <strong>fintanto che non è proposta querela</strong>.</p>
+                <label class="flex items-center p-3 bg-blue-50 rounded-md">
+                    <input type="checkbox" id="prev-bullismo-segnalazione" data-report-info='{"action": "Segnalazione/Richiesta Ammonimento Bullismo 14-17", "refs": ["Art. 3 e 5 DL 123/2023", "Art. 8 DL 11/2009"], "verbale": "Istanza/Segnalazione Ammonimento Bullismo"}' class="h-5 w-5 text-blue-600 rounded mr-3">
+                    Raccogliere istanza della vittima/genitori o redigere Segnalazione d'ufficio al Questore.
+                </label>
+                <div class="p-3 bg-blue-50 rounded-md">
+                    <button class="template-button !bg-blue-700 hover:!bg-blue-800" onclick="showModal('template-segnalazione-ammonimento-bullismo')">
+                        <ion-icon name="document-text-outline"></ion-icon>
+                        Fax-Simile Segnalazione Bullismo 14-17
+                    </button>
+                </div>
+            </div>
+
+            <h3 class="text-lg font-semibold text-gray-700 mb-3">3. Altre Misure: Avviso Orale e DASPO Willy (Art. 4 D.L. 123/2023)</h3>
+            <div class="space-y-3 text-gray-800 mb-6">
+                <label class="flex items-center p-3 bg-gray-50 rounded-md">
+                    <input type="checkbox" id="prev-avviso-orale" data-report-info='{"action": "Proposta Avviso Orale Questore con divieto dispositivi", "refs": ["Art. 4 DL 123/2023"], "verbale": "Proposta Misure Prevenzione"}' class="h-5 w-5 text-blue-600 rounded mr-3">
+                    Proposta per <strong>Avviso Orale del Questore</strong> (con eventuale divieto di possesso/uso smartphone o social su decreto del Tribunale).
+                </label>
+                <label class="flex items-center p-3 bg-gray-50 rounded-md">
+                    <input type="checkbox" id="prev-daspo" data-report-info='{"action": "Proposta DASPO Willy / Urbano minorile", "refs": ["Art. 4 DL 123/2023 mod DL 14/2017"], "verbale": "Proposta DASPO"}' class="h-5 w-5 text-blue-600 rounded mr-3">
+                    Proposta per <strong>DASPO Willy / Urbano</strong> (divieto di accesso a locali pubblici, scuole, stazioni).
+                </label>
+            </div>
+
+            <button onclick="generateReport()" class="w-full bg-green-600 text-white p-4 rounded-lg font-semibold shadow hover:bg-green-700 transition-colors text-lg mt-6">
+                Genera Report Riepilogativo
+            </button>
+            <button onclick="goToStep('step-0')" class="w-full bg-gray-500 text-white p-4 rounded-lg font-semibold shadow hover:bg-gray-600 transition-colors text-lg mt-3">
+                Torna alla Home
+            </button>
+        </div>
+
+        <!-- =============================================== -->
         <!-- NUOVA SCHERMATA REPORT                        -->
         <!-- =============================================== -->
         <div id="step-report" class="wizard-step bg-white p-6 rounded-lg shadow-lg" style="display: none;">
@@ -1112,6 +1215,10 @@
                 <div>
                     <label for="contact-cpa" class="block text-sm font-medium text-gray-700">CPA (Centro Prima Accoglienza) Locale</label>
                     <input type="tel" id="contact-cpa" class="mt-1 block w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                </div>
+                <div>
+                    <label for="contact-anticrimine" class="block text-sm font-medium text-purple-800 font-semibold">Divisione Polizia Anticrimine Questura (Ammonimenti Minori)</label>
+                    <input type="tel" id="contact-anticrimine" placeholder="Tel. Ufficio Misure di Prevenzione Questura" class="mt-1 block w-full p-3 border border-purple-300 rounded-lg shadow-sm focus:ring-purple-500 focus:border-purple-500">
                 </div>
             </div>
             
@@ -1487,6 +1594,7 @@
                     ussm: document.getElementById('contact-ussm').value,
                     difensori: document.getElementById('contact-difensori').value,
                     cpa: document.getElementById('contact-cpa').value,
+                    anticrimine: document.getElementById('contact-anticrimine') ? document.getElementById('contact-anticrimine').value : '',
                 };
                 localStorage.setItem(CONTACTS_KEY, JSON.stringify(contacts));
                 
@@ -1511,6 +1619,9 @@
                     document.getElementById('contact-ussm').value = contacts.ussm || '';
                     document.getElementById('contact-difensori').value = contacts.difensori || '';
                     document.getElementById('contact-cpa').value = contacts.cpa || '';
+                    if (document.getElementById('contact-anticrimine')) {
+                        document.getElementById('contact-anticrimine').value = contacts.anticrimine || '';
+                    }
                 }
             } catch (e) {
                  console.warn("Impossibile caricare i contatti:", e);

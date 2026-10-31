@@ -1,5 +1,5 @@
 // Service Worker di base per la cache (funzionalità offline)
-const CACHE_NAME = 'pg-minori-wizard-v1';
+const CACHE_NAME = 'pg-minori-wizard-v2';
 const urlsToCache = [
     'index.html', // Assicurati che questo nome corrisponda al file HTML
     'data.js', // --- AGGIUNTO: file dei dati ---

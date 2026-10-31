@@ -7,865 +7,1038 @@
 //    b) In index.html, aggiungi il pulsante per richiamarlo: <button onclick="showModal('template-mio-verbale')">...</button>
 //
 const modalInfos = {
-    // --- INFORMAZIONI AMPLIATE ---
+    // --- INFORMAZIONI AMPLIATE E AGGIORNATE ---
+
     'info-codice-rosso': `
-        <h4 class='font-semibold text-lg mb-2'>Procedura d'Urgenza "Codice Rosso" (L. 69/2019)</h4>
-        <p><strong>Riferimento Normativo:</strong> Art. 347 c.p.p. come modificato dalla L. 69/2019.</p>
-        <p><strong>Azione Obbligatoria:</strong> Per i reati di maltrattamenti (572), violenza sessuale (609-bis ss), atti persecutori (612-bis), ecc., la P.G. ha l'obbligo di comunicare <strong>IMMEDIATAMENTE</strong>, anche in forma orale, la notizia di reato al PM di turno.</p>
-        <p><strong>Competenza:</strong>
-        <ul class='list-disc list-inside mt-2'>
-            <!-- Suggerimento 1: Rimozione Competenza Hardcoded -->
-            <li>Se l'autore è minorenne -> PM Minorile ([COMPETENTE PER TERRITORIO]).</li>
-            <li>Se l'autore è maggiorenne -> PM Ordinario ([COMPETENTE PER TERRITORIO]).</li>
+        <h4 class='font-semibold text-lg mb-2 text-red-700'>Procedura d'Urgenza "Codice Rosso" (L. 69/2019 e L. 168/2023)</h4>
+        <p><strong>Riferimento Normativo:</strong> Art. 347 c.p.p. (modificato dalla L. 69/2019 e rafforzato dalla <strong>L. 168/2023</strong> in materia di contrasto della violenza sulle donne e domestica).</p>
+        <p class='mt-2'><strong>Azione Obbligatoria Immediata:</strong> Per i reati di violenza domestica e di genere (artt. 572, 609-bis ss, 612-bis, 582/583-quinquies, ecc.), la P.G. ha l'obbligo di comunicare <strong>IMMEDIATAMENTE</strong>, anche in forma orale/telefonica, la notizia di reato al PM di turno.</p>
+        <div class='bg-red-50 p-3 rounded-md border-l-4 border-red-500 mt-2'>
+            <p><strong>Novità Legge 168/2023:</strong></p>
+            <ul class='list-disc list-inside mt-1 space-y-1 text-sm'>
+                <li><strong>Violenza Assistita:</strong> I minori che assistono a maltrattamenti o violenze in famiglia sono formalmente persone offese/danneggiate dal reato (aggravante specifica ex art. 572 c. 2 c.p. e 61 n. 11-quinquies c.p.).</li>
+                <li><strong>Arresto in Flagranza Differita (Art. 382-bis c.p.p.):</strong> Per maltrattamenti (572), stalking (612-bis) e violazione allontanamento (387-bis), l'arresto è consentito <strong>entro 48 ore</strong> dal fatto sulla base di documentazione video-fotografica, chat o tracce telematiche inequivocabili.</li>
+                <li><strong>Allontanamento d'urgenza (Art. 384-bis c.p.p.):</strong> Su autorizzazione del PM (anche orale), la PG può allontanare immediatamente l'autore maggiorenne con divieto di avvicinarsi ai luoghi frequentati dalla vittima e dai minori.</li>
+            </ul>
+        </div>
+        <p class='mt-2'><strong>Competenza Territoriale e Funzionale:</strong>
+        <ul class='list-disc list-inside mt-1'>
+            <li>Autore <strong>MINORENNE</strong> -> PM c/o Procura della Repubblica presso il Tribunale per i Minorenni [COMPETENTE PER TERRITORIO].</li>
+            <li>Autore <strong>MAGGIORENNE</strong> -> PM c/o Procura della Repubblica Ordinaria [COMPETENTE PER TERRITORIO].</li>
         </ul>
         </p>
-        <p class='mt-2'><strong>Priorità:</strong> Questa comunicazione è prioritaria su ogni altro adempimento. L'operatore deve agire su direttiva del PM (es. per assunzione SIT urgenti della vittima, allontanamento d'urgenza dell'autore, ecc.).</p>
+        <p class='mt-2'><strong>Priorità Assoluta:</strong> La comunicazione al PM precede qualsiasi altro atto. L'operatore agisce su direttiva del PM (audizione protetta, sequestri d'urgenza dei dispositivi, collocamento in struttura protetta).</p>
     `,
-    // Suggerimento 3: Dettaglio Competenza PM Codice Rosso
+
     'info-codice-rosso-pm': `
         <h4 class='font-semibold text-lg mb-2'>Quale PM contattare per il "Codice Rosso"?</h4>
-        <p>La competenza dipende dall'autore del reato (se noto o presunto):</p>
-        <ul class='list-disc list-inside mt-2 space-y-1'>
-            <li><strong>Autore MINORENNE:</strong> Contattare il PM di turno presso la <strong>Procura della Repubblica c/o Tribunale per i Minorenni</strong> [COMPETENTE PER TERRITORIO].</li>
-            <li><strong>Autore MAGGIORENNE:</strong> Contattare il PM di turno presso la <strong>Procura della Repubblica Ordinaria</strong> [COMPETENTE PER TERRITORIO].</li>
+        <p>La competenza funzionale è determinata esclusivamente dall'autore del reato al momento del fatto:</p>
+        <ul class='list-disc list-inside mt-2 space-y-2'>
+            <li><strong>Autore MINORENNE (14-17 anni):</strong> Contattare immediatamente il PM di turno presso la <strong>Procura della Repubblica c/o Tribunale per i Minorenni</strong> [COMPETENTE PER TERRITORIO]. I minori infraquattordicenni non sono imputabili penalmente.</li>
+            <li><strong>Autore MAGGIORENNE (vittima minore o adulta):</strong> Contattare il PM di turno presso la <strong>Procura della Repubblica Ordinaria</strong> [COMPETENTE PER TERRITORIO]. La tutela penale è ordinaria, ma se la vittima o i figli conviventi sono minori, la PG attiva parallelamente la Procura Minorile per il profilo civile (tutela e vigilanza ex art. 403 c.c. / 330 c.c.).</li>
+            <li><strong>Autore IGNOTO (vittima minorenne):</strong> Contattare la Procura Ordinaria territorialmente competente per il reato, informando tempestivamente anche la Procura Minorile per la protezione civile.</li>
         </ul>
-        <p class='mt-2'>Nel dubbio, o se l'autore è ignoto ma la vittima è minorenne, contattare la Procura Minorile per coordinamento.</p>
     `,
-    // --- NUOVA INFO AGGIUNTA ---
+
+    'info-flagranza-differita': `
+        <h4 class='font-semibold text-lg mb-2 text-red-700'>Arresto in Flagranza Differita (Art. 382-bis c.p.p. - L. 168/2023)</h4>
+        <p><strong>Natura dell'Istituto:</strong> Introdotto dalla L. 168/2023 per garantire una risposta immediata e stringente nelle ipotesi di violenza di genere e domestica.</p>
+        <p class='mt-2'><strong>Reati per cui è ammesso:</strong></p>
+        <ul class='list-disc list-inside mt-1 space-y-1 text-sm'>
+            <li>Maltrattamenti contro familiari e conviventi (Art. 572 c.p.);</li>
+            <li>Atti persecutori / Stalking (Art. 612-bis c.p.);</li>
+            <li>Violazione dei provvedimenti di allontanamento dalla casa familiare o del divieto di avvicinamento (Art. 387-bis c.p.).</li>
+        </ul>
+        <p class='mt-2'><strong>Presupposti Tassativi:</strong></p>
+        <ul class='list-disc list-inside mt-1 space-y-1'>
+            <li>Esistenza di <strong>documentazione video-fotografica, informatica o telematica</strong> (messaggi WhatsApp, registrazioni audio/video, post o messaggi social, localizzazioni GPS) dalla quale emerga inequivocabilmente il fatto;</li>
+            <li>L'arresto deve essere eseguito <strong>non oltre il tempo necessario alla sua identificazione e comunque entro 48 ore dal fatto</strong>.</li>
+        </ul>
+        <div class='bg-yellow-50 p-3 rounded-md border-l-4 border-yellow-500 mt-2 text-sm'>
+            <p><strong>Applicabilità ai minorenni (14-17 anni):</strong> L'istituto della flagranza differita si applica anche ai minori imputabili per i reati che rispettano la soglia dell'Art. 16 DPR 448/88 (reclusione max non inferiore a 6 anni, pienamente integrata per l'art. 572 c.p. e per il 612-bis c.p. aggravato). Resta obbligatoria la <strong>valutazione discrezionale della PG ex art. 16 c. 3</strong> (gravità, età, personalità) e l'immediato avviso al PM Minorile.</p>
+        </div>
+    `,
+
     'info-decreto-caivano': `
-        <h4 class='font-semibold text-lg mb-2'>Approfondimento "Decreto Caivano" (D.L. 123/2023)</h4>
-        <p>Il D.L. 123/2023 (conv. L. 159/2023) ha inasprito il trattamento sanzionatorio per i minori e ampliato i casi di applicazione delle misure precautelari.</p>
-        <p><strong>Impatto su Arresto (Art. 16) e Accompagnamento (Art. 18-bis):</strong></p>
-        <p>Questi reati (tra gli altri) ora consentono l'applicazione delle misure anche se non si raggiungono i limiti di pena standard:</p>
-        <ul class='list-disc list-inside mt-2'>
-            <li><strong>Spaccio lieve</strong> (Art. 73 c.5 DPR 309/90): Ora consente l'Arresto (Art. 16) e l'Accompagnamento (Art. 18-bis).</li>
-            <li><strong>Violenza/Resistenza a P.U.</strong> (Art. 336, 337 c.p.): Ora consentono l'Arresto (Art. 16) e l'Accompagnamento (Art. 18-bis).</li>
-            <li><strong>Porto d'armi/oggetti atti a offendere</strong> (Art. 4 L. 110/75): Ora consente l'Accompagnamento (Art. 18-bis).</li>
-            <li><strong>Furto aggravato</strong> (Art. 625 c.p.): Ora consente l'Accompagnamento (Art. 18-bis).</li>
+        <h4 class='font-semibold text-lg mb-2'>Quadro Normativo "Decreto Caivano" (D.L. 123/2023 conv. L. 159/2023)</h4>
+        <p>Il D.L. 123/2023 (conv. in Legge 159/2023) ha profondamente rimodellato la disciplina delle misure precautelari, cautelari e di prevenzione minorili per contrastare la criminalità giovanile.</p>
+        
+        <p class='mt-3 font-semibold text-blue-900'>1. Arresto Facoltativo in Flagranza (Art. 16 DPR 448/88):</p>
+        <p>La soglia edittale per la custodia cautelare (Art. 23) a cui rinvia l'art. 16 è stata abbassata da 9 a <strong>6 anni nel massimo</strong>. Inoltre l'arresto è consentito per:</p>
+        <ul class='list-disc list-inside mt-1 text-sm space-y-1'>
+            <li><strong>Spaccio di lieve entità</strong> (Art. 73 comma 5 D.P.R. 309/90);</li>
+            <li><strong>Violenza o minaccia a Pubblico Ufficiale aggravata</strong> (Art. 336 comma 2 c.p.);</li>
+            <li><strong>Resistenza a Pubblico Ufficiale</strong> (Art. 337 c.p.);</li>
+            <li>Delitti di cui all'art. 380 c. 2 lett. e), f), g), h) c.p.p. (furto in abitazione/strappo, rapina, estorsione, armi).</li>
         </ul>
-        <p class='mt-2'>La P.G. deve sempre valutare la discrezionalità della misura (gravità, personalità, età).</p>
+
+        <p class='mt-3 font-semibold text-blue-900'>2. Accompagnamento a seguito di Flagranza (Art. 18-bis DPR 448/88):</p>
+        <p>Misura precautelare attenuata (trattenimento max 12 ore finalizzato alla consegna agli esercenti la potestà):</p>
+        <ul class='list-disc list-inside mt-1 text-sm space-y-1'>
+            <li>La soglia edittale generale è scesa da 5 a <strong>3 anni nel massimo</strong>;</li>
+            <li>È espressamente applicabile per: <strong>Porto di armi o oggetti atti ad offendere</strong> (Art. 4 L. 110/1975), <strong>Spaccio lieve</strong> (Art. 73 c. 5), <strong>Furto</strong> (Artt. 624 e 625 c.p.), <strong>Violenza/Minaccia a P.U.</strong> (Art. 336 c. 1 c.p.), <strong>Lesioni personali</strong> (Art. 582 c.p.).</li>
+        </ul>
+
+        <p class='mt-3 font-semibold text-blue-900'>3. Fermo di Indiziato di Delitto (Art. 17 DPR 448/88):</p>
+        <p class='text-sm'>Ammesso per i delitti con pena non inferiore nel massimo a 6 anni (nuovo limite art. 23) E con pena minima non inferiore a 2 anni, in presenza di gravi indizi e fondato pericolo di fuga.</p>
     `,
+
+    'info-ammonimento-questore': `
+        <h4 class='font-semibold text-lg mb-2 text-purple-800'>Misure di Prevenzione del Questore per Minori (D.L. 123/2023)</h4>
+        <p>Il Decreto Caivano ha istituito un potente canale amministrativo-preventivo di competenza del <strong>Questore</strong>, azionabile direttamente su segnalazione della Polizia Giudiziaria:</p>
+        
+        <div class='bg-purple-50 p-3 rounded-md border-l-4 border-purple-600 mt-2'>
+            <p class='font-semibold text-purple-900'>A. Ammonimento Minori 12-14 anni (Art. 5 D.L. 123/2023):</p>
+            <p class='text-sm mt-1'>Se un minore tra i <strong>12 e i 14 anni non compiuti</strong> commette un fatto previsto dalla legge come <strong>delitto punito con la reclusione non inferiore nel massimo a 5 anni</strong> (es. rapina, estorsione, furto aggravato, lesioni gravi, spaccio, porto abusivo armi):</p>
+            <ul class='list-disc list-inside mt-1 text-xs space-y-1 text-gray-800'>
+                <li>La P.G. inoltra formale Segnalazione alla Divisione Polizia Anticrimine della Questura;</li>
+                <li>Il Questore convoca il minore insieme ad almeno un genitore / esercente la potestà;</li>
+                <li><strong>Sanzione pecuniaria da 200 a 1.000 euro</strong> a carico dei genitori/esercenti per mancata vigilanza, salvo che provino di non aver potuto impedire il fatto;</li>
+                <li>Cessa al compimento della maggiore età.</li>
+            </ul>
+        </div>
+
+        <div class='bg-blue-50 p-3 rounded-md border-l-4 border-blue-600 mt-3'>
+            <p class='font-semibold text-blue-900'>B. Ammonimento per Bullismo / Reati tra Pari 14-17 anni (Art. 3 e 5 D.L. 123/2023):</p>
+            <p class='text-sm mt-1'>Applicabile nei confronti di minorenni ultraquattordicenni per fatti di: <strong>percosse (581), lesioni (582), violenza privata (610), minaccia (612), danneggiamento (635 c.p.)</strong> commessi a danno di altro minore:</p>
+            <ul class='list-disc list-inside mt-1 text-xs space-y-1 text-gray-800'>
+                <li>Presupposto: <strong>finché non è proposta querela o presentata denuncia</strong>;</li>
+                <li>La persona offesa / genitori possono richiedere l'ammonimento al Questore, o la PG segnala;</li>
+                <li>Se il minore commette nuovi fatti dopo l'ammonimento, la procedibilità per i reati successivi diventa d'ufficio e la pena è aumentata.</li>
+            </ul>
+        </div>
+
+        <div class='bg-gray-50 p-3 rounded-md border-l-4 border-gray-600 mt-3'>
+            <p class='font-semibold text-gray-900'>C. Avviso Orale, Divieti Dispositivi e DASPO Urbano Willy (Art. 4 D.L. 123/2023):</p>
+            <p class='text-sm mt-1'>Estesi ai minori dai 14 anni in su: il Questore può disporre l'avviso orale e, con autorizzazione del Tribunale, vietare il possesso e l'utilizzo di telefoni cellulari, dispositivi informatici e piattaforme social. Ammesso anche il divieto di accesso a locali di intrattenimento, bar, scuole e stazioni ferroviarie (DASPO Willy/Urbano).</p>
+        </div>
+    `,
+
     'info-non-imputabile': `
-        <h4 class='font-semibold text-lg mb-2'>Non Imputabilità (Art. 97 c.p.)</h4>
+        <h4 class='font-semibold text-lg mb-2'>Non Imputabilità (Art. 97 c.p.) e Intervento di Tutela</h4>
         <p><strong>Riferimento Normativo:</strong> Art. 97 c.p. e Art. 26 D.P.R. 448/88.</p>
-        <p><strong>Cosa significa:</strong> Chi, nel momento in cui ha commesso il fatto, non aveva compiuto i 14 anni, non è imputabile. È una presunzione assoluta, non ammette prova contraria.</p>
-        <p><strong>Conseguenze Operative:</strong>
-        <ul class='list-disc list-inside mt-2'>
-            <li>NON si avvia un procedimento penale.</li>
-            <li>NON si redige una CNR.</li>
-            <li>NON si possono applicare misure precautelari (Arresto, Fermo, Accompagnamento).</li>
+        <p class='mt-2'><strong>Principio Fondamentale:</strong> Chi, al momento del fatto, non aveva compiuto i 14 anni, non è imputabile. È una presunzione assoluta che non ammette prova contraria.</p>
+        <p class='mt-2'><strong>Cosa NON si deve fare:</strong>
+        <ul class='list-disc list-inside mt-1 space-y-1 text-sm'>
+            <li>NON si instaura procedimento penale ordinario né si iscrive notizia di reato penale a carico;</li>
+            <li>NON si redige una Comunicazione Notizia di Reato penale (CNR);</li>
+            <li>NON si possono applicare misure precautelari (niente arresto, niente fermo, niente accompagnamento ex art. 18-bis).</li>
         </ul>
         </p>
-        <p class='mt-2'><strong>Azione della P.G.:</strong> L'intervento è finalizzato alla <strong>tutela del minore</strong>. Il fatto-reato è visto come un <strong>indicatore di pregiudizio</strong>. La P.G. deve documentare l'accaduto e attivare l'Autorità Giudiziaria Minorile (Procura Minorenni) per l'apertura di un procedimento <strong>civile</strong> (es. limitazione responsabilità genitoriale, art. 330-333 c.c.) o <strong>amministrativo</strong> (misure rieducative, art. 25 R.D.L. 1404/1934).</p>
+        <p class='mt-2'><strong>Cosa la P.G. DEVE fare (Doppio Binario):</strong></p>
+        <ul class='list-disc list-inside mt-1 space-y-1 text-sm'>
+            <li><strong>1. Tutela Civile/Amministrativa:</strong> Il fatto-reato è indicatore primario di pregiudizio/abbandono. La P.G. redige la <strong>Segnalazione di Pregiudizio</strong> alla Procura della Repubblica c/o Tribunale per i Minorenni (per misure ex art. 330-333 c.c. o misure rieducative ex art. 25 R.D.L. 1404/1934). Se vi è urgenza o inidoneità dei genitori, collocamento in luogo sicuro ex <strong>Art. 403 c.c.</strong></li>
+            <li><strong>2. Misura di Prevenzione del Questore (Novità D.L. 123/2023 Art. 5):</strong> Se il minore ha tra i <strong>12 e i 14 anni non compiuti</strong> e ha commesso un delitto punito con la reclusione non inferiore nel massimo a 5 anni (es. rapina, estorsione, lesioni aggravate, spaccio, porto armi), la P.G. segnala il fatto al <strong>Questore</strong> per l'apertura del procedimento di Ammonimento con sanzione pecuniaria a carico dei genitori.</li>
+        </ul>
     `,
+
     'info-affidamento-infra14': `
-        <h4 class='font-semibold text-lg mb-2'>Affidamento e Luogo Sicuro (Art. 403 c.c.)</h4>
-        <p><strong>Riferimento Normativo:</strong> Art. 403 c.c. (Intervento della pubblica autorità a favore dei minori).</p>
-        <p><strong>Procedura Standard:</strong> La regola è l'immediato affidamento ai genitori o agli esercenti la responsabilità genitoriale, previa loro identificazione e ammonizione sull'obbligo di vigilanza.</p>
-        <p><strong>Procedura d'Emergenza (Art. 403 c.c.):</strong> Se il minore è "moralmente o materialmente abbandonato" o si trova in situazioni di grave pregiudizio (es. genitori irreperibili, palesemente inidonei come in stato di ebbrezza, violenti, o coinvolti essi stessi nell'illecito), la P.G. (quale "pubblica autorità") <strong>ha l'obbligo</strong> di collocarlo in un "luogo sicuro" (es. struttura di accoglienza, comunità, NON il CPA che è penale).</p>
-        <p class='mt-2'><strong>Obblighi di Comunicazione (in caso di Art. 403):</strong>
-        <ul class='list-disc list-inside mt-2'>
-            <!-- Suggerimento 1: Rimozione Competenza Hardcoded -->
-            <li>Informare <strong>immediatamente</strong> il PM Minorile (Procura Minorenni [COMPETENTE PER TERRITORIO]).</li>
-            <li>Informare contestualmente i Servizi Sociali territoriali.</li>
-        </ul>
-        </p>
+        <h4 class='font-semibold text-lg mb-2'>Affidamento e Collocamento d'Urgenza (Art. 403 c.c. post Riforma Cartabia)</h4>
+        <p><strong>Riferimento Normativo:</strong> Art. 403 c.c. (come riformato dalla L. 206/2021 e D.Lgs. 149/2022).</p>
+        <p class='mt-2'><strong>Regola Generale:</strong> Immediata riconsegna del minore ai genitori o agli esercenti la responsabilità genitoriale, identificandoli e diffidandoli sui doveri di vigilanza e custodia.</p>
+        <div class='bg-yellow-50 p-3 rounded-md border-l-4 border-yellow-500 mt-2'>
+            <p class='font-semibold text-yellow-900'>Collocamento d'Urgenza in Luogo Sicuro (Art. 403 c.c.):</p>
+            <p class='text-sm mt-1'>Se il minore è moralmente o materialmente abbandonato, o si trova esposto a grave pregiudizio/pericolo per l'incolumità psicofisica (es. genitori irreperibili, in stato di grave ebbrezza o alterazione, violenti, coinvolti nell'illecito):</p>
+            <ul class='list-disc list-inside mt-1 text-xs space-y-1'>
+                <li>La P.G. colloca il minore in luogo sicuro (struttura residenziale per minori, comunità, parenti idonei, MAI in celle o CPA che sono strutture penali);</li>
+                <li><strong>TERMINE PERENTORIO:</strong> La P.G. deve trasmettere il provvedimento/verbale motivato al PM Minorile entro <strong>24 ORE</strong> dall'avvenuto collocamento;</li>
+                <li>Il PM Minorile, entro le successive <strong>72 ore</strong>, chiede la convalida al Tribunale per i Minorenni;</li>
+                <li>Il Tribunale per i Minorenni emette decreto di convalida entro <strong>48 ore</strong>;</li>
+                <li>La P.G. informa contestualmente i Servizi Sociali territorialmente competenti.</li>
+            </ul>
+        </div>
     `,
+
     'info-segnalazione-pregiudizio': `
-        <h4 class='font-semibold text-lg mb-2'>Segnalazione di Pregiudizio</h4>
-        <p><strong>Finalità:</strong> Non è un atto di accusa penale, ma un atto di <strong>impulso per la tutela civile/amministrativa</strong> del minore.</p>
-        <p><strong>Contenuto Essenziale:</strong>
-        <ul class='list-disc list-inside mt-2'>
-            <li>Dati anagrafici completi del minore e del nucleo familiare.</li>
-            <li>Descrizione dettagliata del fatto-reato, non in termini di qualificazione giuridica, ma come <strong>"indicatore di disagio"</strong> o di carenze educative.</li>
-            <li>Descrizione del contesto familiare e sociale (es. condizioni abitazione, atteggiamento genitori, eventuale stato di abbandono).</li>
-            <li>Indicazione degli interventi immediati posti in essere (es. affidamento ai genitori, collocamento ex art. 403 c.c., attivazione Servizi Sociali).</li>
+        <h4 class='font-semibold text-lg mb-2'>Segnalazione di Situazione di Pregiudizio al PM Minorile</h4>
+        <p><strong>Finalità:</strong> Atto di impulso civile/amministrativo per attivare la potestà tutelare del Tribunale per i Minorenni (limitazione/decadenza responsabilità genitoriale ex artt. 330-333 c.c., affidamento ai Servizi, misure rieducative ex art. 25 R.D.L. 1404/1934).</p>
+        <p class='mt-2'><strong>Contenuto Essenziale:</strong></p>
+        <ul class='list-disc list-inside mt-1 space-y-1 text-sm'>
+            <li>Generalità complete del minore e dei genitori/conviventi;</li>
+            <li>Ricostruzione oggettiva del fatto-reato compiuto dal minore infraquattordicenne come sintomo di grave disagio o carenza educativa;</li>
+            <li>Descrizione dell'ambiente familiare e delle condizioni di vita rilevate;</li>
+            <li>Provvedimenti d'urgenza adottati (affidamento ai genitori con prescrizioni, ovvero collocamento ex art. 403 c.c. con indicazione della struttura);</li>
+            <li>Attivazione dei Servizi Sociali del Comune di residenza/dimora.</li>
         </ul>
-        </p>
-        <!-- Suggerimento 1: Rimozione Competenza Hardcoded -->
-        <p class='mt-2'><strong>Autorità Competente:</strong> Procura della Repubblica presso il Tribunale per i Minorenni [COMPETENTE PER TERRITORIO].</p>
+        <p class='mt-2 text-sm'><strong>Destinatario:</strong> Procura della Repubblica presso il Tribunale per i Minorenni [COMPETENTE PER TERRITORIO].</p>
     `,
+
     'info-identificazione-cautele': `
-        <h4 class='font-semibold text-lg mb-2'>Identificazione con Cautele</h4>
-        <p><strong>Riferimento Normativo:</strong> Art. 349 c.p.p. e Art. 20 D.Lgs. 272/89 (Disp. Att. D.P.R. 448/88).</p>
-        <p><strong>Procedura:</strong> Si applicano le normali procedure di identificazione. Se il minore rifiuta di fornire le generalità (reato ex Art. 651 c.p. se 14-17enne) o dà informazioni false, o se servono per la certa identificazione, si può procedere all'accompagnamento coattivo in ufficio (vedi info successiva).</p>
-        <p class='mt-2'>Tutte le operazioni devono rispettare l'Art. 20 D.Lgs. 272/89: proteggere il minore dalla curiosità pubblica e ridurre al minimo il disagio psicologico.</p>
+        <h4 class='font-semibold text-lg mb-2'>Identificazione con Cautele (Art. 349 c.p.p., Riforma Cartabia e D.Lgs. 31/2024)</h4>
+        <p><strong>Riferimento Normativo:</strong> Art. 349 c.p.p., Art. 161 c.p.p. (come integrato dal D.Lgs. 150/2022 e dal <strong>D.Lgs. 31/2024 c.d. Correttivo Cartabia</strong>), Art. 20 D.Lgs. 272/89.</p>
+        <p class='mt-2'><strong>Cautele Minorili Speciali:</strong> Tutte le attività devono svolgersi proteggendo il minore da qualsiasi curiosità pubblica, in locali riservati e con modalità che non turbino la sua personalità.</p>
+        <div class='bg-blue-50 p-3 rounded-md border-l-4 border-blue-600 mt-2 text-sm'>
+            <p><strong>Novità Notifiche e Domicilio (Art. 161 c.p.p. e D.Lgs. 31/2024):</strong></p>
+            <ul class='list-disc list-inside mt-1 space-y-1'>
+                <li>L'indagato è invitato a dichiarare o eleggere domicilio e a fornire un recapito telefonico o un indirizzo di posta elettronica certificata (PEC) / servizio elettronico di recapito qualificato;</li>
+                <li><strong>Avvertimento sul "Doppio Binario":</strong> Viene espressamente reso edotto che le notificazioni degli atti successivi alla prima notificazione (diverse dall'atto di citazione a giudizio) <strong>saranno eseguite mediante consegna al difensore di fiducia o d'ufficio</strong>;</li>
+                <li>Obbligo di comunicare ogni successivo mutamento del domicilio dichiarato/eletto o dei recapiti.</li>
+            </ul>
+        </div>
+        <div class='bg-green-50 p-3 rounded-md border-l-4 border-green-600 mt-2 text-sm'>
+            <p><strong>Informativa Giustizia Riparativa (Artt. 90-bis, 90-ter c.p.p. e D.Lgs. 150/2022):</strong></p>
+            <p>È obbligatorio fornire all'indagato e all'esercente la potestà formale comunicazione circa la facoltà di accedere in ogni stato e grado del procedimento a programmi di giustizia riparativa presso i Centri accreditati.</p>
+        </div>
     `,
+
     'info-accompagnamento-ident': `
         <h4 class='font-semibold text-lg mb-2'>Accompagnamento per Identificazione (Art. 349 c.p.p.)</h4>
-        <p><strong>Riferimento Normativo:</strong> Art. 349 c.p.p. e Art. 11 D.Lgs. 121/2018.</p>
-        <p><strong>Differenza:</strong> Questo NON è l'accompagnamento ex Art. 18-bis (che presuppone flagranza di reato). Questo è un atto coattivo finalizzato alla <strong>certa identificazione</strong>.</p>
-        <p><strong>Procedura:</strong> Se il minore (14-17 anni) rifiuta di farsi identificare o è necessario per l'identificazione, la P.G. può accompagnarlo in ufficio.</p>
-        <p><strong>Obblighi di Avviso Immediati:</strong>
-        <ul class='list-disc list-inside mt-2'>
-            <!-- Suggerimento 1: Rimozione Competenza Hardcoded -->
-            <li><strong>PM Minorile ([COMPETENTE PER TERRITORIO])</strong>.</li>
-            <li><strong>Esercente resp. genitoriale</strong> (salvo che il PM lo vieti).</li>
-            <li><strong>Difensore</strong> (d'ufficio dagli elenchi speciali), che ha diritto di assistere.</li>
+        <p><strong>Riferimento Normativo:</strong> Art. 349 commi 4 e 5 c.p.p., Art. 11 D.Lgs. 121/2018.</p>
+        <p class='mt-2'><strong>Natura:</strong> Misura coercitiva finalizzata esclusivamente all'accertamento dell'identità personale dell'indagato o di persona informata quando questa rifiuta di farsi identificare o fornisce generalità false / dubbie.</p>
+        <p class='mt-2'><strong>Avvisi e Comunicazioni Immediati:</strong></p>
+        <ul class='list-disc list-inside mt-1 space-y-1 text-sm'>
+            <li>Immediato avviso al <strong>PM Minorile di turno</strong>;</li>
+            <li>Immediato avviso agli <strong>esercenti la responsabilità genitoriale</strong>;</li>
+            <li>Immediato avviso al <strong>Difensore</strong> (di fiducia o d'ufficio dagli elenchi dedicati minorili), che ha diritto di assistere alle operazioni.</li>
         </ul>
-        </p>
-        <p class='mt-2'><strong>Durata:</strong> Il trattenimento dura il tempo necessario, ma <strong>non oltre 12 ore</strong> (o 24 ore previa autorizzazione scritta del PM).</p>
+        <p class='mt-2 text-sm'><strong>Limiti di Durata:</strong> Il trattenimento presso gli uffici di PG può durare per il tempo strettamente necessario e <strong>non oltre 12 ore</strong> (estendibile fino a 24 ore solo con autorizzazione scritta o per via telematica del PM Minorile in caso di eccezionale complessità).</p>
     `,
+
     'info-fotosegnalamento': `
-        <h4 class='font-semibold text-lg mb-2'>Fotosegnalamento (14-17 anni)</h4>
-        <p><strong>Riferimento Normativo:</strong> Art. 349 c.p.p., Art. 7-bis D.L. 144/2005.</p>
-        <p><strong>Quando:</strong> È possibile procedere ai rilievi fotodattiloscopici e antropometrici nei confronti di un minore 14-17enne indagato, specialmente se necessario per l'identificazione certa o se si procede per reati di particolare allarme sociale (es. 'Decreto Caivano').</p>
-        <p><strong>Cautele (Art. 20 D.Lgs. 272/89):</strong> L'atto deve essere compiuto con il massimo rispetto della dignità e riservatezza del minore, in locali idonei e separati, senza esposizione al pubblico.</p>
-        <p><strong>Obblighi:</strong> L'atto si compie alla presenza del difensore (se nominato e presente) e previa comunicazione al PM.</p>
+        <h4 class='font-semibold text-lg mb-2'>Fotosegnalamento Minore Imputabile (14-17 anni)</h4>
+        <p><strong>Riferimento Normativo:</strong> Art. 349 c.p.p., Art. 7-bis D.L. 144/2005 conv. L. 155/2005, D.P.R. 448/88.</p>
+        <p class='mt-2'><strong>Presupposti:</strong> Rilievi fotodattiloscopici e antropometrici per l'inserimento in AFIS nei confronti di minori indagati quando l'identità sia incerta o per delitti di particolare allarme sociale (es. reati Decreto Caivano, delitti contro il patrimonio o la persona).</p>
+        <p class='mt-2'><strong>Garanzie e Cautele (Art. 20 D.Lgs. 272/89):</strong></p>
+        <ul class='list-disc list-inside mt-1 space-y-1 text-sm'>
+            <li>Esecuzione in locali separati e riservati, con divieto di esposizione a persone estranee o curiosità pubblica;</li>
+            <li>Diritto di presenza del difensore e del genitore (se prontamente reperibili);</li>
+            <li>Divieto assoluto di pubblicazione o diffusione delle immagini (Art. 114 c. 6 c.p.p. e Art. 13 D.P.R. 448/88).</li>
+        </ul>
     `,
-     'info-foto-infra14': `
-        <h4 class='font-semibold text-lg mb-2'>Fotosegnalamento (< 14 anni)</h4>
-        <p><strong>Estrema Cautela:</strong> Il minore non è imputabile, quindi i rilievi non possono avere finalità di "precedente penale" (AFIS).</p>
-        <p><strong>Quando:</strong> È ammesso solo se è l'<strong>unico modo per ottenere l'identificazione certa</strong> del minore (es. MSNA senza documenti e non collaborante) e ai soli fini di accertarne l'identità per ricondurlo ai genitori o collocarlo in struttura.</p>
-        <p><strong>Procedura:</strong> Deve essere data <strong>immediata notizia al PM Minorile ([COMPETENTE PER TERRITORIO])</strong>, che ne valuta la necessità e autorizza. L'atto va compiuto con le massime cautele possibili (Art. 20 D.Lgs. 272/89).</p>
+
+    'info-foto-infra14': `
+        <h4 class='font-semibold text-lg mb-2'>Rilievi Fotodattiloscopici Minore Infraquattordicenne (< 14 anni)</h4>
+        <p><strong>Divieto di Profilazione Penale:</strong> Il minore di 14 anni non è imputabile. È vietato procedere a fotosegnalamento per finalità di schedatura penale o inserimento in casellari dei precedenti penali.</p>
+        <p class='mt-2'><strong>Eccezione Tassativa per Sola Identificazione Certa:</strong> Ammesso solo ed esclusivamente quando sia l'<strong>unico strumento disponibile per risalire alla certa identità</strong> del minore (es. bambino privo di documenti, non collaborante o MSNA) al fine di affidarlo alla famiglia o collocarlo in struttura di accoglienza.</p>
+        <p class='mt-2 text-sm'><strong>Obbligo di Autorizzazione del PM Minorile:</strong> È indispensabile il previo contatto con il PM di turno presso la Procura Minorile, operando con le massime tutele psicologiche e alla presenza di un mediatore o operatore sociale.</p>
     `,
+
     'info-assistenza-affettiva': `
-        <h4 class='font-semibold text-lg mb-2'>Assistenza Affettiva (Art. 12 D.P.R. 448/88)</h4>
-        <p><strong>Obbligo della P.G.:</strong> Avvisare <strong>immediatamente</strong> l'esercente la responsabilità genitoriale (o l'affidatario) dell'atto che si sta compiendo.</p>
-        <p><strong>Diritto del Minore:</strong> Il minore ha diritto all'assistenza dei genitori (o di altra persona idonea da lui indicata) in ogni stato e grado del procedimento, inclusi gli atti di P.G. (come l'identificazione o l'assunzione di SIT).</p>
-        <p><strong>Deroghe:</strong> La presenza può essere esclusa solo dal PM per "inderogabili esigenze processuali" (es. rischio inquinamento prove) o "nell'interesse del minorenne" (es. genitore è P.O. o coinvolto).</p>
+        <h4 class='font-semibold text-lg mb-2'>Assistenza Affettiva e Psicologica (Art. 12 D.P.R. 448/88)</h4>
+        <p><strong>Principio Cardine:</strong> In ogni stato e grado del procedimento il minore ha diritto all'assistenza affettiva e psicologica dei genitori o dell'esercente la responsabilità genitoriale.</p>
+        <p class='mt-2'><strong>Doveri della Polizia Giudiziaria:</strong></p>
+        <ul class='list-disc list-inside mt-1 space-y-1 text-sm'>
+            <li>Dare immediata notizia ai genitori di ogni atto di indagine o misura adottata a carico del minore;</li>
+            <li>Consentire ai genitori di presenziare agli atti (identificazione, elezione di domicilio, spontanee dichiarazioni, perquisizioni), salvo deroga;</li>
+            <li><strong>Deroga Straordinaria:</strong> La presenza può essere esclusa solo con provvedimento motivato del PM o del Giudice per inderogabili esigenze processuali (es. pericolo di inquinamento probatorio) o quando sia contrario all'interesse supremo del minore (es. genitore indagato in concorso o persona offesa).</li>
+        </ul>
     `,
+
     'info-difensore-specializzato': `
-        <h4 class='font-semibold text-lg mb-2'>Difesa Specializzata (Art. 11 D.P.R. 448/88)</h4>
-        <p><strong>Obbligo della P.G.:</strong> La P.G. deve invitare il minore a nominare un difensore di fiducia. In mancanza, la nomina d'ufficio è <strong>obbligatoria</strong>.</p>
-        <p><strong>Specificità:</strong> Il difensore d'ufficio deve essere nominato attingendo dagli <strong>elenchi specifici</strong> dei difensori con preparazione nel diritto minorile, tenuti dai Consigli dell'Ordine (non tramite i call center ordinari). L'operatore deve contattare il nominativo fornito dalla Procura Minorile o dal Consiglio dell'Ordine locale.</p>
+        <h4 class='font-semibold text-lg mb-2'>Difesa Tecnica Specializzata (Art. 11 D.P.R. 448/88)</h4>
+        <p><strong>Obbligo Inderogabile:</strong> Nel processo penale minorile la difesa tecnica è presidio inderogabile. Se il minore non nomina un difensore di fiducia, la nomina d'ufficio è obbligatoria.</p>
+        <p class='mt-2'><strong>Elenchi Speciali Difensori Minorili:</strong> Il difensore d'ufficio non può essere nominato dai call center ordinari generali. Deve essere individuato obbligatoriamente attingendo dagli elenchi speciali dei difensori idonei per il rito minorile tenuti dai Consigli dell'Ordine o comunicati dalla Procura Minorile.</p>
     `,
+
     'info-discrezionalita-misure': `
-        <h4 class='font-semibold text-lg mb-2'>Facoltatività Misure Precautelari</h4>
-        <p><strong>Principio Cardine:</strong> Arresto (Art. 16), Fermo (Art. 17) e Accompagnamento (Art. 18-bis) sono <strong>SEMPRE FACOLTATIVI</strong>, mai obbligatori.</p>
-        <p><strong>Valutazione Discrezionale (Art. 16, c. 3):</strong> La P.G. deve decidere se applicare la misura basandosi su una valutazione concreta di:</p>
-        <ul class='list-disc list-inside mt-2'>
-            <li><strong>Gravità del fatto:</strong> Non il reato in astratto, ma la specifica modalità della condotta.</li>
-            <li><strong>Età del minore:</strong> Un fatto può essere valutato diversamente se compiuto da un 14enne o da un 17enne.</li>
-            <li><strong>Personalità del minore:</strong> Per quanto accertabile nell'immediatezza (contesto sociale, occasionalità del fatto, precedenti).</li>
+        <h4 class='font-semibold text-lg mb-2 text-red-700'>Facoltatività e Discrezionalità delle Misure Precautelari (Art. 16 c. 3 DPR 448/88)</h4>
+        <p><strong>Nessun Obbligo di Arresto:</strong> Nel processo minorile le misure precautelari (Arresto, Fermo, Accompagnamento) sono <strong>SEMPRE FACOLTATIVE</strong>. Non esiste l'arresto obbligatorio in flagranza.</p>
+        <p class='mt-2'><strong>Criteri di Valutazione Obbligatori (Art. 16 comma 3):</strong> Gli ufficiali e agenti di PG, nel decidere se procedere o meno alla misura, devono valutare congiuntamente:</p>
+        <ul class='list-disc list-inside mt-1 space-y-1 text-sm'>
+            <li><strong>Gravità del fatto:</strong> Non solo la qualificazione giuridica, ma le concrete modalità della condotta, l'eventuale uso di armi, la violenza alle persone o l'intensità del danno;</li>
+            <li><strong>Età del minore:</strong> La diversa maturità psicofisica tra un quattordicenne appena compiuto e un diciassettenne prossimo alla maggiore età;</li>
+            <li><strong>Personalità del minore:</strong> Condizioni familiari, inserimento scolastico/lavorativo, eventuale occasionalità della devianza, precedenti interventi educativi o di polizia.</li>
         </ul>
-        </p>
-        <p class='mt-2'><strong>Obbligo di Motivazione:</strong> La scelta di procedere (o non procedere) alla misura, specialmente se afflittiva come l'arresto, deve essere esplicitata nel verbale.</p>
+        <p class='mt-2 text-sm'><strong>Obbligo di Motivazione:</strong> La specifica motivazione sui tre criteri deve essere espressamente verbalizzata a pena di illegittimità della misura.</p>
     `,
+
     'info-fermo': `
-        <h4 class='font-semibold text-lg mb-2'>Fermo di Indiziato (Art. 17 D.P.R. 448/88)</h4>
-        <p><strong>Presupposti (Cumulativi):</strong>
-        <ul class='list-disc list-inside mt-2'>
-            <li><strong>Gravi indizi</strong> di delitto.</li>
-            <li><strong>Pericolo di fuga</strong> fondato.</li>
-            <li><strong>Limiti di Pena:</strong> Delitto per cui può essere disposta la custodia cautelare (pena max >= 6 anni) E che prevede una pena minima non inferiore a 2 anni.</li>
+        <h4 class='font-semibold text-lg mb-2'>Fermo di Indiziato di Delitto di Minorenne (Art. 17 D.P.R. 448/88)</h4>
+        <p><strong>Presupposti Tassativi Cumulativi:</strong></p>
+        <ul class='list-disc list-inside mt-1 space-y-1 text-sm'>
+            <li><strong>Gravi indizi di delitto;</strong></li>
+            <li><strong>Fondato pericolo di fuga;</strong></li>
+            <li><strong>Limiti di Pena Edittale:</strong> Delitto non colposo per cui può essere disposta la custodia cautelare a norma dell'art. 23 (pena max <strong>non inferiore a 6 anni</strong> post Caivano) E che preveda una pena minima non inferiore a 2 anni.</li>
         </ul>
-        </p>
-        <p><strong>Procedura:</strong> È una misura facoltativa. Si applicano gli stessi obblighi di avviso immediato dell'arresto (PM, Genitore, Difensore, USSM).</p>
+        <p class='mt-2 text-sm'><strong>Adempimenti:</strong> Misura facoltativa motivata ex art. 16 c. 3. Immediato avviso a: PM Minorile, Esercente potestà, Difensore, USSM.</p>
     `,
+
     'info-perquisizione': `
-        <h4 class='font-semibold text-lg mb-2'>Perquisizione d'Iniziativa (Art. 41 TULPS, Art. 352 c.p.p.)</h4>
-        <p><strong>Quando:</strong> In caso di flagranza (o quasi-flagranza) di reato o evasione, la P.G. può procedere a perquisizione personale o locale.</p>
-        <p><strong>Garanzie Obbligatorie (Art. 114 Disp. Att. c.p.p.):</strong>
-        <ul class='list-disc list-inside mt-2'>
-            <li>Informare l'indagato (e il titolare del luogo) della facoltà di farsi assistere da un difensore di fiducia <strong>immediatamente reperibile</strong>.</li>
-            <li>Informare l'esercente resp. genitoriale (Art. 12) della facoltà di assistere.</li>
+        <h4 class='font-semibold text-lg mb-2'>Perquisizione d'Iniziativa (Art. 352 c.p.p., Art. 41 TULPS, Art. 103 DPR 309/90)</h4>
+        <p><strong>Presupposti:</strong> Flagranza o quasi-flagranza di reato, evasione, o ricerca di armi/esplosivi (41 TULPS) o stupefacenti (103 DPR 309/90).</p>
+        <p class='mt-2'><strong>Avvisi e Garanzie Obbligatori (Art. 114 Disp. Att. c.p.p. e Art. 12 DPR 448/88):</strong></p>
+        <ul class='list-disc list-inside mt-1 space-y-1 text-sm'>
+            <li>Avvisare il minore della facoltà di farsi assistere da un difensore di fiducia immediatamente reperibile;</li>
+            <li>Avvisare l'esercente la responsabilità genitoriale della facoltà di assistere;</li>
+            <li>L'atto si compie comunque se difensore o genitore non sono immediatamente reperibili, dandone atto a verbale;</li>
+            <li>Trasmissione verbale al PM Minorile entro 48 ore per la convalida.</li>
         </ul>
-        </p>
-        <p>L'atto si compie ugualmente se il difensore/genitore non è reperibile o non compare, menzionandolo nel verbale.</p>
     `,
+
     'info-sequestro': `
-        <h4 class='font-semibold text-lg mb-2'>Sequestro (Art. 354 c.p.p.)</h4>
-        <p><strong>Quando:</strong> La P.G. deve assicurare le cose e le tracce pertinenti al reato (corpo del reato). Se vi è pericolo che si alterino o disperdano, procede a sequestro.</p>
-        <p><strong>Garanzie:</strong> Si applicano le stesse garanzie della perquisizione (avviso facoltà assistenza difensore e genitore). L'atto deve essere convalidato dal PM.</p>
+        <h4 class='font-semibold text-lg mb-2'>Sequestro Probatorio d'Iniziativa (Art. 354 c.p.p.)</h4>
+        <p><strong>Finalità:</strong> Assicurare il corpo del reato e le cose pertinenti al reato se vi è pericolo che si alterino, disperdano o vengano modificate.</p>
+        <p class='mt-2 text-sm'><strong>Garanzie:</strong> Consegna immediata di copia del verbale al minore e all'esercente la potestà presente. Trasmissione entro 48 ore al PM Minorile per la convalida.</p>
     `,
+
     'info-sit-indagato': `
-        <h4 class='font-semibold text-lg mb-2'>Assunzione Sommarie Informazioni (SIT) Indagato (Art. 350 c.p.p.)</h4>
-        <p><strong>Riferimenti:</strong> Art. 350 c.p.p. e Art. 12 D.P.R. 448/88.</p>
-        <p><strong>Garanzie Obbligatorie Inderogabili:</strong> Non si può procedere all'assunzione di SIT da un minore indagato senza la presenza necessaria:</p>
-        <ul class='list-disc list-inside mt-2'>
-            <li>Del <strong>Difensore</strong> (di fiducia o d'ufficio).</li>
-            <li>Dell'<strong>Esercente la Responsabilità Genitoriale</strong> (salvo esclusione del PM ex Art. 12 c.2).</li>
+        <h4 class='font-semibold text-lg mb-2 text-red-700'>Sommarie Informazioni (SIT) Indagato (Art. 350 c.p.p. e Art. 12 DPR 448/88)</h4>
+        <p><strong>DIVIETO ASSOLUTO DI INTERROGATORIO IN ASSENZA DI GARANZIE:</strong> È radicalmente nullo e inutilizzabile l'atto assunto senza la presenza del difensore.</p>
+        <p class='mt-2'><strong>Presenze Necessarie Obbligatorie:</strong></p>
+        <ul class='list-disc list-inside mt-1 space-y-1 text-sm'>
+            <li><strong>Difensore di fiducia o d'ufficio</strong> abilitato;</li>
+            <li><strong>Esercente la responsabilità genitoriale</strong> (salvo esclusione formale del PM ex art. 12 c. 2).</li>
         </ul>
-        </p>
-        <p>L'atto deve essere preceduto dagli avvisi ex Art. 64 c.p.p. (facoltà di non rispondere, ecc.).</p>
+        <p class='mt-2 text-sm'><strong>Avvisi Preliminari (Art. 64 c.p.p.):</strong> Facoltà di non rispondere, le dichiarazioni potranno essere utilizzate contro di lui, se rende dichiarazioni su fatti altrui assumerà la veste di testimone.</p>
     `,
+
     'info-spontanee': `
-        <h4 class='font-semibold text-lg mb-2'>Spontanee Dichiarazioni (Art. 350 c.7 c.p.p.)</h4>
-        <p><strong>Definizione:</strong> Dichiarazioni rese dal minore indagato di propria iniziativa, senza che gli siano state poste domande.</p>
-        <p><strong>Procedura:</strong> La P.G. non deve interrompere il minore. Deve redigere un verbale che documenti fedelmente le dichiarazioni.</p>
-        <p><strong>Garanzie:</strong> È opportuno (anche se non obbligatorio come per le SIT) assicurare la presenza del difensore e del genitore, se presenti o immediatamente reperibili.</p>
-        <p><strong>Utilizzabilità:</strong> Queste dichiarazioni <strong>non sono utilizzabili in dibattimento</strong>, ma solo nella fase delle indagini preliminari (es. per orientare le investigazioni).</p>
+        <h4 class='font-semibold text-lg mb-2'>Dichiarazioni Spontanee dell'Indagato (Art. 350 comma 7 c.p.p.)</h4>
+        <p><strong>Natura:</strong> Dichiarazioni rese dal minore indagato di propria ed esclusiva iniziativa, in assenza di domande o sollecitazioni da parte della PG.</p>
+        <p class='mt-2 text-sm'><strong>Utilizzabilità Limitata:</strong> Non possono essere utilizzate nel dibattimento, ma sono pienamente utilizzabili nella fase delle indagini preliminari per indirizzare le investigazioni o per l'adozione di misure precautelari.</p>
     `,
+
     'info-consegna-accompagnamento': `
-        <h4 class='font-semibold text-lg mb-2'>Consegna (Art. 18-bis)</h4>
-        <p><strong>Finalità:</strong> L'accompagnamento è un'alternativa all'arresto volta a un immediato "controllo" e riaffido del minore al suo contesto familiare.</p>
-        <p><strong>Procedura:</strong> La P.G. invita i genitori/affidatari a presentarsi in ufficio (il trattenimento del minore non può superare le 12 ore). Al momento della consegna, si redige apposito verbale in cui i genitori/affidatari vengono formalmente avvertiti dell'obbligo di:</p>
-        <ul class='list-disc list-inside mt-2'>
-            <li>Tenere il minore a disposizione del PM.</li>
-            <li>Vigilare sul suo comportamento.</li>
-        </ul>
-        </p>
-        <p class='mt-2'><strong>Caso di Inidoneità:</strong> Se i genitori non si presentano, non sono reperibili o appaiono manifestamente inidonei a vigilare, la P.G. avvisa immediatamente il PM Minorile, il quale dispone il collocamento in CPA o comunità.</p>
+        <h4 class='font-semibold text-lg mb-2'>Verbale di Consegna Minore (Art. 18-bis comma 2 DPR 448/88)</h4>
+        <p><strong>Natura dell'Accompagnamento:</strong> La PG trattiene il minore il tempo strettamente necessario per la consegna (max 12 ore) e lo affida all'esercente la responsabilità genitoriale o all'affidatario.</p>
+        <p class='mt-2'><strong>Obblighi Formali del Genitore:</strong> All'atto della consegna, il genitore/affidatario sottoscrive formale impegno ad adempiere a due obblighi di legge:</p>
+        <ol class='list-decimal list-inside mt-1 space-y-1 text-sm'>
+            <li><strong>Tenere il minore a disposizione del Pubblico Ministero</strong> minorile;</li>
+            <li><strong>Vigilare sul comportamento del minore</strong>.</li>
+        </ol>
+        <p class='mt-2 text-sm'><strong>Inidoneità o irreperibilità dei genitori:</strong> Se non compaiono o appaiono inidonei, la PG avverte subito il PM Minorile, che dispone la collocazione in CPA o in comunità.</p>
     `,
+
     'info-tempistiche-cnr': `
-        <h4 class='font-semibold text-lg mb-2'>Tempistiche CNR (Art. 347 c.p.p.)</h4>
-        <!-- Suggerimento 1: Rimozione Competenza Hardcoded -->
-        <p>La CNR va trasmessa alla Procura Minorile ([COMPETENTE PER TERRITORIO]):</p>
-        <ul class='list-disc list-inside mt-2'>
-            <li><strong>Immediatamente (anche orale):</strong> Se è stato eseguito Arresto o Fermo, o per reati di particolare gravità (es. Delitti "Codice Rosso", per i quali la comunicazione telefonica al PM è obbligatoria e immediata).</li>
-            <li><strong>Entro 48 ore:</strong> Se sono stati compiuti atti per cui è prevista l'assistenza del difensore (es. perquisizione, sequestro, identificazione di indagato).</li>
-            <li><strong>Senza ritardo:</strong> In tutti gli altri casi.</li>
+        <h4 class='font-semibold text-lg mb-2'>Termini di Trasmissione della Notizia di Reato (Art. 347 c.p.p.)</h4>
+        <p>La CNR e i relativi atti vanno trasmessi alla Procura della Repubblica c/o Tribunale per i Minorenni [COMPETENTE]:</p>
+        <ul class='list-disc list-inside mt-2 space-y-2 text-sm'>
+            <li><strong>IMMEDIATAMENTE (anche orale/telefonica):</strong> Se è stato eseguito Arresto o Fermo, o per i delitti da "Codice Rosso" (L. 69/2019 e L. 168/2023);</li>
+            <li><strong>ENTRO 24 ORE:</strong> Trasmissione del verbale di arresto o fermo per la convalida del PM (art. 386 c.p.p.); trasmissione del provvedimento di collocamento d'urgenza ex art. 403 c.c.;</li>
+            <li><strong>ENTRO 48 ORE:</strong> Se sono stati compiuti atti per cui è prevista l'assistenza difensiva (perquisizioni, sequestri, accertamenti urgenti);</li>
+            <li><strong>SENZA RITARDO:</strong> In tutti gli altri casi ordinari.</li>
         </ul>
     `,
+
     'info-eta-incerta-msna': `
-        <h4 class='font-semibold text-lg mb-2'>Accertamento Età MSNA</h4>
-        <p><strong>Riferimento Normativo:</strong> Art. 5, L. 47/2017 (Legge Zampa).</p>
-        <p><strong>Procedura:</strong> L'identificazione avviene con l'ausilio di mediatori culturali. Se permangono dubbi sull'età (non fugati da documenti), si informa la Procura Minorile. Sarà il PM a disporre, se necessario, un <strong>accertamento socio-sanitario multidisciplinare</strong> (non solo esame auxologico/carpale, ma anche colloquio sociale e valutazione psicologica), svolto con modalità non invasive e rispettose della dignità.</p>
-        <p>Fino a prova contraria (esito accertamento), il soggetto si presume minorenne (*favor minoris*).</p>
+        <h4 class='font-semibold text-lg mb-2'>Accertamento dell'Età e MSNA (L. 47/2017 e D.L. 133/2023 conv. L. 176/2023)</h4>
+        <p><strong>Presunzione di Minore Età (Favor Minoris - Art. 8 DPR 448/88):</strong> Se l'età è incerta, il soggetto è presunto e trattato a tutti gli effetti come minorenne fino ad accertamento contrario.</p>
+        <div class='bg-yellow-50 p-3 rounded-md border-l-4 border-yellow-500 mt-2 text-sm'>
+            <p><strong>Procedura ex Art. 19-bis D.Lgs. 142/2015 (modificato dal D.L. 133/2023):</strong></p>
+            <ul class='list-disc list-inside mt-1 space-y-1'>
+                <li>In mancanza di documenti o in presenza di dubbi fondati sull'età, la P.G. informa la Procura della Repubblica presso il Tribunale per i Minorenni;</li>
+                <li>Il PM autorizza l'accertamento socio-sanitario multidisciplinare (colloquio psicologico, visita auxologica e, ove necessario, esame radiografico con margini di errore);</li>
+                <li>Il soggetto è assistito obbligatoriamente da un mediatore culturale;</li>
+                <li><strong>Attenzione al reato di False Dichiarazioni (Art. 495 c.p.):</strong> Il D.L. 133/2023 ha previsto che chi, essendo maggiorenne, dichiari falsamente a P.U. di essere minore per beneficiare delle tutele minorili risponde di falso ex 495 c.p., con facoltà di applicazione dell'espulsione come sanzione sostitutiva.</li>
+            </ul>
+        </div>
     `,
+
     'info-vittima-direttive-pm': `
-        <h4 class='font-semibold text-lg mb-2'>Audizione Protetta (Art. 362 c.p.p.)</h4>
-        <p><strong>Divieto di Iniziativa P.G.:</strong> La P.G. NON deve assumere Sommarie Informazioni Testimoniali (SIT) da un minore vittima di reato (specie se grave o vulnerabile) di propria iniziativa. Un'audizione non corretta può inquinare la prova e causare vittimizzazione secondaria.</p>
-        <p><strong>Azione Corretta:</strong>
-        <ul class='list-disc list-inside mt-2'>
-            <li>Messa in sicurezza e accoglienza del minore.</li>
-            <li>Contatto telefonico immediato con il PM di turno (Ordinario o Minorile, a seconda della competenza sull'autore).</li>
-            <li>Attendere direttive.</li>
+        <h4 class='font-semibold text-lg mb-2 text-purple-800'>Minore Persona Offesa o Testimone Vulnerabile (Art. 351 e 362 c.p.p.)</h4>
+        <p><strong>DIVIETO DI ASSUNZIONE SIT D'INIZIATIVA:</strong> La PG non deve assumere sommarie informazioni testimoniali dal minore vittima o testimone di reati violenti o a sfondo sessuale senza previa direttiva del PM.</p>
+        <p class='mt-2'><strong>Garanzie di Legge Obbligatorie:</strong></p>
+        <ul class='list-disc list-inside mt-1 space-y-1 text-sm'>
+            <li>Presenza indispensabile di un <strong>esperto in psicologia o psichiatria infantile</strong> nominato dal PM o dalla PG delegata (Art. 351 c. 1-ter c.p.p.);</li>
+            <li>Obbligo di <strong>fonoregistrazione o videoregistrazione</strong> dell'atto a pena di inutilizzabilità o nullità;</li>
+            <li>Evitare domande suggestive e contatti diretti con l'indagato per scongiurare la vittimizzazione secondaria.</li>
         </ul>
-        </p>
-        <p class='mt-2'><strong>Modalità di Audizione:</strong> Sarà il PM a disporre l'audizione, di norma con la modalità <strong>protetta</strong> (spesso in Incidente Probatorio, Art. 392 c.p.p.) che prevede l'ausilio di un esperto in psicologia o psichiatria infantile, l'uso di locali idonei e la video-registrazione (Art. 362 c.p.p. comma 1-ter).</p>
     `,
+
     'info-msna-doppia-segnalazione': `
-        <h4 class='font-semibold text-lg mb-2'>Doppia Segnalazione MSNA</h4>
-        <!-- Suggerimento 1: Rimozione Competenza Hardcoded -->
-        <p><strong>Doppia Vulnerabilità:</strong> Il MSNA è un minore "straniero" e "privo di riferimenti familiari". La P.G. deve attivare simultaneamente due canali presso la Procura Minorile ([COMPETENTE PER TERRITORIO]):</p>
-        <p><strong>1. Profilo Penale (se >14 anni e indagato):</strong>
-        <ul class='list-disc list-inside mt-2'>
-            <li>Trasmissione della CNR e degli atti (Verbale Identificazione, eventuale Arresto, ecc.) come per qualsiasi minore italiano.</li>
-        </ul>
-        </p>
-        <p><strong>2. Profilo Civile/Tutela (Sempre):</strong>
-        <ul class='list-disc list-inside mt-2'>
-            <li>Trasmissione di una specifica <strong>Segnalazione per l'apertura della tutela</strong> (ai sensi della L. 47/2017). Questo atto è fondamentale per avviare la procedura di nomina di un Tutore Legale che rappresenti il minore in ogni procedimento, sia civile che penale.</li>
-        </ul>
-        </p>
+        <h4 class='font-semibold text-lg mb-2'>Doppia Segnalazione Obbligatoria per MSNA</h4>
+        <p>Il Minore Straniero Non Accompagnato si trova in una condizione di doppia vulnerabilità (privo di rappresentanza legale in Italia e potenziale vittima di tratta o sfruttamento). La P.G. attiva due canali contestuali:</p>
+        <ol class='list-decimal list-inside mt-2 space-y-2 text-sm'>
+            <li><strong>Canale Civile/Tutela (Sempre Obbligatorio):</strong> Segnalazione immediata alla Procura Minorile e al Tribunale per i Minorenni per l'apertura della tutela e la nomina del Tutore Volontario ex L. 47/2017 (Legge Zampa), nonché collocamento presso strutture autorizzate e inserimento nel SIM (Sistema Informativo Minori);</li>
+            <li><strong>Canale Penale (Solo se autore di reato e imputabile 14-17 anni):</strong> CNR ordinaria alla Procura Minorile con nomina difensore specializzato e ausilio costante del mediatore culturale.</li>
+        </ol>
     `,
 
-    // --- TEMPLATES (FAX-SIMILE) ---
+    // --- TEMPLATES FAX-SIMILE VERBALI AGGIORNATI E NUOVI ---
 
-    'template-segnalazione-pregiudizio': `
-        <h4 class='font-semibold text-lg mb-2'>Fax-Simile: Segnalazione di Pregiudizio (Art. 403 c.c. / R.D.L. 1404/1934)</h4>
-            <pre>
+    'template-segnalazione-ammonimento-12-14': `
+        <h4 class='font-semibold text-lg mb-2 text-purple-800'>Fax-Simile: Segnalazione al Questore per Ammonimento Minore 12-14 anni</h4>
+        <pre>
 [INTESTAZIONE UFFICIO/COMANDO]
+Prot. N. [NUMERO]                                        [LUOGO], [DATA]
 
+AL SIGNOR QUESTORE DELLA PROVINCIA DI [PROVINCIA]
+DIVISIONE POLIZIA ANTICRIMINE - UFFICIO MISURE DI PREVENZIONE
+
+E, p.c.
 ALLA PROCURA DELLA REPUBBLICA
-PRESSO IL TRIBUNALE PER I MINORENNI
-DI [COMPETENTE PER TERRITORIO]
+PRESSO IL TRIBUNALE PER I MINORENNI DI [COMPETENTE]
 
-OGGETTO: Segnalazione di situazione di pregiudizio ex art. 25 R.D.L. 1404/1934 (e/o art. 403 c.c.) a carico del minore:
-- [COGNOME E NOME MINORE], nato a [LUOGO] il [DATA], residente a [INDIRIZZO], C.F. [CF]
+OGGETTO: Segnalazione per l'applicazione della misura di prevenzione dell'AMMONIMENTO DEL QUESTORE
+(Art. 5 Decreto-Legge 15 settembre 2023, n. 123, convertito con modificazioni dalla Legge 13 novembre 2023, n. 159).
 
-Il sottoscritto Uff./Ag. di P.G. [NOME, GRADO, COMANDO] espone quanto segue:
+A carico del minore:
+- [COGNOME E NOME], nato a [LUOGO] il [DATA], residente a [INDIRIZZO], C.F. [CODICE FISCALE], di anni [ETA: COMPRESA TRA 12 E 14 ANNI NON COMPIUTI].
 
-In data odierna, alle ore [ORE], in [LUOGO INTERVENTO], questo Ufficio è intervenuto a seguito di [MOTIVO INTERVENTO, ES. CHIAMATA AL 112 PER FURTO].
-Sul posto si accertava che autore del fatto era il minore in oggetto, il quale [DESCRIZIONE CONDOTTA MINORE].
-Il minore, di anni [ETA] (nato il [DATA]), è pertanto non imputabile ai sensi dell'art. 97 c.p.
+Esercenti la responsabilità genitoriale:
+- Padre: [NOME COGNOME], nato a [LUOGO] il [DATA], residente a [INDIRIZZO], tel. [TELEFONO];
+- Madre: [NOME COGNOME], nato a [LUOGO] il [DATA], residente a [INDIRIZZO], tel. [TELEFONO].
 
-CONTESTO RILEVATO:
-[Descrivere il contesto: Es. era solo, in stato di abbandono, condizioni igieniche precarie, reazione dei genitori, ecc.]
-Il minore è stato identificato a mezzo [DOCUMENTO O DICHIARAZIONI GENITORI].
+Il sottoscritto Uff./Ag. di P.G. [GRADO NOME COGNOME COMANDO], segnala quanto segue:
 
-INTERVENTI IMMEDIATI:
-Il minore veniva [SCEGLIERE OPZIONE]:
-A) affidato ai genitori, Sigg.ri [NOMI GENITORI], identificati e formalmente resi edotti dell'obbligo di vigilanza.
-B) collocato presso la struttura "[NOME STRUTTURA]" ai sensi dell'art. 403 c.c. in quanto i genitori risultavano [MOTIVO: irreperibili / palesemente inidonei perché [DESCRIVERE]].
+In data [DATA], alle ore [ORE], in [LUOGO INTERVENTO], questo Comando interveniva per [DESCRIVERE FATTO: es. aggressione, estorsione tra pari, rapina di smartphone, lesioni aggravate, porto ingiustificato di coltello, spaccio].
+Dagli accertamenti esperiti e dalle fonti di prova acquisite emergeva la responsabilità del minore sopra generalizzato.
 
-Sono stati informati i Servizi Sociali di [COMUNE] per gli adempimenti di competenza.
+PRESUPPOSTO NORMATIVO:
+Il fatto commesso integra gli estremi del delitto p. e p. dall'art. [INDICARE ARTICOLO: es. 628, 629, 582/585, 73 DPR 309/90, 4 L. 110/75], per il quale la legge prevede la pena della reclusione non inferiore nel massimo a 5 anni.
+Il minore, avendo un'età compresa tra i 12 e i 14 anni non compiuti, non è imputabile penalmente ex art. 97 c.p.
 
-Per quanto sopra, si segnala la situazione di pregiudizio del minore alla S.V. Ill.ma per le valutazioni di competenza ai fini dell'apertura di un procedimento civile/amministrativo a sua tutela.
+RICHIAMO ALLA RESPONSABILITÀ GENITORIALE:
+Si segnalano le seguenti risultanze relative all'ambiente familiare e alle condotte di vigilanza: [DESCRIVERE COMPORTAMENTO GENITORI, EVENTUALE MANCATA SORVEGLIANZA].
+Si rammenta che l'art. 5 c. 2 D.L. 123/2023 prevede l'irrogazione della sanzione amministrativa pecuniaria da 200 a 1.000 euro nei confronti dei soggetti tenuti alla sorveglianza del minore.
+
+Tanto si segnala alla S.V. per l'adozione del formale provvedimento di Ammonimento del Questore nei confronti del minore e per le conseguenti determinazioni di legge.
+
+Si allegano:
+1. Annotazione di polizia giudiziaria sui fatti;
+2. Dichiarazioni testimoniali o della persona offesa;
+3. Verbale di identificazione minore e genitori.
+
+L'Ufficiale/Agente di P.G.
+([FIRMA E QUALIFICA])
+        </pre>
+    `,
+
+    'template-segnalazione-ammonimento-bullismo': `
+        <h4 class='font-semibold text-lg mb-2 text-purple-800'>Fax-Simile: Segnalazione / Istanza per Ammonimento per Bullismo (14-17 anni)</h4>
+        <pre>
+[INTESTAZIONE UFFICIO/COMANDO]
+Prot. N. [NUMERO]                                        [LUOGO], [DATA]
+
+AL SIGNOR QUESTORE DELLA PROVINCIA DI [PROVINCIA]
+DIVISIONE POLIZIA ANTICRIMINE
+
+OGGETTO: Segnalazione/Richiesta di Ammonimento del Questore per condotte di bullismo/violenze tra minori.
+(Art. 3 e 5 D.L. 123/2023 conv. L. 159/2023 / Art. 8 D.L. 11/2009 / L. 71/2017).
+
+Minore autore del fatto (di età compresa tra 14 e 17 anni):
+- [COGNOME E NOME], nato a [LUOGO] il [DATA], residente a [INDIRIZZO].
+Esercente potestà: [NOME GENITORI], tel. [TELEFONO].
+
+Minore persona offesa:
+- [COGNOME E NOME], nato a [LUOGO] il [DATA], residente a [INDIRIZZO].
+Esercente potestà: [NOME GENITORI], tel. [TELEFONO].
+
+ESPOSIZIONE DEI FATTI:
+In data [DATA], presso [LUOGO: es. plesso scolastico, parco pubblico], il minore in oggetto poneva in essere reiterate condotte consistite in [DESCRIVERE: percosse art. 581 c.p. / lesioni art. 582 c.p. / minacce art. 612 c.p. / violenza privata art. 610 c.p. / danneggiamento art. 635 c.p. / cyberbullismo].
+
+CONDIZIONE DI PROCEDIBILITÀ:
+Si dà atto che per i predetti fatti non è stata formalizzata querela né presentata denuncia penale da parte della persona offesa o dei suoi legali rappresentanti, i quali richiedono espressamente l'ammonimento del Questore quale misura preventiva e dissuasiva.
+
+Si trasmettono gli atti per l'emissione del decreto di Ammonimento e la convocazione del minore e dei genitori.
 
 Si allega:
-1. Verbale di identificazione minore e genitori
-2. Annotazione di servizio sull'intervento
+1. Dichiarazioni rese dalla persona offesa e dai genitori;
+2. Documentazione medica/fotografica/messaggistica;
+3. Verbale identificazione parti.
 
-[LUOGO], [DATA]
 L'Ufficiale/Agente di P.G.
-([FIRMA])
+([FIRMA E QUALIFICA])
         </pre>
     `,
 
     'template-verbale-identificazione': `
-        <h4 class='font-semibold text-lg mb-2'>Fax-Simile: Verbale di Identificazione, Elezione Domicilio e Nomina Difensore</h4>
+        <h4 class='font-semibold text-lg mb-2 text-blue-900'>Fax-Simile: Verbale di Identificazione, Domicilio, Difensore e Avvisi (Post Cartabia e D.Lgs. 31/2024)</h4>
         <pre>
 [INTESTAZIONE UFFICIO/COMANDO]
 
-VERBALE DI IDENTIFICAZIONE DI PERSONA INDAGATA, ELEZIONE DI DOMICILIO E NOMINA DEL DIFENSORE
-(Art. 349 c.p.p., Art. 12 D.P.R. 448/88)
+VERBALE DI IDENTIFICAZIONE DI PERSONA INDAGATA MINORENNE, ELEZIONE/DICHIARAZIONE DI DOMICILIO,
+NOMINA DEL DIFENSORE ED INFORMATIVA SUI DIRITTI E SULLA GIUSTIZIA RIPARATIVA
+(Art. 349 c.p.p., Art. 161 c.p.p. mod. D.Lgs. 150/2022 e D.Lgs. 31/2024, Art. 11 e 12 D.P.R. 448/88, Artt. 90-bis e 90-ter c.p.p.)
 
-L'anno [ANNO], addì [GIORNO] [MESE], alle ore [ORE], in [LUOGO UFFICIO].
-Noi sottoscritto Uff./Ag. di P.G. [NOMI, GRADO, COMANDO] diamo atto che dinanzi a noi è presente:
+L'anno [ANNO], addì [GIORNO] del mese di [MESE], alle ore [ORE], in [LUOGO UFFICIO].
+I sottoscritti Ufficiali/Agenti di P.G. [NOMI, QUALIFICHE, COMANDO] danno atto che dinanzi a loro è presente:
 
-[COGNOME E NOME MINORE], nato a [LUOGO] il [DATA], C.F. [CF], di anni [ETA],
-residente a [INDIRIZZO], tel. [TELEFONO],
-il quale risulta indagato per il reato p. e p. dall'art. [ARTICOLO REATO] perché [BREVE DESCRIZIONE FATTO].
+INDAGATO: [COGNOME E NOME], nato a [LUOGO] il [DATA], C.F. [CODICE FISCALE], di anni [ETA: 14-17],
+cittadinanza [NAZIONALITÀ], residente a [INDIRIZZO], tel. [CELLULARE], PEC/recapito telematico [EMAIL/PEC],
+indagato in ordine al reato p. e p. dall'art. [ARTICOLO REATO] commesso in [LUOGO E DATA].
 
-Assistenza Affettiva (Art. 12 D.P.R. 448/88):
-Si dà atto che è presente l'esercente la responsabilità genitoriale, Sig./Sig.ra [NOME GENITORE], nato/a a [LUOGO] il [DATA], tel. [TELEFONO], immediatamente avvisato/a.
+ASSISTENZA AFFETTIVA (Art. 12 D.P.R. 448/88):
+Si dà atto che è presente l'esercente la responsabilità genitoriale:
+Sig./Sig.ra [NOME COGNOME], nato/a a [LUOGO] il [DATA], residente a [INDIRIZZO], tel. [TELEFONO], C.F. [CF],
+il/la quale viene reso/a edotto/a del motivo dell'intervento e assiste al compimento del presente atto.
 
-Identificazione (Art. 349 c.p.p.):
-Il minore, invitato a dichiarare le proprie generalità, conferma i dati sopra riportati. L'identificazione è avvenuta tramite [ES. CARTA IDENTITÀ / PASSAPORTO / DICHIARAZIONI RESE].
-Si dà atto che, essendo privo di documenti, è stato sottoposto ai rilievi fotodattiloscopici (come da verbale separato).
+IDENTIFICAZIONE (Art. 349 c.p.p.):
+L'indagato conferma le generalità di cui sopra, accertate mediante [CARTA IDENTITÀ / PASSAPORTO N. ... / RILIEVI AFIS].
 
-Elezione di Domicilio (Art. 161 c.p.p.):
-L'indagato viene avvisato che ha l'obbligo di comunicare ogni mutamento del domicilio dichiarato o eletto e che, in mancanza, le notificazioni verranno eseguite mediante consegna al difensore.
-A tale proposito dichiara: "Eleggo domicilio presso l'abitazione di residenza" [O ALTRO].
+DICHIARAZIONE O ELEZIONE DI DOMICILIO E AVVISI NOTIFICHE (Art. 161 c.p.p. post D.Lgs. 31/2024):
+L'indagato e l'esercente potestà vengono formalmente avvertiti che:
+1. Ha l'obbligo di comunicare ogni mutamento del domicilio dichiarato o eletto, nonché dei recapiti telefonici e telematici forniti;
+2. Le notificazioni successive alla prima (diverse dalla notificazione della citazione a giudizio) SARANNO ESEGUITE MEDIANTE CONSEGNA AL DIFENSORE (di fiducia o d'ufficio nominato);
+3. Si invita a dichiarare o eleggere domicilio per le notificazioni.
+A tale proposito dichiara: "Dichiaro domicilio presso la mia abitazione di residenza in [INDIRIZZO]" oppure "Eleggo domicilio presso lo studio del difensore nominato".
 
-Nomina Difensore (Art. 96 c.p.p.):
-L'indagato viene informato del diritto alla difesa tecnica e invitato a nominare un difensore di fiducia.
-A tale proposito dichiara: "Nomino mio difensore di fiducia l'Avv. [NOME AVVOCATO] del Foro di [FORO]"
-[OPPURE]
-"Non sono in grado di nominare un difensore di fiducia".
-Si provvede pertanto alla nomina di un difensore d'ufficio, contattando [INDICARE CANALE, ES. UFFICI PROCURA MINORILE / ELENCHI DEDICATI], nella persona dell'Avv. [NOME DIFENSORE UFFICIO], iscritto nell'elenco dei difensori specializzati, al quale verrà data immediata comunicazione.
+NOMINA DEL DIFENSORE (Art. 96 c.p.p. e Art. 11 D.P.R. 448/88):
+Invitato a nominare un difensore di fiducia, dichiara:
+[ ] "Nomino quale difensore di fiducia l'Avv. [NOME COGNOME] del Foro di [FORO], con studio in [INDIRIZZO], tel. [TEL], PEC [PEC]";
+[ ] "Non potendo o non intendendo nominare un difensore di fiducia, chiedo che mi venga designato un difensore d'ufficio".
+Si procede pertanto alla nomina del difensore d'ufficio attingendo dagli elenchi speciali dei difensori minorili, individuato nell'Avv. [NOME DIFENSORE UFFICIO] del Foro di [FORO], tel. [TEL], PEC [PEC], il quale viene tempestivamente avvisato.
 
-Diritti (D.Lgs. 121/2018):
-Si dà atto che al minore viene consegnata comunicazione scritta e in lingua comprensibile dei suoi diritti.
+INFORMATIVA SUI DIRITTI (D.Lgs. 121/2018):
+Si dà atto che all'indagato e all'esercente potestà viene consegnata comunicazione scritta recante l'elenco dei diritti della persona sottoposta ad indagini nel processo penale minorile.
+
+AVVISO SULLA GIUSTIZIA RIPARATIVA (Artt. 90-bis, 90-ter c.p.p. e Titolo VI D.Lgs. 150/2022):
+L'indagato e l'esercente potestà vengono formalmente informati della facoltà di accedere, in ogni stato e grado del procedimento, a percorsi e programmi di giustizia riparativa promossi da appositi Centri pubblici e accreditati, senza che ciò comporti ammissione di colpevolezza.
 
 Fatto, letto, confermato e sottoscritto.
-L'indagato          L'esercente Resp. Gen.
-[FIRMA]             [FIRMA]
-
-I Verbali
-[FIRME]
+L'Indagato               L'Esercente Potestà             I Verbalizzanti
+[FIRMA]                 [FIRMA]                         [FIRME]
         </pre>
     `,
 
     'template-verbale-arresto': `
-        <h4 class='font-semibold text-lg mb-2'>Fax-Simile: Verbale di Arresto in Flagranza di Minorenne</h4>
+        <h4 class='font-semibold text-lg mb-2 text-red-700'>Fax-Simile: Verbale di Arresto in Flagranza / Flagranza Differita di Minorenne</h4>
         <pre>
 [INTESTAZIONE UFFICIO/COMANDO]
 
-VERBALE DI ARRESTO IN FLAGRANZA DI MINORENNE
-(Art. 16 D.P.R. 448/88)
+VERBALE DI ARRESTO FACOLTATIVO IN FLAGRANZA DI MINORENNE
+(Art. 16 D.P.R. 448/88 mod. D.L. 123/2023 conv. L. 159/2023, Art. 382 o Art. 382-bis c.p.p. mod. L. 168/2023)
 
 L'anno [ANNO], addì [GIORNO] [MESE], alle ore [ORE], in [LUOGO ARRESTO].
-Noi sottoscritti Uff./Ag. di P.G. [NOMI, GRADO, COMANDO] diamo atto di aver proceduto all'arresto in flagranza di reato del minore:
+I sottoscritti Uff./Ag. di P.G. [NOMI, QUALIFICHE, COMANDO] danno atto di aver proceduto all'arresto in flagranza di reato del minore:
 
-[COGNOME E NOME MINORE], nato a [LUOGO] il [DATA], C.F. [CF], di anni [ETA],
-residente a [INDIRIZZO].
+[COGNOME E NOME MINORE], nato a [LUOGO] il [DATA], C.F. [CF], di anni [ETA: 14-17], residente a [INDIRIZZO].
 
-DESCRIZIONE DEL FATTO E FLAGRANZA:
-Alle ore [ORE], in [LUOGO], il minore veniva sorpreso nella quasi-flagranza del reato p. e p. dall'art. [ARTICOLO REATO] (pena max >= 6 anni / reato 'Caivano' specifico) perché [DESCRIZIONE DETTAGLIATA FATTO, ES. veniva visto cedere involucro in cambio di denaro / veniva bloccato dopo aver infranto finestrino auto e asportato borsa].
-L'immediata perquisizione personale dava esito [POSITIVO/NEGATIVO], rinvenendo [DESCRIZIONE REPERTI E SEQUESTRO].
+TITOLO DI REATO E PRESUPPOSTO GIURIDICO:
+Arresto eseguito in ordine al delitto p. e p. dall'art. [INDICARE ARTICOLO]:
+[ ] Reato punito con la reclusione non inferiore nel massimo a 6 anni (ex art. 23 e 16 c. 1 D.P.R. 448/88 mod. D.L. 123/2023);
+[ ] Delitto speciale ammesso ex lege: Art. 73 c. 5 D.P.R. 309/90 (Spaccio lieve) / Art. 336 c. 2 c.p. / Art. 337 c.p. / Art. 380 c. 2 c.p.p.;
+[ ] Arresto in FLAGRANZA DIFFERITA ex art. 382-bis c.p.p. (introdotto da L. 168/2023) per il reato di cui all'art. [572 / 612-bis / 387-bis c.p.], compiuto entro le 48 ore precedenti e documentato inequivocabilmente da supporti video/fotografici/telematici repertati.
 
-MOTIVAZIONE DELLA MISURA (Valutazione Discrezionale Art. 16 c.3):
-Si procede all'arresto, sebbene misura facoltativa, in considerazione della:
-1. Gravità del fatto: [ES. modalità particolarmente violente, uso di armi, ingente quantitativo sostanza].
-2. Età e Personalità: [ES. minore quasi 18enne, già noto per fatti analoghi, atteggiamento ostile e non collaborativo, assenza di riferimenti familiari stabili].
-Si ritiene pertanto la misura proporzionata e necessaria per [ES. interrompere l'attività criminosa / evitare pericolo di fuga].
+DESCRIZIONE DEL FATTO E MODALITÀ DELLA CONDOTTA:
+Alle ore [ORE], in [LUOGO], il minore [DESCRIZIONE DETTAGLIATA CONDOTTA, PERQUISIZIONE PERSONALE, REPERTI RINVENUTI E SEQUESTRATI].
 
-ADEMPIMENTI E AVVISI:
-L'arrestato veniva condotto presso questi Uffici e trattenuto in locali separati da maggiorenni.
-Dell'avvenuto arresto è stato dato immediato avviso (telefonico, ore [ORE]):
-<!-- Suggerimento 1: Rimozione Competenza Hardcoded -->
-1. Al PM di turno c/o Procura Minorenni [COMPETENTE], Dott. [NOME PM], che disponeva [ES. la traduzione presso il CPA di...].
-2. Agli esercenti resp. genitoriale, Sig.ri [NOMI], ore [ORE].
-3. Al Difensore [DI FIDUCIA/D'UFFICIO], Avv. [NOME], ore [ORE].
-4. Ai Servizi Minorili (USSM) di [CITTA'], ore [ORE].
+MOTIVAZIONE DELLA MISURA PRECAUTELARE (Art. 16 comma 3 D.P.R. 448/88):
+Si procede alla misura precautelare dell'arresto, sebbene facoltativa per legge, all'esito di puntuale valutazione discrezionale:
+1. Gravità del fatto: [specificare concrete modalità lesive, eventuale uso di armi, pervicacia, allarme sociale generato];
+2. Età del minore: [anni compiuti, grado di sviluppo cognitivo e comprensione del disvalore];
+3. Personalità: [precedenti specifici di polizia, inserimento nel contesto sociale, assenza di controllo genitoriale, condotta aggressiva e non collaborativa].
 
-Si redige il presente verbale che, previa lettura e conferma, viene sottoscritto.
-L'arrestato [RIFIUTA / SOTTOSCRIVE]
-I Verbali
-[FIRME]
+ADEMPIMENTI E COMUNICAZIONI OBBLIGATORIE:
+Il minore è stato condotto presso questi Uffici e collocato in locali idonei e rigorosamente separati dai maggiorenni (art. 20 D.Lgs. 272/89).
+Dell'avvenuto arresto è stato dato IMMEDIATO avviso telefonico:
+1. Al PM di turno c/o Procura della Repubblica presso il Tribunale per i Minorenni [COMPETENTE], Dott. [NOME PM], alle ore [ORE], il quale disponeva [es. traduzione presso il Centro di Prima Accoglienza (CPA) di... / permanenza a casa];
+2. Agli esercenti la potestà genitoriale, Sig.ri [NOMI GENITORI], alle ore [ORE];
+3. Al Difensore [DI FIDUCIA / D'UFFICIO], Avv. [NOME DIFENSORE], alle ore [ORE];
+4. Ai Servizi Minorili dell'Amministrazione della Giustizia (USSM) di [SEDE], alle ore [ORE].
+
+Copia del presente verbale è trasmessa al PM Minorile entro 24 ore dall'arresto per la richiesta di convalida al GIP minorile.
+
+Fatto, letto, confermato e sottoscritto.
+L'Arrestato [Sottoscrive/Rifiuta]         I Verbalizzanti
+[FIRMA]                                  [FIRME]
         </pre>
     `,
 
     'template-fermo': `
-        <h4 class='font-semibold text-lg mb-2'>Fax-Simile: Verbale di Fermo di Indiziato di Delitto (Minorenne)</h4>
+        <h4 class='font-semibold text-lg mb-2 text-red-700'>Fax-Simile: Verbale di Fermo di Minorenne Indiziato di Delitto</h4>
         <pre>
 [INTESTAZIONE UFFICIO/COMANDO]
 
 VERBALE DI FERMO DI MINORENNE INDIZIATO DI DELITTO
-(Art. 17 D.P.R. 448/88)
+(Art. 17 D.P.R. 448/88, Art. 384 c.p.p., mod. D.L. 123/2023)
 
 L'anno [ANNO], addì [GIORNO] [MESE], alle ore [ORE], in [LUOGO FERMO].
-Noi sottoscritti Uff./Ag. di P.G. [NOMI, GRADO, COMANDO] diamo atto di aver proceduto al fermo del minore:
+I sottoscritti Uff./Ag. di P.G. [NOMI, QUALIFICHE, COMANDO] danno atto di aver proceduto al fermo del minore:
 
-[COGNOME E NOME MINORE], nato a [LUOGO] il [DATA], C.F. [CF], di anni [ETA],
-residente a [INDIRIZZO].
+[COGNOME E NOME MINORE], nato a [LUOGO] il [DATA], C.F. [CF], di anni [ETA: 14-17], residente a [INDIRIZZO].
 
-PRESUPPOSTI DEL FERMO:
-A carico del predetto minore sono emersi gravi indizi di colpevolezza in ordine al reato p. e p. dall'art. [ARTICOLO REATO] (pena max >= 6 anni E min >= 2 anni) perché [DESCRIZIONE GRAVI INDIZI, ES. testimonianze, immagini video, ecc.].
-
-Sussiste inoltre un fondato pericolo di fuga, desunto da: [DESCRIZIONE ELEMENTI, ES. mancanza fissa dimora, biglietti pronti per l'estero, dichiarazioni di volersi allontanare].
-
-MOTIVAZIONE DELLA MISURA (Valutazione Discrezionale Art. 16 c.3):
-Si procede al fermo, sebbene misura facoltativa, in considerazione della gravità del fatto, dell'età e della personalità del minore, nonché del concreto ed attuale pericolo di fuga.
+PRESUPPOSTI DI LEGGE DEL FERMO:
+1. Gravi indizi di colpevolezza in ordine al delitto p. e p. dall'art. [ARTICOLO REATO] (pena reclusione max >= 6 anni e min >= 2 anni), emergenti da: [DESCRIZIONE ELEMENTI PROBATORI: rilievi, testimonianze, telecamere, riconoscimenti];
+2. Concreto e attuale pericolo di fuga, desunto da: [assenza fissa dimora, possesso di titoli di viaggio per l'estero, condotte volte a rendersi irreperibile];
+3. Valutazione discrezionale ex art. 16 c. 3 DPR 448/88 fondata sulla gravità del reato, sull'età e sulla spiccata pericolosità desunta dalla personalità del minore.
 
 ADEMPIMENTI E AVVISI:
-Il fermato veniva condotto presso questi Uffici e trattenuto in locali separati da maggiorenni.
-Dell'avvenuto fermo è stato dato immediato avviso (telefonico, ore [ORE]):
-<!-- Suggerimento 1: Rimozione Competenza Hardcoded -->
-1. Al PM di turno c/o Procura Minorenni [COMPETENTE], Dott. [NOME PM], che disponeva [ES. la traduzione presso il CPA di...].
-2. Agli esercenti resp. genitoriale, Sig.ri [NOMI], ore [ORE].
-3. Al Difensore [DI FIDUCIA/D'UFFICIO], Avv. [NOME], ore [ORE].
-4. Ai Servizi Minorili (USSM) di [CITTA'], ore [ORE].
+Il fermato è stato trattenuto in camera di sicurezza idonea e separata da adulti.
+Dato immediato avviso (telefonico):
+1. Al PM di turno c/o Procura Minorenni [COMPETENTE], Dott. [NOME PM], ore [ORE], che disponeva [collocamento in CPA / Comunità];
+2. Ai genitori, Sig.ri [NOMI], ore [ORE];
+3. Al Difensore [FIDUCIA/UFFICIO], Avv. [NOME], ore [ORE];
+4. Ai Servizi Minorili della Giustizia (USSM), ore [ORE].
 
-Si redige il presente verbale che, previa lettura e conferma, viene sottoscritto.
-Il fermato [RIFIUTA / SOTTOSCRIVE]
-I Verbali
-[FIRME]
+Verbale trasmesso al PM entro 24 ore.
+Fatto, letto, confermato e sottoscritto.
+Il Fermato                               I Verbalizzanti
+[FIRMA]                                  [FIRME]
         </pre>
     `,
 
     'template-verbale-accompagnamento': `
-        <h4 class='font-semibold text-lg mb-2'>Fax-Simile: Verbale di Accompagnamento a seguito di Flagranza</h4>
+        <h4 class='font-semibold text-lg mb-2 text-orange-700'>Fax-Simile: Verbale di Accompagnamento a seguito di Flagranza (Art. 18-bis DPR 448/88)</h4>
         <pre>
 [INTESTAZIONE UFFICIO/COMANDO]
 
 VERBALE DI ACCOMPAGNAMENTO A SEGUITO DI FLAGRANZA
-(Art. 18-bis D.P.R. 448/88)
+(Art. 18-bis D.P.R. 448/88 mod. D.L. 123/2023 conv. L. 159/2023)
 
 L'anno [ANNO], addì [GIORNO] [MESE], alle ore [ORE], in [LUOGO FATTO].
-Noi sottoscritti Uff./Ag. di P.G. [NOMI, GRADO, COMANDO] diamo atto che alle ore [ORE] il minore:
+I sottoscritti Uff./Ag. di P.G. [NOMI, QUALIFICHE, COMANDO] danno atto che alle ore [ORE] il minore:
 
-[COGNOME E NOME MINORE], nato a [LUOGO] il [DATA], C.F. [CF], di anni [ETA],
-residente a [INDIRIZZO].
+[COGNOME E NOME MINORE], nato a [LUOGO] il [DATA], C.F. [CF], di anni [ETA: 14-17], residente a [INDIRIZZO],
 
-è stato sorpreso in flagranza del reato p. e p. dall'art. [ARTICOLO REATO] (pena max >= 3 anni / reato 'Caivano' specifico) perché [BREVE DESCRIZIONE FATTO].
+è stato sorpreso in stato di flagranza del delitto non colposo p. e p. dall'art. [ARTICOLO REATO]:
+[ ] Delitto punito con la reclusione non inferiore nel massimo a 3 ANNI;
+[ ] Delitto speciale: Art. 4 L. 110/1975 (Porto oggetti atti ad offendere/armi) / Art. 73 c. 5 D.P.R. 309/90 (Spaccio lieve) / Art. 624-625 c.p. (Furto) / Art. 336 c. 1 c.p. (Violenza/Minaccia P.U.) / Art. 582 c.p. (Lesioni personali).
 
-MOTIVAZIONE MISURA:
-Valutati i presupposti dell'art. 18-bis e la gravità del fatto, si procedeva ad accompagnare il minore presso questi Uffici per l'identificazione e l'affidamento, trattenendolo per il tempo strettamente necessario (max 12 ore).
+DESCRIZIONE CONDOTTA:
+[Descrivere sinteticamente il fatto accertato sul posto].
 
-ADEMPIMENTI E AVVISI:
-Dell'accompagnamento è stato dato immediato avviso (telefonico, ore [ORE]):
-<!-- Suggerimento 1: Rimozione Competenza Hardcoded -->
-1. Al PM di turno c/o Procura Minorenni [COMPETENTE], Dott. [NOME PM].
-2. Agli esercenti resp. genitoriale, Sig.ri [NOMI], invitandoli a presentarsi per la consegna.
-3. Al Difensore [DI FIDUCIA/D'UFFICIO], Avv. [NOME].
+MOTIVAZIONE DELL'ACCOMPAGNAMENTO:
+Valutati i presupposti dell'art. 18-bis D.P.R. 448/88, non ricorrendo le condizioni per procedere all'arresto facoltativo ma rendendosi indispensabile assicurare la pronta riconsegna del minore alla famiglia per l'interruzione della condotta illecita, si è proceduto ad accompagnare il minore presso questi Uffici per la redazione degli atti e l'affidamento agli esercenti la potestà (trattenimento per il tempo strettamente necessario e non oltre 12 ore).
 
-Il presente verbale è trasmesso al PM per la convalida.
+COMUNICAZIONI IMMEDIATE:
+1. PM di turno c/o Procura della Repubblica presso il Tribunale per i Minorenni [COMPETENTE], Dott. [NOME PM], notiziato alle ore [ORE];
+2. Esercenti la responsabilità genitoriale invitati immediatamente a presentarsi per la presa in consegna;
+3. Difensore [di fiducia/d'ufficio specializzato], Avv. [NOME].
+
+Il presente verbale è trasmesso senza ritardo al PM per la richiesta di convalida.
 Fatto, letto, confermato e sottoscritto.
-Il minore           I Verbali
-[FIRMA]             [FIRME]
+Il Minore                                I Verbalizzanti
+[FIRMA]                                  [FIRME]
         </pre>
     `,
-    
+
     'template-verbale-consegna': `
-        <h4 class='font-semibold text-lg mb-2'>Fax-Simile: Verbale di Consegna Minore (a seguito Accompagnamento)</h4>
+        <h4 class='font-semibold text-lg mb-2 text-orange-700'>Fax-Simile: Verbale di Consegna Minore con Diffida (Art. 18-bis c. 2 DPR 448/88)</h4>
         <pre>
 [INTESTAZIONE UFFICIO/COMANDO]
 
 VERBALE DI CONSEGNA DEL MINORE ALL'ESERCENTE LA RESPONSABILITÀ GENITORIALE
-(Art. 18-bis c. 2 D.P.R. 448/88)
+(Art. 18-bis comma 2 D.P.R. 448/88)
 
 L'anno [ANNO], addì [GIORNO] [MESE], alle ore [ORE], in [LUOGO UFFICIO].
-Noi sottoscritti Uff./Ag. di P.G. [NOMI, GRADO, COMANDO] diamo atto che, a seguito del Verbale di Accompagnamento redatto in data odierna, il minore:
+I sottoscritti Uff./Ag. di P.G. [NOMI, QUALIFICHE, COMANDO] danno atto che, a seguito di accompagnamento a seguito di flagranza ex art. 18-bis D.P.R. 448/88, il minore:
 
-[COGNOME E NOME MINORE], nato a [LUOGO] il [DATA]
+[COGNOME E NOME MINORE], nato a [LUOGO] il [DATA],
 
-viene in data odierna, alle ore [ORE], consegnato a:
+viene in data odierna, alle ore [ORE], formalmente consegnato a:
+Sig./Sig.ra [NOME COGNOME], nato/a a [LUOGO] il [DATA], residente a [INDIRIZZO], tel. [TELEFONO],
+in qualità di [genitore / esercente la responsabilità genitoriale / affidatario].
 
-[NOME GENITORE/AFFIDATARIO], nato a [LUOGO] il [DATA], residente a [INDIRIZZO], tel. [TELEFONO],
-genitore/esercente la responsabilità genitoriale.
+DIFFIDA ED AVVERTIMENTI DI LEGGE:
+Il Sig./La Sig.ra sopra generalizzato/a viene formalmente e solennemente avvertito/a, ai sensi dell'art. 18-bis comma 2 D.P.R. 448/88, dei seguenti specifici obblighi di legge:
+1. TENERE IL MINORE A COSTANTE DISPOSIZIONE DEL PUBBLICO MINISTERO presso il Tribunale per i Minorenni [COMPETENTE];
+2. VIGILARE ATTIVAMENTE SUL COMPORTAMENTO DEL MINORE.
 
-Il Sig./La Sig.ra [COGNOME GENITORE] viene formalmente avvertito/a, ai sensi dell'art. 18-bis c. 2 D.P.R. 448/88, dell'obbligo di:
-<!-- Suggerimento 1: Rimozione Competenza Hardcoded -->
-1. Tenere il minore a disposizione del Pubblico Ministero presso il Tribunale per i Minorenni [COMPETENTE].
-2. Vigilare sul comportamento del minore.
+L'affidatario dichiara: "Prendo in consegna il minore e mi impegno a rispettare gli obblighi di vigilanza impostimi dalla legge".
 
 Fatto, letto, confermato e sottoscritto.
-L'Affidatario        I Verbali
-[FIRMA]             [FIRME]
+L'Affidatario Consegna                   I Verbalizzanti
+[FIRMA]                                  [FIRME]
+        </pre>
+    `,
+
+    'template-segnalazione-pregiudizio': `
+        <h4 class='font-semibold text-lg mb-2 text-blue-900'>Fax-Simile: Segnalazione di Pregiudizio e Collocamento d'Urgenza (Art. 403 c.c. / Art. 25 RDL 1404/34)</h4>
+        <pre>
+[INTESTAZIONE UFFICIO/COMANDO]
+Prot. N. [NUMERO]                                        [LUOGO], [DATA]
+
+ALLA PROCURA DELLA REPUBBLICA
+PRESSO IL TRIBUNALE PER I MINORENNI DI [COMPETENTE]
+(Ufficio Civile / Trattazione Minori)
+
+E, per opportuna conoscenza e competenza:
+AI SERVIZI SOCIALI DEL COMUNE DI [COMUNE COMPETENTE]
+
+OGGETTO: Segnalazione motivata di grave situazione di pregiudizio e provvedimento urgente di collocamento
+(Art. 403 c.c. novellato da L. 206/2021 e D.Lgs. 149/2022 / Art. 25 R.D.L. 1404/1934).
+
+Minore:
+- [COGNOME E NOME], nato a [LUOGO] il [DATA], C.F. [CF], di anni [ETA: INFRAQUATTORDICENNE], residente a [INDIRIZZO].
+Nucleo Familiare:
+- Padre: [NOME], nato a [LUOGO] il [DATA];
+- Madre: [NOME], nato a [LUOGO] il [DATA].
+
+ESPOSIZIONE DEI FATTI E CONDOTTA RILEVATA:
+In data odierna, alle ore [ORE], questo Ufficio interveniva in [LUOGO INTERVENTO] per [MOTIVO: es. furto, danneggiamenti, rissa, stato di abbandono].
+Dagli accertamenti risultava che il minore infraquattordicenne [NOME] poneva in essere la condotta di [DESCRIVERE].
+Stante l'età inferiore ai 14 anni, il minore NON è imputabile ai sensi dell'art. 97 c.p.
+
+QUADRO DI PREGIUDIZIO ED INIDONEITÀ GENITORIALE:
+Sul posto e nell'immediatezza si constatava una situazione di grave pericolo per l'incolumità psicofisica ed evolutiva del minore in quanto:
+[Descrivere puntualmente: genitori irreperibili / palesemente inidonei perché in stato di ebbrezza alcolica o stupefacenti / abitazione fatiscente / violenza domestica / coinvolgimento del minore in attività illecite su induzione familiare].
+
+PROVVEDIMENTI URGENTI ADOTTATI:
+[ ] Affidamento temporaneo ai genitori previa formale diffida ai doveri di sorveglianza e contestuale segnalazione ai Servizi Sociali;
+[ ] COLLOCAMENTO IN LUOGO SICURO EX ART. 403 C.C.: ravvisandosi un concreto ed imminente pericolo, la P.G. provvedeva al collocamento provvisorio del minore presso [NOME COMUNITÀ / STRUTTURA RESIDENZIALE PER MINORI], sita in [INDIRIZZO].
+
+SI TRASMETTE IL PRESENTE ATTO ENTRO IL TERMINE PERENTORIO DI 24 ORE DALL'AVVENUTO COLLOCAMENTO per la convalida del Pubblico Ministero e la successiva pronuncia del Tribunale per i Minorenni.
+
+Si allega:
+1. Verbale di identificazione e accertamento fatti;
+2. Annotazione di servizio con documentazione fotografica;
+3. Verbale di avvenuto collocamento in luogo sicuro.
+
+L'Ufficiale/Agente di P.G.
+([FIRMA E QUALIFICA])
         </pre>
     `,
 
     'template-cnr': `
-        <h4 class='font-semibold text-lg mb-2'>Fax-Simile: Comunicazione Notizia di Reato (Minorenne)</h4>
+        <h4 class='font-semibold text-lg mb-2 text-blue-900'>Fax-Simile: Comunicazione Notizia di Reato a carico di Minorenne (Art. 347 c.p.p. / Art. 9 DPR 448/88)</h4>
         <pre>
 [INTESTAZIONE UFFICIO/COMANDO]
-N. Prot. [NUMERO]
-[LUOGO], [DATA]
+Prot. N. [NUMERO]                                        [LUOGO], [DATA]
 
 ALLA PROCURA DELLA REPUBBLICA
-PRESSO IL TRIBUNALE PER I MINORENNI
-DI [COMPETENTE PER TERRITORIO]
+PRESSO IL TRIBUNALE PER I MINORENNI DI [COMPETENTE]
 
-OGGETTO: Comunicazione di Notizia di Reato
-(Art. 347 c.p.p. / Art. 9 D.P.R. 448/88)
+OGGETTO: Comunicazione di Notizia di Reato a carico di persona minorenne
+(Art. 347 c.p.p., Art. 9 D.P.R. 448/88).
 
-Indagato:
-[COGNOME E NOME MINORE], nato a [LUOGO] il [DATA], residente a [INDIRIZZO], C.F. [CF].
-Genitori: [NOMI E RECAPITI GENITORI].
-Difensore: Avv. [NOME DIFENSORE] (d'ufficio/fiducia).
+INDAGATO:
+- [COGNOME E NOME], nato a [LUOGO] il [DATA], C.F. [CF], di anni [ETA], residente a [INDIRIZZO], tel. [TEL].
+- Esercenti la potestà genitoriale: Sigg.ri [NOMI, RECAPITI TELEFONICI E INDIRIZZI].
+- Difensore: Avv. [NOME COGNOME] del Foro di [FORO] (di fiducia/d'ufficio dagli elenchi dedicati minorili).
 
-Persona Offesa:
-[COGNOME E NOME P.O.], nato a [LUOGO] il [DATA], residente a [INDIRIZZO], tel. [TELEFONO].
+PERSONA OFFESA:
+- [COGNOME E NOME], nato a [LUOGO] il [DATA], residente a [INDIRIZZO], tel. [TEL].
+(Specificare se anch'essa minorenne o soggetto vulnerabile).
 
-Reato:
-Artt. [ARTICOLI] c.p. (Es. 624, 625 c.p. - Furto aggravato)
+REATO PER CUI SI PROCEDE:
+Delitto p. e p. dall'art. [ARTICOLO/I] c.p. [es. 624-625 c.p. Furto aggravato / 73 DPR 309/90 / 337 c.p.] perché [SINTESI FATTO].
 
-DESCRIZIONE SOMMARIA DEL FATTO:
-In data [DATA], alle ore [ORE], in [LUOGO], il minore in oggetto [DESCRIZIONE FATTO].
+FATTO E FONTI DI PROVA:
+In data [DATA], alle ore [ORE], in [LUOGO], il minore [DESCRIZIONE DETTAGLIATA].
+Attività svolta ed elementi probatori: [immagini videosorveglianza, rilievi perquisizione/sequestro, dichiarazioni persone informate].
 
-FONTI DI PROVA E ATTIVITÀ SVOLTA:
-[ES. Dichiarazioni P.O., visione immagini videosorveglianza, perquisizione, sequestro di...].
+CONDIZIONI PERSONALI E AMBIENTALI DEL MINORE (Art. 9 D.P.R. 448/88):
+In ottemperanza all'obbligo di fornire al PM elementi sulla personalità del minore e sul contesto sociale:
+- Condizione di scolarizzazione / occupazione: [studente presso...];
+- Condizione del nucleo familiare: [stabile, assente, conflittuale];
+- Condotta di vita e precedenti di polizia: [prima devianza / recidiva / legami con gruppi devianti];
+- Comportamento tenuto durante l'intervento di PG: [collaborativo, dispiaciuto, ostile, aggressivo].
 
-INFORMAZIONI SULLA PERSONALITÀ (Art. 9 D.P.R. 448/88):
-[ES. Minore studente presso..., nucleo familiare stabile/con problematiche, precedenti di polizia, atteggiamento collaborativo/ostile].
+MISURE PRECAUTELARI ADOTTATE:
+[ ] Nessuna (indagato in stato di libertà);
+[ ] Arresto facoltativo in flagranza (verbale allegato);
+[ ] Accompagnamento a seguito di flagranza e consegna ai genitori (verbale allegato);
+[ ] Fermo di indiziato di delitto (verbale allegato).
 
-Si trasmettono i seguenti atti:
-1. Verbale di Arresto / Fermo / Accompagnamento (se effettuato)
-2. Verbale di Identificazione, Elezione Domicilio e Nomina Difensore
-3. Verbale di Fotosegnalamento (se effettuato)
-4. Verbale di Perquisizione e Sequestro (se effettuati)
-5. Verbale SIT / Spontanee Dichiarazioni (se effettuati)
-6. Annotazione di servizio
-7. [Altri atti]
+Si allegano i seguenti atti:
+1. Verbale di Identificazione, Elezione Domicilio, Nomina Difensore e Avviso Giustizia Riparativa;
+2. Eventuale Verbale di Perquisizione e Sequestro con allegato repertorio cose;
+3. Annotazione dettagliata di servizio;
+4. Supporti ottici/informatici contenenti registrazioni o rilievi.
 
 L'Ufficiale di P.G.
-([FIRMA])
+([FIRMA E QUALIFICA])
         </pre>
     `,
 
     'template-msna-tutela': `
-        <h4 class='font-semibold text-lg mb-2'>Fax-Simile: Segnalazione per Apertura Tutela (MSNA)</h4>
+        <h4 class='font-semibold text-lg mb-2 text-yellow-800'>Fax-Simile: Segnalazione per Apertura Tutela Minore Straniero Non Accompagnato</h4>
         <pre>
 [INTESTAZIONE UFFICIO/COMANDO]
+Prot. N. [NUMERO]                                        [LUOGO], [DATA]
 
 ALLA PROCURA DELLA REPUBBLICA
-PRESSO IL TRIBUNALE PER I MINORENNI
-DI [COMPETENTE PER TERRITORIO]
-(Ufficio Tutele / PM di turno Civile)
+PRESSO IL TRIBUNALE PER I MINORENNI DI [COMPETENTE]
+(Ufficio Tutele Civili)
 
-OGGETTO: Segnalazione per apertura tutela a favore di Minore Straniero Non Accompagnato (MSNA).
-(Art. 343 c.c. / L. 47/2017)
+AL TRIBUNALE PER I MINORENNI DI [COMPETENTE] - UFFICIO TUTELE
+E AI SERVIZI SOCIALI DEL COMUNE DI [COMUNE]
 
-Il sottoscritto Uff./Ag. di P.G. [NOME, GRADO, COMANDO] segnala alla S.V. Ill.ma che in data odierna, alle ore [ORE], in [LUOGO], è stato rintracciato il seguente minore straniero non accompagnato:
+OGGETTO: Segnalazione di rintraccio di Minore Straniero Non Accompagnato (MSNA) e richiesta apertura tutela
+(Art. 343 c.c., Legge 7 aprile 2017 n. 47 c.d. Legge Zampa, D.Lgs. 142/2015).
 
-Minore:
-Soggetto dichiarante [NOME DICHIARATO], nato presumibilmente il [DATA DICHIARATA], di nazionalità [NAZIONE DICHIARATA].
-(Eventuale: Privo di documenti / In possesso di [DOCUMENTO]).
+Il sottoscritto Uff./Ag. di P.G. [GRADO NOME COGNOME COMANDO] segnala che in data odierna, alle ore [ORE], in [LUOGO RINTRACCIO], è stato rintracciato il seguente soggetto:
 
-CIRCOSTANZE DEL RINTACCIO:
-[ES. Rintracciato a seguito di controllo presso la stazione ferroviaria / Segnalato da un cittadino].
-Il minore è stato assistito da mediatore culturale di lingua [LINGUA].
+Dati Dichiarati:
+- Soggetto dichiarante il nome di: [NOME DICHIARATO],
+- Nato presumibilmente il [DATA DICHIARATA], a [LUOGO/STATO DICHIARATO],
+- Nazionalità: [NAZIONALITÀ DICHIARATA],
+- Stato Documentale: [PRIVATO DI DOCUMENTI / DICHIARA DI NON AVER MAI AVUTO PASSAPORTO].
 
-INTERVENTI IMMEDIATI:
-Il minore è stato [ES. visitato da personale sanitario / rifocillato] e, non essendovi presupposti per misure penali, è stato collocato presso la struttura di prima accoglienza per minori "[NOME STRUTTURA]" in [INDIRIZZO STRUTTURA].
+ASSISTENZA LINGUISTICA E CULTURALE:
+Tutte le operazioni si sono svolte con l'assistenza del mediatore culturale qualificato di lingua [LINGUA], Sig. [NOME MEDIATORE].
 
-Si segnala quanto sopra per i provvedimenti di competenza relativi all'apertura della tutela e alla nomina di un tutore legale ai sensi della L. 47/2017.
+ACCERTAMENTI E PROVVEDIMENTI IMMEDIATI:
+Il minore dichiarante è stato sottoposto a visita medica di primo soccorso e rifocillato.
+Non sussistendo elementi contrari e vigendo il principio del favor minoris (Art. 8 DPR 448/88), il soggetto è stato collocato presso la struttura governativa/comunale di prima accoglienza per minori denominata "[NOME STRUTTURA]", sita in [INDIRIZZO], tel. [TEL].
 
-(Eventuale, se anche indagato): Si fa presente che per il medesimo minore è stata redatta separata CNR per il reato di [REATO] (Proc. Pen. N. [NRG]).
+Si richiede alla S.V. l'apertura della tutela civile e la nomina di un tutore legale ai sensi della Legge 47/2017.
 
-[LUOGO], [DATA]
+(Eventuale dubbio sull'età ex art. 19-bis D.Lgs. 142/2015 mod. D.L. 133/2023):
+Si fa presente che permangono fondati dubbi sulla minore età del soggetto per i seguenti elementi fisici ed antropometrici: [DESCRIVERE]. Si richiede al PM Minorile autorizzazione per accertamento socio-sanitario multidisciplinare.
+
 L'Ufficiale/Agente di P.G.
-([FIRMA])
+([FIRMA E QUALIFICA])
         </pre>
     `,
 
     'template-cnr-misto-minori': `
-        <h4 class='font-semibold text-lg mb-2'>Fax-Simile: CNR (Gruppo Misto) - PROCURA MINORILE</h4>
+        <h4 class='font-semibold text-lg mb-2 text-red-700'>Fax-Simile: CNR (Concorso Gruppo Misto) - PROCURA MINORILE</h4>
         <pre>
 [INTESTAZIONE UFFICIO/COMANDO]
-N. Prot. [NUMERO]
-[LUOGO], [DATA]
+Prot. N. [NUMERO]                                        [LUOGO], [DATA]
 
 ALLA PROCURA DELLA REPUBBLICA
-PRESSO IL TRIBUNALE PER I MINORENNI
-DI [COMPETENTE PER TERRITORIO]
+PRESSO IL TRIBUNALE PER I MINORENNI DI [COMPETENTE]
 
-OGGETTO: Comunicazione di Notizia di Reato (Art. 347 c.p.p.)
-(Reato commesso in concorso con maggiorenni)
+OGGETTO: Comunicazione Notizia di Reato (Art. 347 c.p.p., Art. 14 c.p.p.)
+(Fatto commesso in concorso con soggetti maggiorenni - Fascicolo Stralciato Minori).
 
-Indagato Minorenne:
-[COGNOME E NOME MINORE], nato a [LUOGO] il [DATA], residente a [INDIRIZZO], C.F. [CF].
-Difensore: Avv. [NOME DIFENSORE] (d'ufficio/fiducia).
+INDAGATO MINORENNE (Procedimento a carico):
+- [COGNOME E NOME], nato a [LUOGO] il [DATA], residente a [INDIRIZZO], C.F. [CF].
+Genitori: [NOMI E CONTATTI].
+Difensore: Avv. [NOME DIFENSORE] (di fiducia/ufficio elenchi minorili).
 
-Indagati Maggiorenni (per conoscenza, stralciati):
-1. [COGNOME NOME ADULTO 1]
-2. [COGNOME NOME ADULTO 2]
-(Per i quali si procede separatamente con CNR alla Procura [COMPETENTE])
+CO-INDAGATI MAGGIORENNI (Indicati ai soli fini di completezza storica):
+1. [COGNOME E NOME ADULTO], nato a [LUOGO] il [DATA];
+2. [COGNOME E NOME ADULTO], nato a [LUOGO] il [DATA].
+(Per i quali si procede SEPARATAMENTE con distinta CNR trasmessa in pari data alla Procura Ordinaria di [COMPETENTE]).
 
-Reato:
-Artt. 110, [ARTICOLI] c.p. perché, in concorso tra loro, [DESCRIZIONE FATTO].
+REATO IN CONCORSO:
+Artt. 110, [ARTICOLI REATO] c.p. perché in concorso materiale tra loro [DESCRIZIONE CONDOTTA].
 
-[...]
+SEPARAZIONE OBBLIGATORIA (Art. 14 c.p.p.):
+Si dà atto che, in ossequio al principio inderogabile del divieto di connessione tra procedimenti a carico di minori e procedimenti a carico di maggiorenni, gli atti vengono trasmessi a codesta Autorità limitatamente alla posizione del minore.
 
-(Corpo della CNR come da template 'template-cnr')
-
-[...]
+Si allegano tutti i verbali concernenti il minore.
 
 L'Ufficiale di P.G.
 ([FIRMA])
         </pre>
     `,
-    
+
     'template-cnr-misto-adulti': `
-        <h4 class='font-semibold text-lg mb-2'>Fax-Simile: CNR (Gruppo Misto) - PROCURA ORDINARIA</h4>
+        <h4 class='font-semibold text-lg mb-2 text-red-700'>Fax-Simile: CNR (Concorso Gruppo Misto) - PROCURA ORDINARIA</h4>
         <pre>
 [INTESTAZIONE UFFICIO/COMANDO]
-N. Prot. [NUMERO]
-[LUOGO], [DATA]
+Prot. N. [NUMERO]                                        [LUOGO], [DATA]
 
 ALLA PROCURA DELLA REPUBBLICA
-PRESSO IL TRIBUNALE DI [COMPETENTE PER TERRITORIO]
+PRESSO IL TRIBUNALE ORDINARIO DI [COMPETENTE]
 
-OGGETTO: Comunicazione di Notizia di Reato (Art. 347 c.p.p.)
-(Reato commesso in concorso con minorenne)
+OGGETTO: Comunicazione Notizia di Reato (Art. 347 c.p.p., Art. 14 c.p.p.)
+(Fatto commesso in concorso con soggetto minorenne - Fascicolo Ordinario Adulti).
 
-Indagati Maggiorenni:
-1. [COGNOME NOME ADULTO 1], nato a [LUOGO] il [DATA], residente a [INDIRIZZO].
-2. [COGNOME NOME ADULTO 2], nato a [LUOGO] il [DATA], residente a [INDIRIZZO].
-Difensori: [INDICARE DIFENSORI ADULTI].
+INDAGATI MAGGIORENNI (Procedimento a carico):
+1. [COGNOME E NOME], nato a [LUOGO] il [DATA], residente a [INDIRIZZO];
+2. [COGNOME E NOME], nato a [LUOGO] il [DATA], residente a [INDIRIZZO].
 
-Indagato Minorenne (per conoscenza, stralciato):
-1. [COGNOME NOME MINORE]
-(Per il quale si procede separatamente con CNR alla Procura Minorenni [COMPETENTE])
+CO-INDAGATO MINORENNE (Ai soli fini di contestualizzazione del concorso):
+- [COGNOME E NOME MINORE], nato a [LUOGO] il [DATA].
+(La cui posizione è stata formalmente stralciata ed è oggetto di separata CNR trasmessa in pari data alla Procura della Repubblica presso il Tribunale per i Minorenni di [COMPETENTE]).
 
-Reato:
-Artt. 110, [ARTICOLI] c.p. perché, in concorso tra loro, [DESCRIZIONE FATTO].
+REATO:
+Artt. 110, [ARTICOLI] c.p. (eventuale art. 111 o 112 c.p. per determinazione/concorso del minore).
 
-[...]
-
-(Corpo della CNR standard per adulti)
-
-[...]
+Si allegano gli atti relativi agli indagati maggiorenni.
 
 L'Ufficiale di P.G.
 ([FIRMA])
         </pre>
     `,
-    
+
     'template-fotosegnalamento': `
-        <h4 class='font-semibold text-lg mb-2'>Fax-Simile: Verbale di Rilievi Fotodattiloscopici (Minore 14-17)</h4>
+        <h4 class='font-semibold text-lg mb-2 text-blue-900'>Fax-Simile: Verbale Rilievi Fotodattiloscopici e Segnalamento (14-17 anni)</h4>
         <pre>
 [INTESTAZIONE UFFICIO/COMANDO]
 
-VERBALE DI RILIEVI FOTODATTILOSCOPICI
-(Art. 349 c.p.p.)
+VERBALE DI RILIEVI FOTODATTILOSCOPICI ED ANTROPOMETRICI
+(Art. 349 c.p.p., Art. 7-bis D.L. 144/2005 conv. L. 155/2005, Art. 20 D.Lgs. 272/89)
 
 L'anno [ANNO], addì [GIORNO] [MESE], alle ore [ORE], in [LUOGO UFFICIO].
-Noi sottoscritti Uff./Ag. di P.G. [NOMI, GRADO, COMANDO] diamo atto che si procede ai rilievi fotodattiloscopici e antropometrici nei confronti del minore indagato:
+I sottoscritti Uff./Ag. di P.G. [NOMI, QUALIFICHE, COMANDO] danno atto di aver proceduto ai rilievi fotodattiloscopici, descrittivi ed antropometrici a carico del minore:
 
-[COGNOME E NOME MINORE], nato a [LUOGO] il [DATA], C.F. [CF], di anni [ETA],
-residente a [INDIRIZZO].
+[COGNOME E NOME MINORE], nato a [LUOGO] il [DATA], C.F. [CF], di anni [ETA: 14-17].
 
-MOTIVAZIONE:
-Si procede ai rilievi in quanto [SCEGLIERE: il minore ha rifiutato di farsi identificare / ha fornito generalità palesemente false / vi sono sufficienti indizi per ritenere che le generalità fornite siano false / è necessario per l'identificazione certa / si procede per reato di particolare allarme sociale].
+MOTIVO:
+Si procede ai rilievi in quanto:
+[ ] Indispensabile per la certa identificazione del minore;
+[ ] Rifiuto o fornitura di generalità dubbie o false;
+[ ] Procedimento per reato di particolare allarme sociale (D.L. 123/2023).
 
-AVVISI:
-Si dà atto che dell'operazione è stato dato avviso:
-<!-- Suggerimento 1: Rimozione Competenza Hardcoded -->
-1. Al PM di turno c/o Procura Minorenni [COMPETENTE], Dott. [NOME PM], alle ore [ORE].
-2. Al Difensore, Avv. [NOME], alle ore [ORE], il quale [ES. presenzia / non presenzia].
-3. All'esercente resp. genitoriale, Sig./Sig.ra [NOME], alle ore [ORE], il quale [ES. presenzia / non presenzia].
+AVVISI E GARANZIE:
+1. Notiziato il PM di turno c/o Procura Minorenni [COMPETENTE], Dott. [NOME PM], ore [ORE];
+2. Avvisato l'esercente potestà genitoriale Sig./Sig.ra [NOME], ore [ORE], presente/assente;
+3. Avvisato il Difensore Avv. [NOME], ore [ORE], presente/assente.
 
-CAUTELE:
-L'operazione si svolge nel rispetto dell'Art. 20 D.Lgs. 272/89, in locali idonei e separati, garantendo la riservatezza del minore.
+CAUTELE RISERVATEZZA:
+I rilievi si sono svolti in locali interni riservati, senza esposizione a curiosità pubblica o a soggetti estranei, con l'osservanza delle cautele a tutela della personalità del minore ex art. 20 D.Lgs. 272/89.
 
 Fatto, letto, confermato e sottoscritto.
-L'indagato          L'esercente / Difensore
-[FIRMA]             [FIRMA]
-
-I Verbali
-[FIRME]
+L'Indagato               L'Esercente Potestà / Difensore           I Verbalizzanti
+[FIRMA]                 [FIRMA]                                   [FIRME]
         </pre>
     `,
-    
+
     'template-fotosegnalamento-infra14': `
-        <h4 class='font-semibold text-lg mb-2'>Fax-Simile: Verbale Rilievi Fotodattiloscopici (Minore < 14)</h4>
+        <h4 class='font-semibold text-lg mb-2 text-yellow-800'>Fax-Simile: Verbale Rilievi Dattiloscopici a Sola Finalità Identificativa (Minore < 14 anni)</h4>
         <pre>
 [INTESTAZIONE UFFICIO/COMANDO]
 
-VERBALE DI RILIEVI FOTODATTILOSCOPICI
-(Art. 349 c.p.p. - Fini Identificativi)
+VERBALE DI RILIEVI DATTILOSCOPICI A FINI ESCLUSIVAMENTE IDENTIFICATIVI
+(Art. 349 c.p.p., Principi di Tutela del Minore non Imputabile)
 
 L'anno [ANNO], addì [GIORNO] [MESE], alle ore [ORE], in [LUOGO UFFICIO].
-Noi sottoscritti Uff./Ag. di P.G. [NOMI, GRADO, COMANDO] diamo atto che si procede ai rilievi fotodattiloscopici nei confronti del minore:
+I sottoscritti Uff./Ag. di P.G. [NOMI, QUALIFICHE, COMANDO] danno atto di procedere ai rilievi dattiloscopici nei confronti di:
 
-[COGNOME E NOME MINORE], nato a [LUOGO] il [DATA], C.F. [CF], di anni [ETA].
+Minore dichiaratosi per [COGNOME E NOME], nato presumibilmente a [LUOGO] il [DATA], di anni [ETA < 14].
 
-MOTIVAZIONE:
-Stante la non imputabilità del minore (Art. 97 c.p.), si procede ai rilievi ai <strong>soli fini della certa identificazione</strong>, essendo il minore [ES. privo di qualsiasi documento / MSNA non collaborante] e non essendo stato possibile identificarlo altrimenti.
+PRESUPPOSTO ECCEZIONALE:
+Stante la non imputabilità assoluta del minore (art. 97 c.p.), i rilievi NON hanno finalità di polizia giudiziaria penale né di inserimento in banche dati di pregiudicati, bensì vengono svolti quale UNICO MEZZO UTILE E STRAORDINARIO PER L'IDENTIFICAZIONE CERTA ai fini della riconsegna alla famiglia o della tutela civile ex art. 403 c.c.
 
-AVVISI:
-<!-- Suggerimento 1: Rimozione Competenza Hardcoded -->
-Si dà atto che dell'operazione è stato dato immediato avviso al PM di turno c/o Procura Minorenni [COMPETENTE], Dott. [NOME PM], alle ore [ORE], il quale ne ha preso atto / ha autorizzato.
-È presente l'esercente resp. genitoriale / il mediatore culturale, Sig./Sig.ra [NOME].
+AUTORIZZAZIONE PM MINORILE:
+Delle operazioni è stato dato preventivo avviso al PM di turno c/o Procura della Repubblica presso il Tribunale per i Minorenni [COMPETENTE], Dott. [NOME PM], che ne ha preso atto autorizzandone lo svolgimento per le esclusive finalità tutelari.
 
-CAUTELE:
-L'operazione si svolge nel massimo rispetto della dignità del minore (Art. 20 D.Lgs. 272/89). I dati raccolti saranno utilizzati esclusivamente per l'identificazione e la procedura civile/amministrativa.
+È presente l'esercente potestà o il mediatore culturale Sig./Sig.ra [NOME].
+I rilievi si svolgono con modalità rassicuranti e con la massima salvaguardia psicologica del fanciullo.
 
 Fatto, letto, confermato e sottoscritto.
-L'esercente / Mediatore
-[FIRMA]
-
-I Verbali
-[FIRME]
+L'Esercente / Mediatore                  I Verbalizzanti
+[FIRMA]                                  [FIRME]
         </pre>
     `,
-    
+
     'template-accompagnamento-ident': `
-        <h4 class='font-semibold text-lg mb-2'>Fax-Simile: Verbale di Accompagnamento per Identificazione</h4>
+        <h4 class='font-semibold text-lg mb-2 text-yellow-800'>Fax-Simile: Verbale di Accompagnamento Coattivo per Identificazione (Art. 349 c.p.p.)</h4>
         <pre>
 [INTESTAZIONE UFFICIO/COMANDO]
 
-VERBALE DI ACCOMPAGNAMENTO IN UFFICIO PER IDENTIFICAZIONE
-(Art. 349 c.p.p. / Art. 11 D.Lgs. 121/2018)
+VERBALE DI ACCOMPAGNAMENTO COATTIVO IN UFFICIO PER IDENTIFICAZIONE
+(Art. 349 commi 4 e 5 c.p.p., Art. 11 D.Lgs. 121/2018)
 
 L'anno [ANNO], addì [GIORNO] [MESE], alle ore [ORE], in [LUOGO CONTROLLO].
-Noi sottoscritti Uff./Ag. di P.G. [NOMI, GRADO, COMANDO] diamo atto che in data odierna, alle ore [ORE], abbiamo proceduto a un controllo di identificazione nei confronti di un soggetto minore.
+I sottoscritti Uff./Ag. di P.G. [NOMI, QUALIFICHE, COMANDO] danno atto che nel corso di un controllo di polizia sul soggetto minore:
 
-Il minore [ES. ha rifiutato di fornire le proprie generalità / ha fornito generalità palesemente false / era privo di documenti e l'identificazione appariva complessa].
+[COGNOME E NOME MINORE], nato a [LUOGO] il [DATA], residente a [INDIRIZZO],
 
-Pertanto, si è proceduto ad accompagnare coattivamente il minore presso i nostri Uffici per la sua certa identificazione.
+quest'ultimo:
+[ ] Rifiutava categoricamente di fornire le proprie generalità;
+[ ] Forniva generalità palesemente false o prive di riscontro documentale;
+[ ] Era sprovvisto di qualsiasi documento identificativo in circostanze sospette.
 
-Il minore, giunto in Ufficio, è stato identificato (eventualmente tramite rilievi fotodattiloscopici) per:
-[COGNOME E NOME MINORE], nato a [LUOGO] il [DATA], di anni [ETA].
+Pertanto, si procedeva ad accompagnarlo coattivamente presso gli Uffici del Comando per procedere alla sua certa identificazione mediante rilievi e riscontri.
 
-AVVISI OBBLIGATORI:
-Dell'accompagnamento e del trattenimento (iniziato ore [ORE]) è stato dato immediato avviso:
-<!-- Suggerimento 1: Rimozione Competenza Hardcoded -->
-1. Al PM di turno c/o Procura Minorenni [COMPETENTE], Dott. [NOME PM], alle ore [ORE].
-2. Al Difensore d'ufficio (elenchi speciali), Avv. [NOME], alle ore [ORE], che [ES. presenzia / non presenzia].
-3. All'esercente resp. genitoriale, Sig./Sig.ra [NOME], alle ore [ORE].
+COMUNICAZIONI OBBLIGATORIE:
+Dell'accompagnamento (iniziato alle ore [ORE]) è stato dato immediato avviso:
+1. Al PM di turno c/o Procura Minorenni [COMPETENTE], Dott. [NOME PM], ore [ORE];
+2. Al Difensore d'ufficio (elenchi minorili specializzati), Avv. [NOME], ore [ORE];
+3. Agli esercenti la responsabilità genitoriale, Sig.ri [NOMI], ore [ORE].
 
-Il trattenimento è terminato alle ore [ORE] [DATA], per una durata totale di [N] ore.
-(Eventuale: Il PM ha autorizzato la prosecuzione oltre le 12 ore, fino a max 24 ore).
-
-Il minore è stato [ES. affidato al genitore / denunciato per Art. 651 c.p. e affidato...].
+CESSAZIONE DEL TRATTENIMENTO:
+Il trattenimento in ufficio (durato complessivamente ore [N], nel limite inderogabile delle 12 ore) cessava alle ore [ORE] a seguito di compiuta identificazione, e il minore veniva affidato ai genitori.
 
 Fatto, letto, confermato e sottoscritto.
-Il minore           L'esercente / Difensore
-[FIRMA]             [FIRMA]
-
-I Verbali
-[FIRME]
+Il Minore               L'Esercente Potestà             I Verbalizzanti
+[FIRMA]                 [FIRMA]                         [FIRME]
         </pre>
     `,
 
     'template-perquisizione': `
-        <h4 class='font-semibold text-lg mb-2'>Fax-Simile: Verbale di Perquisizione (Personale/Locale)</h4>
+        <h4 class='font-semibold text-lg mb-2 text-blue-900'>Fax-Simile: Verbale di Perquisizione Personale o Locale (Art. 352 c.p.p., Art. 41 TULPS)</h4>
         <pre>
 [INTESTAZIONE UFFICIO/COMANDO]
 
-VERBALE DI PERQUISIZIONE
-(Art. 352 c.p.p. / Art. 41 TULPS)
+VERBALE DI PERQUISIZIONE PERSONALE / LOCALE D'INIZIATIVA
+(Art. 352 c.p.p., Art. 41 T.U.L.P.S., Art. 103 D.P.R. 309/90, Art. 114 Disp. Att. c.p.p., Art. 12 D.P.R. 448/88)
 
 L'anno [ANNO], addì [GIORNO] [MESE], alle ore [ORE], in [LUOGO].
-Noi sottoscritti Uff./Ag. di P.G. [NOMI, GRADO, COMANDO] diamo atto che, sussistendo [ES. lo stato di flagranza del reato di [REATO] / fondato motivo di ritenere che vi siano cose pertinenti al reato], si procede a perquisizione [SCEGLIERE: personale / locale] d'iniziativa per la ricerca di [COSA SI CERCA].
+I sottoscritti Uff./Ag. di P.G. [NOMI, QUALIFICHE, COMANDO] danno atto che, sussistendo:
+[ ] Stato di flagranza del delitto di [REATO];
+[ ] Fondato motivo di ritenere che sul minore o nei luoghi si trovino occultate armi, munizioni o esplosivi (ex art. 41 TULPS);
+[ ] Fondato motivo di ritenere che siano occultate sostanze stupefacenti (ex art. 103 DPR 309/90).
 
-Nei confronti di:
-[COGNOME E NOME MINORE], nato a [LUOGO] il [DATA].
-(Per locale): Presso [INDIRIZZO], luogo nella disponibilità di [NOME].
+Si procedeva a perquisizione:
+[ ] PERSONALE a carico di: [COGNOME E NOME MINORE], nato a [LUOGO] il [DATA];
+[ ] LOCALE presso: [INDIRIZZO, VEICOLO O LOCALE NELLA DISPONIBILITÀ DEL MINORE].
 
 AVVISI E GARANZIE:
-Si dà atto che il minore e le altre persone presenti sono state avvisate della facoltà di farsi assistere da un difensore di fiducia immediatamente reperibile.
-Hanno dichiarato: [ES. "Rinuncio all'assistenza" / "Contattiamo l'Avv. [NOME]"].
-(Se contattato): L'Avv. [NOME] [ES. presenzia / non presenzia].
-Si dà atto altresì che è stato avvisato l'esercente resp. genitoriale, Sig./Sig.ra [NOME], il quale [presenzia / non presenzia].
+Prima di iniziare le operazioni, il minore è stato avvisato della facoltà di farsi assistere da un difensore di fiducia immediatamente reperibile e dall'esercente la responsabilità genitoriale (Art. 12 DPR 448/88).
+Dichiarazioni in merito: [Rinuncia / Contattato genitore o difensore che presenziava o non presenziava].
 
-ESITO DELL'OPERAZIONE:
-La perquisizione [SCEGLIERE: personale / locale, descrivendo i locali ispezionati] ha dato il seguente esito:
-[SCEGLIERE: NEGATIVO / POSITIVO]
-In caso positivo: È stato rinvenuto [DESCRIZIONE DETTAGLIATA OGGETTI], occultato [DOVE].
-Si procede pertanto al sequestro di quanto rinvenuto, come da verbale separato.
+ESITO:
+[ ] NEGATIVO: nulla di illecito o attinente al reato è stato rinvenuto.
+[ ] POSITIVO: è stato rinvenuto quanto segue: [DESCRIVERE DETTAGLIATAMENTE COSE RINVENUTE, QUANTITÀ, LUOGO ESATTO DI OCCULTAMENTO].
+Le cose rinvenute sono sottoposte a sequestro giudiziario con separato verbale.
 
-Copia del presente verbale viene consegnata a [NOME MINORE / GENITORE].
+Copia del presente verbale è rilasciata al minore e all'esercente potestà presente.
+Verbale trasmesso al PM Minorile entro 48 ore per la convalida.
+
 Fatto, letto, confermato e sottoscritto.
-L'interessato        L'esercente / Difensore
-[FIRMA]             [FIRMA]
-
-I Verbali
-[FIRME]
+L'Indagato               L'Esercente / Difensore          I Verbalizzanti
+[FIRMA]                 [FIRMA]                         [FIRME]
         </pre>
     `,
-    
+
     'template-sequestro': `
-        <h4 class='font-semibold text-lg mb-2'>Fax-Simile: Verbale di Sequestro</h4>
+        <h4 class='font-semibold text-lg mb-2 text-blue-900'>Fax-Simile: Verbale di Sequestro Penale (Art. 354 c.p.p.)</h4>
         <pre>
 [INTESTAZIONE UFFICIO/COMANDO]
 
-VERBALE DI SEQUESTRO
-(Art. 354 c.p.p.)
+VERBALE DI SEQUESTRO PROBATORIO D'INIZIATIVA
+(Art. 354 c.p.p., Art. 355 c.p.p.)
 
 L'anno [ANNO], addì [GIORNO] [MESE], alle ore [ORE], in [LUOGO].
-Noi sottoscritti Uff./Ag. di P.G. [NOMI, GRADO, COMANDO] diamo atto che, a seguito di perquisizione [personale/locale] (come da verbale separato), si procede al sequestro delle seguenti cose pertinenti al reato di [REATO] e corpo del reato:
+I sottoscritti Uff./Ag. di P.G. [NOMI, QUALIFICHE, COMANDO] danno atto che, in relazione al reato p. e p. dall'art. [ARTICOLO REATO], a carico del minore [COGNOME E NOME], a seguito di [perquisizione / rinvenimento], si procede al sequestro delle sottoelencate cose costituenti corpo del reato o cose pertinenti al reato:
 
-1. [DESCRIZIONE DETTAGLIATA OGGETTO 1, ES. un involucro in cellophane contenente sostanza verosimilmente stupefacente]
-2. [DESCRIZIONE DETTAGLIATA OGGETTO 2]
+1. [DESCRIZIONE DETTAGLIATA REPERTO N. 1: marca, matricola, colore, peso, stato di conservazione];
+2. [DESCRIZIONE DETTAGLIATA REPERTO N. 2];
 
-Rinvenute [DOVE] e nella disponibilità del minore indagato [NOME MINORE].
-
-AVVISI E GARANZIE:
-Si dà atto che alle operazioni ha presenziato [ES. il difensore Avv. [NOME] / il genitore Sig. [NOME] / nessuno].
-
-Le cose in sequestro vengono [ES. repertate e custodite presso questi Uffici] a disposizione dell'A.G.
-Copia del presente verbale viene consegnata al minore e al genitore.
-Il presente verbale sarà trasmesso senza ritardo (max 48h) al PM per la convalida.
+Le cose sequestrate vengono debitamente numerate, descritte, custodite in buste di sicurezza antieffrazione sigillate e depositate presso l'Ufficio Corpi di Reato a disposizione dell'A.G. minorile.
+Copia del verbale viene rilasciata all'interessato.
+Trasmesso al PM Minorile entro 48 ore per la convalida.
 
 Fatto, letto, confermato e sottoscritto.
-L'interessato        L'esercente / Difensore
-[FIRMA]             [FIRMA]
-
-I Verbali
-[FIRME]
+L'Interessato            L'Esercente / Difensore          I Verbalizzanti
+[FIRMA]                 [FIRMA]                         [FIRME]
         </pre>
     `,
-    
+
     'template-sit-indagato': `
-        <h4 class='font-semibold text-lg mb-2'>Fax-Simile: Verbale di Sommarie Informazioni (SIT) Indagato</h4>
+        <h4 class='font-semibold text-lg mb-2 text-red-700'>Fax-Simile: Verbale di Sommarie Informazioni Minore Indagato (Art. 350 c.p.p. e Art. 12 DPR 448/88)</h4>
         <pre>
 [INTESTAZIONE UFFICIO/COMANDO]
 
-VERBALE DI SOMMARIE INFORMAZIONI RESE DA MINORE INDAGATO
-(Art. 350 c.p.p. / Art. 12 D.P.R. 448/88)
+VERBALE DI ASSUNZIONE DI SOMMARIE INFORMAZIONI DA MINORE INDAGATO
+(Art. 350 c.p.p., Art. 12 D.P.R. 448/88, Art. 64 c.p.p.)
 
 L'anno [ANNO], addì [GIORNO] [MESE], alle ore [ORE], in [LUOGO UFFICIO].
-Noi sottoscritti Uff./Ag. di P.G. [NOMI, GRADO, COMANDO] diamo atto che si procede all'assunzione di sommarie informazioni da:
+I sottoscritti Uff./Ag. di P.G. [NOMI, QUALIFICHE, COMANDO] danno atto che si procede ad assumere sommarie informazioni da:
 
-[COGNOME E NOME MINORE], nato a [LUOGO] il [DATA], indagato per il reato di [REATO].
+[COGNOME E NOME MINORE], nato a [LUOGO] il [DATA], indagato in ordine al reato di cui all'art. [ARTICOLO].
 
-PRESENZE OBBLIGATORIE:
-È presente il Difensore [DI FIDUCIA/D'UFFICIO], Avv. [NOME DIFENSORE].
-È presente l'Esercente la Resp. Genitoriale, Sig./Sig.ra [NOME GENITORE].
+PRESENZE OBBLIGATORIE A PENA DI NULLITÀ ASSOLUTA:
+1. È presente il Difensore dell'indagato: Avv. [NOME COGNOME] (di fiducia / d'ufficio nominato);
+2. È presente l'esercente la responsabilità genitoriale: Sig./Sig.ra [NOME GENITORE].
 
-AVVISI (Art. 64 c.p.p.):
-Il minore, assistito dal difensore e dal genitore, viene avvisato che:
-- Le sue dichiarazioni potranno essere utilizzate nei suoi confronti.
-- Ha facoltà di non rispondere ad alcuna domanda (ma il procedimento seguirà il suo corso).
-- Se renderà dichiarazioni su fatti concernenti la responsabilità di altri, assumerà l'ufficio di testimone.
+AVVERTIMENTI EX ART. 64 C.P.P.:
+Il minore, assistito dal difensore e dal genitore, viene espressamente e chiaramente reso edotto che:
+a) Le sue dichiarazioni potranno sempre essere utilizzate nei suoi confronti;
+b) Ha facoltà di non rispondere ad alcuna domanda, ma il procedimento seguirà in ogni caso il suo corso;
+c) Se renderà dichiarazioni su fatti che concernono la responsabilità di altri, assumerà, in ordine a tali fatti, l'ufficio di testimone.
 
-A.D.R. (A Domanda Risponde):
-... [TRASCRIZIONE DOMANDE E RISPOSTE] ...
+Il minore dichiara: "Ho compreso gli avvertimenti e intendo rispondere alle domande / intendo avvalermi della facoltà di non rispondere".
+
+A DOMANDA RISPONDE:
+... [TRASCRIZIONE LETTERALE DI DOMANDE E RISPOSTE] ...
 
 Fatto, letto, confermato e sottoscritto.
-L'indagato          Il Difensore
-[FIRMA]             [FIRMA]
-L'esercente Resp. Gen.
-[FIRMA]
-
-I Verbali
-[FIRME]
+L'Indagato               Il Difensore                    L'Esercente Potestà        I Verbalizzanti
+[FIRMA]                 [FIRMA]                         [FIRMA]                    [FIRME]
         </pre>
     `,
-    
+
     'template-spontanee': `
-        <h4 class='font-semibold text-lg mb-2'>Fax-Simile: Verbale di Spontanee Dichiarazioni (Indagato)</h4>
+        <h4 class='font-semibold text-lg mb-2'>Fax-Simile: Verbale di Dichiarazioni Spontanee Rese dal Minore Indagato</h4>
         <pre>
 [INTESTAZIONE UFFICIO/COMANDO]
 
-VERBALE DI SPONTANEE DICHIARAZIONI RESE DA MINORE INDAGATO
-(Art. 350 c. 7 c.p.p.)
+VERBALE DI RICEZIONE DI SPONTANEE DICHIARAZIONI RESE DA MINORE INDAGATO
+(Art. 350 comma 7 c.p.p.)
 
 L'anno [ANNO], addì [GIORNO] [MESE], alle ore [ORE], in [LUOGO UFFICIO].
-Noi sottoscritti Uff./Ag. di P.G. [NOMI, GRADO, COMANDO] diamo atto che il minore indagato:
+I sottoscritti Uff./Ag. di P.G. [NOMI, QUALIFICHE, COMANDO] danno atto che il minore indagato:
 
 [COGNOME E NOME MINORE], nato a [LUOGO] il [DATA],
 
-essendo presente presso questi Uffici per [MOTIVO, ES. identificazione], in presenza [ES. del genitore Sig. [NOME] e del difensore Avv. [NOME]], senza che gli venisse posta alcuna domanda in merito ai fatti per cui si procede, ha spontaneamente dichiarato quanto segue:
+trovandosi presso questi uffici per [INDICARE ATTO: es. identificazione], spontaneamente e di propria iniziativa, in presenza [del genitore / del difensore se presente], senza che gli sia stata formulata alcuna domanda o contestazione sui fatti, ha dichiarato quanto segue:
 
-... [TRASCRIZIONE LETTERALE DELLA DICHIARAZIONE] ...
+"[TRASCRIZIONE INTEGRALE DELLE PAROLE RESE SPONTANEAMENTE DAL MINORE]"
 
-Si dà atto che le dichiarazioni non sono state sollecitate in alcun modo.
+I verbalizzanti attestano che le dichiarazioni non sono state in alcun modo sollecitate né provocate.
 Fatto, letto, confermato e sottoscritto.
-Il dichiarante       L'esercente / Difensore
-[FIRMA]             [FIRMA]
-
-I Verbali
-[FIRME]
+Il Dichiarante           L'Esercente / Difensore          I Verbalizzanti
+[FIRMA]                 [FIRMA]                         [FIRME]
         </pre>
     `
 };
-
